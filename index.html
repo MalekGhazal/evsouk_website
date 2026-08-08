@@ -1,1483 +1,230 @@
 <!doctype html>
-<!--
-==================================================================================
-  EV SOUK — one-page app landing site (EN / AR)
-  Single file. No build step. Drop it on any host.
-
-  ⚑ PLACEHOLDERS TO REPLACE LATER (search for "PLACEHOLDER"):
-    1.  App Store URL          → id="link-appstore"
-    2.  Google Play URL        → id="link-playstore"
-    3.  QR code image          → id="qr-code" (swap the SVG for an <img>)
-    4.  Stat numbers           → data-count attributes in the hero
-    5.  Ticker deals           → .ticker__track content
-    6.  Listing cards          → LISTINGS array in the JS at the bottom
-    7.  Calculator assumptions → CALC object in the JS (petrol price, kWh rate…)
-    8.  Contact email / phone  → footer
-    9.  Social links           → footer
-    10. Dealership form target → the "Partner with us" button
-==================================================================================
--->
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EV Souk — Every electric car in the UAE, one marketplace</title>
+
+    <title>EV Souk — Every Electric Car in the UAE, One Marketplace</title>
     <meta
       name="description"
-      content="Buy and sell electric cars across the UAE. Verified battery health, real range, and running costs on every listing."
+      content="Buy and sell electric cars across the UAE. Verified battery health, real-world range and monthly running costs on every listing. Free on iOS and Android."
     />
+    <meta
+      name="keywords"
+      content="electric cars UAE, EV marketplace Dubai, buy electric car UAE, sell EV Dubai, used electric cars Abu Dhabi, EV dealership UAE, battery health check"
+    />
+    <meta name="author" content="EV Souk" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://evsoukae.com/" />
+
+    <!-- Language targeting. NOTE: both point at one URL because the AR view is
+         client-side. Move to /ar/ server-rendered pages for full bilingual SEO. -->
+    <link rel="alternate" hreflang="en-ae" href="https://evsoukae.com/" />
+    <link
+      rel="alternate"
+      hreflang="ar-ae"
+      href="https://evsoukae.com/?lang=ar"
+    />
+    <link rel="alternate" hreflang="x-default" href="https://evsoukae.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EV Souk" />
+    <meta
+      property="og:title"
+      content="EV Souk — Every Electric Car in the UAE, One Marketplace"
+    />
+    <meta
+      property="og:description"
+      content="Buy and sell electric cars across the UAE. Verified battery health, real-world range and monthly running costs on every listing. Free on iOS and Android."
+    />
+    <meta property="og:url" content="https://evsoukae.com/" />
+    <meta
+      property="og:image"
+      content="https://evsoukae.com/social/evsouk-og-share.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="EV Souk — the marketplace for electric cars in the UAE"
+    />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="EV Souk — Every Electric Car in the UAE, One Marketplace"
+    />
+    <meta
+      name="twitter:description"
+      content="Buy and sell electric cars across the UAE. Verified battery health, real-world range and monthly running costs on every listing. Free on iOS and Android."
+    />
+    <meta
+      name="twitter:image"
+      content="https://evsoukae.com/social/evsouk-og-share.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="EV Souk — the marketplace for electric cars in the UAE"
+    />
+
+    <!-- Geo -->
+    <meta name="geo.region" content="AE-DU" />
+    <meta name="geo.placename" content="Dubai, United Arab Emirates" />
+
+    <!-- Icons, theme, PWA -->
+    <link rel="icon" href="brand/evsouk-favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="brand/evsouk-app-icon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#12795C" />
+    <meta name="apple-mobile-web-app-title" content="EV Souk" />
+    <meta name="application-name" content="EV Souk" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <style>
-      /* ============================================================
-   TOKENS
-   ============================================================ */
-      :root {
-        --paper: #fbfcfa; /* page ground — barely-there green white */
-        --surface: #ffffff; /* cards, tiles, raised slabs             */
-        --surface-2: #edf3ec; /* tinted bands                           */
-        --pine: #0c2c22; /* deep forest — headings and body        */
-        --muted: #4a5b52; /* secondary text                         */
-        --green: #12795c; /* primary — emerald                      */
-        --green-deep: #0b5442; /* figures, prices, strong accents        */
-        --volt: #34c98a; /* charge signal — graphics only          */
-        --mint: #e3f0e7; /* soft fills                             */
-        --line: rgba(12, 44, 34, 0.13);
-        --line-soft: rgba(12, 44, 34, 0.07);
 
-        --display: 'Bricolage Grotesque', system-ui, sans-serif;
-        --body: 'IBM Plex Sans', system-ui, sans-serif;
-        --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
 
-        --pad: clamp(20px, 5vw, 72px);
-        --band: clamp(72px, 11vw, 140px);
-        --radius: 18px;
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      html[dir='rtl'] {
-        --display: 'Reem Kufi', system-ui, sans-serif;
-        --body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-      }
-
-      /* ============================================================
-   BASE
-   ============================================================ */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-        -webkit-text-size-adjust: 100%;
-      }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--pine);
-        font-family: var(--body);
-        font-size: 16px;
-        line-height: 1.65;
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-      }
-      img,
-      svg {
-        display: block;
-        max-width: 100%;
-      }
-      button {
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
-        border: 0;
-        background: none;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      :focus-visible {
-        outline: 2px solid var(--green);
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-      ::selection {
-        background: var(--green);
-        color: var(--paper);
-      }
-
-      h1,
-      h2,
-      h3 {
-        font-family: var(--display);
-        font-weight: 800;
-        line-height: 1.02;
-        letter-spacing: -0.03em;
-        margin: 0;
-      }
-      html[dir='rtl'] h1,
-      html[dir='rtl'] h2,
-      html[dir='rtl'] h3 {
-        letter-spacing: 0;
-        line-height: 1.28;
-        font-weight: 700;
-      }
-      p {
-        margin: 0;
-      }
-
-      .wrap {
-        width: 100%;
-        max-width: 1240px;
-        margin-inline: auto;
-        padding-inline: var(--pad);
-      }
-      .band {
-        padding-block: var(--band);
-        position: relative;
-      }
-
-      .eyebrow {
-        font-family: var(--mono);
-        font-size: 11.5px;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--green);
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 22px;
-      }
-      html[dir='rtl'] .eyebrow {
-        font-family: var(--body);
-        letter-spacing: 0;
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .eyebrow::before {
-        content: '';
-        width: 22px;
-        height: 1px;
-        background: var(--green);
-        flex: none;
-      }
-
-      .h2 {
-        font-size: clamp(34px, 5.4vw, 62px);
-        max-width: 16ch;
-      }
-      .lede {
-        color: var(--muted);
-        font-size: clamp(16px, 1.6vw, 18.5px);
-        max-width: 56ch;
-        margin-top: 20px;
-      }
-
-      /* Lattice — the mashrabiya motif, used as ambient texture */
-      .lattice {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        opacity: 1;
-        background-image:
-          repeating-linear-gradient(
-            45deg,
-            transparent 0 27px,
-            var(--line-soft) 27px 28px
-          ),
-          repeating-linear-gradient(
-            -45deg,
-            transparent 0 27px,
-            var(--line-soft) 27px 28px
-          ),
-          repeating-linear-gradient(
-            0deg,
-            transparent 0 39px,
-            var(--line-soft) 39px 40px
-          ),
-          repeating-linear-gradient(
-            90deg,
-            transparent 0 39px,
-            var(--line-soft) 39px 40px
-          );
-        -webkit-mask-image: radial-gradient(
-          circle at 50% 0%,
-          #000,
-          transparent 72%
-        );
-        mask-image: radial-gradient(circle at 50% 0%, #000, transparent 72%);
-      }
-
-      /* ============================================================
-   SCROLL CHARGE GAUGE  (signature element)
-   ============================================================ */
-      .gauge {
-        position: fixed;
-        inset-block: 0;
-        inset-inline-start: 0;
-        width: 56px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        z-index: 60;
-        pointer-events: none;
-        border-inline-end: 1px solid var(--line-soft);
-        background: linear-gradient(
-          to bottom,
-          transparent,
-          rgba(237, 243, 236, 0.85),
-          transparent
-        );
-      }
-      .gauge__cell {
-        width: 15px;
-        height: 15px;
-        transform: rotate(45deg);
-        border: 1px solid var(--line);
-        transition:
-          background 0.35s var(--ease),
-          box-shadow 0.35s var(--ease),
-          border-color 0.35s;
-      }
-      .gauge__cell.is-on {
-        background: var(--green);
-        border-color: var(--green-deep);
-        box-shadow: 0 0 10px rgba(18, 121, 92, 0.3);
-      }
-      .gauge__pct {
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--green);
-        writing-mode: vertical-rl;
-        letter-spacing: 0.16em;
-        margin-block-start: 14px;
-      }
-      html[dir='rtl'] .gauge__pct {
-        writing-mode: horizontal-tb;
-      }
-
-      /* ============================================================
-   NAV
-   ============================================================ */
-      .nav {
-        position: fixed;
-        inset-block-start: 0;
-        inset-inline: 0;
-        z-index: 70;
-        padding-inline-start: 56px;
-        transition:
-          background 0.4s var(--ease),
-          border-color 0.4s;
-        border-block-end: 1px solid transparent;
-      }
-      .nav.is-stuck {
-        background: rgba(251, 252, 250, 0.88);
-        backdrop-filter: blur(16px);
-        border-block-end-color: var(--line-soft);
-      }
-      .nav__in {
-        display: flex;
-        align-items: center;
-        gap: 28px;
-        height: 70px;
-      }
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-family: var(--display);
-        font-size: 19px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        flex: none;
-      }
-      .logo__mark {
-        width: 26px;
-        height: 26px;
-        flex: none;
-      }
-      .logo__mark path {
-        stroke: var(--green);
-        stroke-width: 1.4;
-        fill: none;
-      }
-      .logo__mark .bolt {
-        fill: var(--green);
-        stroke: none;
-      }
-      .nav__links {
-        display: flex;
-        gap: 26px;
-        margin-inline-start: auto;
-      }
-      .nav__links a {
-        font-size: 14.5px;
-        color: var(--muted);
-        transition: color 0.25s;
-      }
-      .nav__links a:hover {
-        color: var(--pine);
-      }
-      .nav__end {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex: none;
-      }
-
-      .lang {
-        font-family: var(--mono);
-        font-size: 12px;
-        letter-spacing: 0.1em;
-        border: 1px solid var(--line);
-        padding: 8px 13px;
-        border-radius: 100px;
-        color: var(--muted);
-        transition:
-          border-color 0.25s,
-          color 0.25s;
-      }
-      .lang:hover {
-        border-color: var(--green);
-        color: var(--green);
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        padding: 13px 22px;
-        border-radius: 100px;
-        font-size: 14.5px;
-        font-weight: 600;
-        transition:
-          transform 0.25s var(--ease),
-          box-shadow 0.25s,
-          background 0.25s,
-          border-color 0.25s;
-      }
-      .btn--solid {
-        background: var(--green);
-        color: var(--paper);
-        box-shadow: 0 0 0 rgba(18, 121, 92, 0);
-      }
-      .btn--solid:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(18, 121, 92, 0.26);
-      }
-      .btn--ghost {
-        border: 1px solid var(--line);
-        color: var(--pine);
-      }
-      .btn--ghost:hover {
-        border-color: var(--green);
-        color: var(--green);
-        transform: translateY(-2px);
-      }
-      .nav__burger {
-        display: none;
-      }
-
-      /* ============================================================
-   HERO
-   ============================================================ */
-      .hero {
-        position: relative;
-        padding-block: clamp(112px, 16vw, 168px) 0;
-        padding-inline-start: 56px;
-        overflow: hidden;
-      }
-      .hero__grid {
-        position: relative;
-        z-index: 2;
-        display: grid;
-        grid-template-columns: 1.08fr 0.92fr;
-        gap: clamp(28px, 5vw, 72px);
-        align-items: center;
-      }
-      .hero h1 {
-        font-size: clamp(44px, 7.4vw, 92px);
-      }
-      .hero h1 .line {
-        display: block;
-        overflow: hidden;
-      }
-      .hero h1 .line span {
-        display: block;
-        transform: translateY(105%);
-        animation: rise 0.95s var(--ease) forwards;
-      }
-      .hero h1 .line:nth-child(2) span {
-        animation-delay: 0.1s;
-      }
-      .hero h1 .line:nth-child(3) span {
-        animation-delay: 0.2s;
-      }
-      @keyframes rise {
-        to {
-          transform: translateY(0);
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://evsoukae.com/#organization",
+          "name": "EV Souk",
+          "alternateName": "إي في سوق",
+          "url": "https://evsoukae.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://evsoukae.com/brand/evsouk-logo-primary.svg"
+          },
+          "image": "https://evsoukae.com/social/evsouk-og-share.png",
+          "description": "Buy and sell electric cars across the UAE. Verified battery health, real-world range and monthly running costs on every listing. Free on iOS and Android.",
+          "email": "info@evsoukae.com",
+          "telephone": "+971542743438",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dubai",
+            "addressCountry": "AE"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+971542743438",
+              "email": "info@evsoukae.com",
+              "contactType": "customer support",
+              "areaServed": "AE",
+              "availableLanguage": ["en", "ar"]
+            }
+          ],
+          "sameAs": [
+            "https://instagram.com/evsoukae",
+            "https://www.tiktok.com/@evsoukae",
+            "https://snapchat.com/add/evsoukae",
+            "https://www.linkedin.com/company/ev-souk"
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://evsoukae.com/#website",
+          "url": "https://evsoukae.com",
+          "name": "EV Souk",
+          "description": "Buy and sell electric cars across the UAE. Verified battery health, real-world range and monthly running costs on every listing. Free on iOS and Android.",
+          "publisher": {
+            "@id": "https://evsoukae.com/#organization"
+          },
+          "inLanguage": ["en-AE", "ar-AE"]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "MobileApplication",
+          "name": "EV Souk",
+          "operatingSystem": "iOS, Android",
+          "applicationCategory": "ShoppingApplication",
+          "description": "Buy and sell electric cars across the UAE. Verified battery health, real-world range and monthly running costs on every listing. Free on iOS and Android.",
+          "url": "https://evsoukae.com",
+          "publisher": {
+            "@id": "https://evsoukae.com/#organization"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "AED"
+          },
+          "featureList": [
+            "Verified battery state of health on every listing",
+            "Real-world range adjusted for UAE conditions",
+            "Nearby charging points on the map",
+            "Emirates ID and trade licence verified sellers",
+            "Live price bands by model, year and mileage",
+            "Ownership transfer checklist"
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does it cost anything to list my car on EV Souk?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nothing, for private sellers. You can post, chat and sell without paying. Optional boosts move a listing to the top of search, and dealerships pay a monthly subscription based on how many cars they keep live."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does EV Souk check battery health?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sellers connect the car's own diagnostics through the app, or upload a report from an approved EV inspection centre. Listings without a reading are marked clearly, so you always know which is which."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which emirates does EV Souk cover?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. You can search a single emirate or the whole country, and filter by how far you're willing to travel for a viewing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does EV Souk handle payment between buyer and seller?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Money moves directly between the two of you at the registration centre. The app gives you a step-by-step transfer checklist and a record of what was agreed in chat, so nothing is left to memory."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the EV Souk app available in Arabic?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Fully — interface, listings, chat and support, in Arabic and English. Switch language any time from settings, and the app follows your phone's setting by default."
+              }
+            }
+          ]
         }
-      }
-      .hero .accent {
-        color: var(--green);
-      }
-      .hero__sub {
-        color: var(--muted);
-        font-size: clamp(16px, 1.7vw, 19px);
-        max-width: 46ch;
-        margin-top: 26px;
-        opacity: 0;
-        animation: fade 0.8s 0.45s var(--ease) forwards;
-      }
-      @keyframes fade {
-        to {
-          opacity: 1;
-        }
-      }
-      .hero__cta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 34px;
-        opacity: 0;
-        animation: fade 0.8s 0.6s var(--ease) forwards;
-      }
-
-      .stats {
-        display: flex;
-        gap: clamp(20px, 4vw, 48px);
-        margin-top: 52px;
-        padding-block-start: 28px;
-        border-block-start: 1px solid var(--line-soft);
-        opacity: 0;
-        animation: fade 0.8s 0.75s var(--ease) forwards;
-      }
-      .stat__n {
-        font-family: var(--mono);
-        font-size: clamp(24px, 3vw, 34px);
-        color: var(--green-deep);
-        line-height: 1;
-      }
-      .stat__l {
-        font-size: 12.5px;
-        color: var(--muted);
-        margin-top: 8px;
-        max-width: 16ch;
-        line-height: 1.4;
-      }
-
-      /* Phone */
-      .phone {
-        position: relative;
-        width: min(310px, 86vw);
-        margin-inline: auto;
-        aspect-ratio: 9/19;
-        border-radius: 44px;
-        padding: 11px;
-        background: linear-gradient(160deg, #1d4438, #0c2c22);
-        box-shadow:
-          0 30px 70px rgba(12, 44, 34, 0.22),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-        animation: float 7s ease-in-out infinite;
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-14px);
-        }
-      }
-      .phone::after {
-        content: '';
-        position: absolute;
-        inset-block-start: 11px;
-        inset-inline: 50%;
-        width: 96px;
-        height: 22px;
-        transform: translateX(-50%);
-        background: #0c2c22;
-        border-radius: 0 0 14px 14px;
-        z-index: 4;
-      }
-      html[dir='rtl'] .phone::after {
-        transform: translateX(50%);
-      }
-      .screen {
-        position: relative;
-        height: 100%;
-        border-radius: 34px;
-        overflow: hidden;
-        background: var(--surface-2);
-        display: flex;
-        flex-direction: column;
-      }
-      .screen__bar {
-        padding: 26px 18px 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-family: var(--mono);
-        font-size: 10px;
-        color: var(--muted);
-      }
-      .screen__search {
-        margin: 4px 14px 12px;
-        padding: 10px 13px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        font-size: 11.5px;
-        color: var(--muted);
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-      .screen__list {
-        flex: 1;
-        padding: 0 14px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        overflow: hidden;
-      }
-
-      .card {
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 12px;
-        background:
-          linear-gradient(150deg, rgba(18, 121, 92, 0.055), transparent 60%),
-          var(--surface);
-      }
-      .card--live {
-        position: relative;
-      }
-      .card__img {
-        height: 84px;
-        border-radius: 9px;
-        margin-block-end: 11px;
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(120deg, #dcebe2, #eff5ee);
-      }
-      .card__img svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-      .card__tag {
-        position: absolute;
-        inset-block-start: 7px;
-        inset-inline-start: 7px;
-        font-family: var(--mono);
-        font-size: 8.5px;
-        letter-spacing: 0.08em;
-        background: var(--green);
-        color: var(--paper);
-        padding: 2px 6px;
-        border-radius: 4px;
-      }
-      .card__t {
-        font-size: 12.5px;
-        font-weight: 600;
-        line-height: 1.3;
-      }
-      .card__m {
-        font-family: var(--mono);
-        font-size: 9.5px;
-        color: var(--muted);
-        margin-top: 3px;
-      }
-      .card__row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 9px;
-        padding-block-start: 9px;
-        border-block-start: 1px solid var(--line-soft);
-      }
-      .card__p {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--green-deep);
-      }
-      .chip {
-        font-family: var(--mono);
-        font-size: 9px;
-        color: var(--green);
-        border: 1px solid rgba(18, 121, 92, 0.26);
-        background: rgba(18, 121, 92, 0.06);
-        border-radius: 100px;
-        padding: 2px 7px;
-      }
-      .fade-swap {
-        animation: swap 0.6s var(--ease);
-      }
-      @keyframes swap {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-      }
-
-      /* ============================================================
-   TICKER — the market floor
-   ============================================================ */
-      .ticker {
-        border-block: 1px solid var(--line-soft);
-        background: var(--surface-2);
-        overflow: hidden;
-        padding-inline-start: 56px;
-      }
-      .ticker__in {
-        display: flex;
-        align-items: center;
-        height: 52px;
-      }
-      .ticker__label {
-        flex: none;
-        padding-inline: 18px;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        border-inline-end: 1px solid var(--line-soft);
-        font-family: var(--mono);
-        font-size: 10.5px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--green);
-        background: var(--paper);
-      }
-      html[dir='rtl'] .ticker__label {
-        font-family: var(--body);
-        letter-spacing: 0;
-        font-size: 12px;
-      }
-      .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--volt);
-        animation: pulse 1.8s infinite;
-      }
-      @keyframes pulse {
-        50% {
-          opacity: 0.25;
-        }
-      }
-      .ticker__mask {
-        overflow: hidden;
-        flex: 1;
-      }
-      .ticker__track {
-        display: flex;
-        gap: 44px;
-        white-space: nowrap;
-        width: max-content;
-        animation: marquee 46s linear infinite;
-      }
-      html[dir='rtl'] .ticker__track {
-        animation-name: marquee-rtl;
-      }
-      @keyframes marquee {
-        to {
-          transform: translateX(-50%);
-        }
-      }
-      @keyframes marquee-rtl {
-        to {
-          transform: translateX(50%);
-        }
-      }
-      .ticker:hover .ticker__track {
-        animation-play-state: paused;
-      }
-      .ticker__item {
-        font-family: var(--mono);
-        font-size: 12.5px;
-        color: var(--muted);
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .ticker__item b {
-        color: var(--pine);
-        font-weight: 500;
-      }
-      .ticker__item i {
-        color: var(--green);
-        font-style: normal;
-      }
-
-      /* ============================================================
-   FEATURES
-   ============================================================ */
-      .feat__head {
-        display: grid;
-        grid-template-columns: 1fr 0.8fr;
-        gap: 40px;
-        align-items: end;
-        margin-bottom: 60px;
-      }
-      .grid3 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1px;
-        background: var(--line-soft);
-        border: 1px solid var(--line-soft);
-        border-radius: var(--radius);
-        overflow: hidden;
-      }
-      .tile {
-        background: var(--surface);
-        padding: 38px 32px;
-        transition: background 0.4s var(--ease);
-        position: relative;
-      }
-      .tile:hover {
-        background: var(--surface-2);
-      }
-      .tile__ico {
-        width: 38px;
-        height: 38px;
-        margin-bottom: 26px;
-      }
-      .tile__ico * {
-        stroke: var(--green);
-        stroke-width: 1.4;
-        fill: none;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .tile h3 {
-        font-size: 20px;
-        letter-spacing: -0.01em;
-      }
-      .tile p {
-        color: var(--muted);
-        font-size: 14.5px;
-        margin-top: 12px;
-      }
-
-      /* ============================================================
-   AUDIENCE TABS
-   ============================================================ */
-      .aud {
-        background: var(--surface-2);
-        border-block: 1px solid var(--line-soft);
-      }
-      .tabs {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-bottom: 46px;
-      }
-      .tab {
-        padding: 11px 22px;
-        border: 1px solid var(--line);
-        border-radius: 100px;
-        font-size: 14.5px;
-        color: var(--muted);
-        transition: all 0.3s var(--ease);
-      }
-      .tab:hover {
-        color: var(--pine);
-      }
-      .tab.is-active {
-        background: var(--green);
-        border-color: var(--green);
-        color: var(--paper);
-        font-weight: 600;
-      }
-      .panel {
-        display: none;
-        grid-template-columns: 1fr 1fr;
-        gap: clamp(30px, 6vw, 80px);
-        align-items: center;
-      }
-      .panel.is-active {
-        display: grid;
-        animation: swap 0.5s var(--ease);
-      }
-      .panel h3 {
-        font-size: clamp(26px, 3.4vw, 40px);
-      }
-      .list {
-        list-style: none;
-        padding: 0;
-        margin: 26px 0 0;
-      }
-      .list li {
-        display: flex;
-        gap: 14px;
-        padding-block: 14px;
-        border-block-start: 1px solid var(--line-soft);
-        font-size: 15px;
-        color: var(--muted);
-      }
-      .list li:first-child {
-        border-block-start: 0;
-      }
-      .list b {
-        color: var(--pine);
-        font-weight: 600;
-        display: block;
-        margin-bottom: 2px;
-      }
-      .list .n {
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--green);
-        padding-block-start: 4px;
-        flex: none;
-      }
-      .mock {
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 22px;
-        background: var(--surface);
-      }
-      .mock__h {
-        font-family: var(--mono);
-        font-size: 10.5px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--muted);
-        padding-block-end: 14px;
-        border-block-end: 1px solid var(--line-soft);
-        display: flex;
-        justify-content: space-between;
-      }
-      html[dir='rtl'] .mock__h {
-        font-family: var(--body);
-        letter-spacing: 0;
-        font-size: 12px;
-      }
-      .row {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding-block: 15px;
-        border-block-end: 1px solid var(--line-soft);
-      }
-      .row:last-child {
-        border: 0;
-        padding-block-end: 0;
-      }
-      .row__sq {
-        width: 44px;
-        height: 44px;
-        border-radius: 9px;
-        background: linear-gradient(140deg, #e3f0e7, #f3f8f2);
-        flex: none;
-        display: grid;
-        place-items: center;
-        font-family: var(--mono);
-        font-size: 9px;
-        color: var(--green);
-      }
-      .row__t {
-        font-size: 13.5px;
-        font-weight: 600;
-      }
-      .row__s {
-        font-family: var(--mono);
-        font-size: 10.5px;
-        color: var(--muted);
-      }
-      .row__e {
-        margin-inline-start: auto;
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--green-deep);
-        text-align: end;
-      }
-      .bar {
-        height: 5px;
-        border-radius: 100px;
-        background: var(--line);
-        overflow: hidden;
-        margin-top: 7px;
-        width: 96px;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        background: var(--volt);
-        width: 0;
-        transition: width 1.1s var(--ease);
-      }
-
-      /* ============================================================
-   CALCULATOR
-   ============================================================ */
-      .calc {
-        display: grid;
-        grid-template-columns: 0.95fr 1.05fr;
-        gap: clamp(30px, 6vw, 76px);
-        align-items: center;
-      }
-      .calc__box {
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: clamp(24px, 3.4vw, 38px);
-        background:
-          linear-gradient(160deg, rgba(18, 121, 92, 0.06), transparent 55%),
-          var(--surface);
-      }
-      .calc__lbl {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        font-size: 14px;
-        color: var(--muted);
-        margin-bottom: 14px;
-      }
-      .calc__val {
-        font-family: var(--mono);
-        font-size: 20px;
-        color: var(--green-deep);
-      }
-      input[type='range'] {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 100%;
-        height: 3px;
-        background: var(--line);
-        border-radius: 100px;
-        outline-offset: 8px;
-      }
-      input[type='range']::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        background: var(--green);
-        cursor: grab;
-        box-shadow: 0 0 0 5px rgba(18, 121, 92, 0.14);
-      }
-      input[type='range']::-moz-range-thumb {
-        width: 22px;
-        height: 22px;
-        border: 0;
-        border-radius: 50%;
-        background: var(--green);
-        cursor: grab;
-        box-shadow: 0 0 0 5px rgba(18, 121, 92, 0.14);
-      }
-      .cmp {
-        margin-top: 34px;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-      .cmp__r span {
-        display: flex;
-        justify-content: space-between;
-        font-size: 13.5px;
-        margin-bottom: 9px;
-      }
-      .cmp__r span em {
-        font-family: var(--mono);
-        font-style: normal;
-        font-size: 15px;
-      }
-      .cmp__bar {
-        height: 10px;
-        border-radius: 100px;
-        background: var(--line-soft);
-        overflow: hidden;
-      }
-      .cmp__bar i {
-        display: block;
-        height: 100%;
-        border-radius: 100px;
-        width: 0;
-        transition: width 0.9s var(--ease);
-      }
-      .b-petrol {
-        background: linear-gradient(90deg, #c3cbc4, #9da9a0);
-      }
-      .b-ev {
-        background: linear-gradient(90deg, var(--volt), var(--green));
-      }
-      .saved {
-        margin-top: 30px;
-        padding-block-start: 24px;
-        border-block-start: 1px solid var(--line);
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
-      .saved__n {
-        font-family: var(--mono);
-        font-size: clamp(28px, 4vw, 42px);
-        color: var(--green-deep);
-        line-height: 1;
-      }
-      .note {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 18px;
-        opacity: 0.75;
-      }
-
-      /* ============================================================
-   STEPS
-   ============================================================ */
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 28px;
-        margin-top: 60px;
-        counter-reset: s;
-      }
-      .step {
-        position: relative;
-        padding-block-start: 30px;
-        border-block-start: 1px solid var(--line);
-      }
-      .step__n {
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--green);
-        letter-spacing: 0.14em;
-      }
-      .step h3 {
-        font-size: 22px;
-        margin-top: 16px;
-      }
-      .step p {
-        color: var(--muted);
-        font-size: 14.5px;
-        margin-top: 11px;
-      }
-      .step::before {
-        content: '';
-        position: absolute;
-        inset-block-start: -1px;
-        inset-inline-start: 0;
-        width: 0;
-        height: 1px;
-        background: var(--green);
-        transition: width 1s var(--ease);
-      }
-      .step.is-in::before {
-        width: 100%;
-      }
-
-      /* ============================================================
-   DEALERS
-   ============================================================ */
-      .deal {
-        background: var(--paper);
-        border-block: 1px solid var(--line-soft);
-      }
-      .deal__in {
-        display: grid;
-        grid-template-columns: 1fr 0.85fr;
-        gap: clamp(30px, 6vw, 80px);
-        align-items: center;
-      }
-      .kpi {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1px;
-        background: var(--line-soft);
-        border: 1px solid var(--line-soft);
-        border-radius: var(--radius);
-        overflow: hidden;
-      }
-      .kpi div {
-        background: var(--surface);
-        padding: 28px 24px;
-      }
-      .kpi b {
-        display: block;
-        font-family: var(--mono);
-        font-size: 28px;
-        color: var(--green-deep);
-        font-weight: 400;
-      }
-      .kpi span {
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-
-      /* ============================================================
-   FAQ
-   ============================================================ */
-      .faq {
-        max-width: 860px;
-        margin-inline: auto;
-        margin-top: 54px;
-      }
-      .q {
-        border-block-end: 1px solid var(--line-soft);
-      }
-      .q__b {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding-block: 24px;
-        text-align: start;
-        font-size: clamp(16px, 2vw, 20px);
-        font-family: var(--display);
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        transition: color 0.25s;
-      }
-      html[dir='rtl'] .q__b {
-        font-weight: 600;
-        letter-spacing: 0;
-      }
-      .q__b:hover {
-        color: var(--green);
-      }
-      .q__i {
-        flex: none;
-        width: 26px;
-        height: 26px;
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        position: relative;
-        transition: 0.35s var(--ease);
-      }
-      .q__i::before,
-      .q__i::after {
-        content: '';
-        position: absolute;
-        background: var(--green);
-        transition: 0.35s var(--ease);
-      }
-      .q__i::before {
-        width: 11px;
-        height: 1.4px;
-      }
-      .q__i::after {
-        width: 1.4px;
-        height: 11px;
-      }
-      .q.is-open .q__i {
-        background: var(--green);
-        border-color: var(--green);
-        transform: rotate(135deg);
-      }
-      .q.is-open .q__i::before,
-      .q.is-open .q__i::after {
-        background: var(--paper);
-      }
-      .q.is-open .q__i::after {
-        opacity: 0;
-      }
-      .q__a {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.45s var(--ease);
-      }
-      .q__a p {
-        color: var(--muted);
-        font-size: 15px;
-        padding-block-end: 26px;
-        max-width: 70ch;
-      }
-
-      /* ============================================================
-   DOWNLOAD
-   ============================================================ */
-      .dl {
-        position: relative;
-        overflow: hidden;
-        text-align: center;
-      }
-      .dl__glow {
-        position: absolute;
-        inset-block-start: -30%;
-        inset-inline-start: 50%;
-        width: min(900px, 120vw);
-        aspect-ratio: 1;
-        transform: translateX(-50%);
-        background: radial-gradient(
-          circle,
-          rgba(52, 201, 138, 0.2),
-          transparent 62%
-        );
-        pointer-events: none;
-      }
-      .dl h2 {
-        margin-inline: auto;
-        font-size: clamp(36px, 6vw, 74px);
-        max-width: 14ch;
-      }
-      .dl .lede {
-        margin-inline: auto;
-      }
-      .dl__row {
-        display: flex;
-        gap: 14px;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin-top: 40px;
-        position: relative;
-        z-index: 2;
-      }
-      .store {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 13px 24px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--surface);
-        transition:
-          transform 0.3s var(--ease),
-          border-color 0.3s,
-          box-shadow 0.3s;
-      }
-      .store:hover {
-        transform: translateY(-3px);
-        border-color: var(--green);
-        box-shadow: 0 14px 34px rgba(12, 44, 34, 0.13);
-      }
-      .store svg {
-        width: 26px;
-        height: 26px;
-        flex: none;
-      }
-      .store__t {
-        text-align: start;
-        line-height: 1.25;
-      }
-      .store__t small {
-        display: block;
-        font-size: 10.5px;
-        color: var(--muted);
-        font-family: var(--mono);
-        letter-spacing: 0.06em;
-      }
-      html[dir='rtl'] .store__t small {
-        font-family: var(--body);
-        letter-spacing: 0;
-      }
-      .store__t b {
-        font-size: 15.5px;
-        font-weight: 600;
-      }
-      .qr {
-        margin-top: 44px;
-        display: inline-flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        position: relative;
-        z-index: 2;
-      }
-      .qr__box {
-        width: 124px;
-        height: 124px;
-        padding: 9px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-      }
-      .qr small {
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--muted);
-        letter-spacing: 0.08em;
-      }
-      html[dir='rtl'] .qr small {
-        font-family: var(--body);
-        letter-spacing: 0;
-      }
-
-      /* ============================================================
-   FOOTER
-   ============================================================ */
-      .foot {
-        border-block-start: 1px solid var(--line-soft);
-        padding-block: 56px 40px;
-        padding-inline-start: 56px;
-      }
-      .foot__in {
-        display: grid;
-        grid-template-columns: 1.4fr 1fr 1fr 1fr;
-        gap: 38px;
-      }
-      .foot h4 {
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--muted);
-        margin: 0 0 18px;
-        font-weight: 400;
-      }
-      html[dir='rtl'] .foot h4 {
-        font-family: var(--body);
-        letter-spacing: 0;
-        font-size: 13px;
-      }
-      .foot ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-      }
-      .foot a {
-        font-size: 14px;
-        color: var(--muted);
-        transition: color 0.25s;
-      }
-      .foot a:hover {
-        color: var(--green);
-      }
-      .foot__bot {
-        margin-top: 52px;
-        padding-block-start: 24px;
-        border-block-start: 1px solid var(--line-soft);
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-
-      /* ============================================================
-   REVEAL
-   ============================================================ */
-      .rv {
-        opacity: 0;
-        transform: translateY(26px);
-        transition:
-          opacity 0.8s var(--ease),
-          transform 0.8s var(--ease);
-      }
-      .rv.is-in {
-        opacity: 1;
-        transform: none;
-      }
-
-      /* ============================================================
-   RESPONSIVE
-   ============================================================ */
-      @media (max-width: 1000px) {
-        .hero__grid,
-        .feat__head,
-        .panel.is-active,
-        .calc,
-        .deal__in {
-          grid-template-columns: 1fr;
-        }
-        .hero__grid {
-          gap: 56px;
-        }
-        .grid3,
-        .steps {
-          grid-template-columns: 1fr;
-        }
-        .foot__in {
-          grid-template-columns: 1fr 1fr;
-        }
-        .nav__links {
-          display: none;
-        }
-        .gauge {
-          inset-block-end: auto;
-          inset-block-start: 0;
-          inset-inline: 0;
-          width: auto;
-          height: 3px;
-          flex-direction: row;
-          gap: 2px;
-          border: 0;
-          background: none;
-          padding: 0;
-        }
-        .gauge__cell {
-          transform: none;
-          height: 3px;
-          flex: 1;
-          border: 0;
-          background: var(--line-soft);
-        }
-        .gauge__cell.is-on {
-          box-shadow: none;
-        }
-        .gauge__pct {
-          display: none;
-        }
-        .nav,
-        .hero,
-        .ticker,
-        .foot {
-          padding-inline-start: 0;
-        }
-        .nav__burger {
-          display: inline-flex;
-        }
-        .nav__end .btn--solid {
-          display: none;
-        }
-      }
-      @media (max-width: 600px) {
-        .stats {
-          flex-wrap: wrap;
-          gap: 26px;
-        }
-        .tile {
-          padding: 30px 24px;
-        }
-        .kpi {
-          grid-template-columns: 1fr;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.001ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.001ms !important;
-        }
-        html {
-          scroll-behavior: auto;
-        }
-        .rv {
-          opacity: 1;
-          transform: none;
-        }
-        .hero h1 .line span {
-          transform: none;
-        }
-        .hero__sub,
-        .hero__cta,
-        .stats {
-          opacity: 1;
-        }
-      }
-    </style>
+      ]
+    </script>
   </head>
   <body>
     <!-- ══ SCROLL CHARGE GAUGE ══ -->
@@ -1487,14 +234,15 @@
     <header class="nav" id="nav">
       <div class="wrap nav__in">
         <a href="#top" class="logo">
-          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 2 L30 16 L16 30 L2 16 Z" />
-            <path d="M16 8 L24 16 L16 24 L8 16 Z" />
-            <path class="bolt" d="M17 10 l-5.5 8 h4 L14.8 24 l5.7-8.4h-4.2z" />
+          <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
+            />
           </svg>
           <span data-en="EV Souk" data-ar="إي في سوق">EV Souk</span>
         </a>
-        <nav class="nav__links">
+        <nav class="nav__links" aria-label="Primary">
           <a href="#features" data-en="Features" data-ar="المزايا">Features</a>
           <a href="#who" data-en="Who it's for" data-ar="لمن التطبيق"
             >Who it's for</a
@@ -1520,1293 +268,1379 @@
       </div>
     </header>
 
-    <!-- ══ HERO ══ -->
-    <section class="hero" id="top">
-      <div class="lattice"></div>
-      <div class="wrap hero__grid">
-        <div>
-          <h1>
-            <span class="line"
-              ><span data-en="Every electric car" data-ar="كل سيارة كهربائية"
-                >Every electric car</span
-              ></span
-            >
-            <span class="line"
-              ><span data-en="in the UAE." data-ar="في الإمارات."
-                >in the UAE.</span
-              ></span
-            >
-            <span class="line"
-              ><span class="accent" data-en="One souk." data-ar="سوقٌ واحد."
-                >One souk.</span
-              ></span
-            >
-          </h1>
-          <p
-            class="hero__sub"
-            data-en="Browse verified EVs from private sellers and dealerships across all seven emirates — with battery health, real-world range, and monthly running cost on every single listing."
-            data-ar="تصفّح سيارات كهربائية موثّقة من الأفراد والوكلاء في الإمارات السبع — مع تقرير صحة البطارية والمدى الحقيقي وتكلفة التشغيل الشهرية في كل إعلان."
-          >
-            Browse verified EVs from private sellers and dealerships across all
-            seven emirates — with battery health, real-world range, and monthly
-            running cost on every single listing.
-          </p>
-          <div class="hero__cta">
-            <a
-              href="#download"
-              class="btn btn--solid"
-              data-en="Download EV Souk"
-              data-ar="حمّل إي في سوق"
-              >Download EV Souk</a
-            >
-            <a
-              href="#who"
-              class="btn btn--ghost"
-              data-en="Selling a car?"
-              data-ar="تبيع سيارتك؟"
-              >Selling a car?</a
-            >
-          </div>
-          <div class="stats">
-            <div>
-              <div class="stat__n" data-count="4200" data-suffix="+">0</div>
-              <div
-                class="stat__l"
-                data-en="EVs listed nationwide"
-                data-ar="سيارة كهربائية معروضة"
-              >
-                EVs listed nationwide
-              </div>
-            </div>
-            <div>
-              <div class="stat__n" data-count="180" data-suffix="+">0</div>
-              <div
-                class="stat__l"
-                data-en="Verified dealerships"
-                data-ar="وكيل ومعرض موثّق"
-              >
-                Verified dealerships
-              </div>
-            </div>
-            <div>
-              <div
-                class="stat__n"
-                data-count="9"
-                data-suffix=" days"
-                data-suffix-ar=" أيام"
-              >
-                0
-              </div>
-              <div
-                class="stat__l"
-                data-en="Average time to sell"
-                data-ar="متوسط مدة البيع"
-              >
-                Average time to sell
-              </div>
-            </div>
-          </div>
-        </div>
+    <a class="skip" href="#main">Skip to content</a>
 
-        <!-- Phone -->
-        <div class="phone">
-          <div class="screen">
-            <div class="screen__bar">
-              <span>9:41</span><span>UAE · 5G</span>
-            </div>
-            <div class="screen__search">
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              <span
-                data-en="Search EVs in Dubai"
-                data-ar="ابحث عن سيارات في دبي"
-                >Search EVs in Dubai</span
-              >
-            </div>
-            <div class="screen__list" id="screenList"><!-- injected --></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ TICKER ══ -->
-    <div class="ticker">
-      <div class="ticker__in">
-        <div class="ticker__label">
-          <span class="dot"></span
-          ><span data-en="Sold this week" data-ar="بيعت هذا الأسبوع"
-            >Sold this week</span
-          >
-        </div>
-        <div class="ticker__mask">
-          <div class="ticker__track" id="ticker"><!-- injected --></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ FEATURES ══ -->
-    <section class="band" id="features">
-      <div class="wrap">
-        <div class="feat__head rv">
+    <main id="main">
+      <!-- ══ HERO ══ -->
+      <section class="hero" id="top">
+        <div class="lattice"></div>
+        <div class="wrap hero__grid">
           <div>
+            <h1>
+              <span class="line"
+                ><span data-en="Every electric car" data-ar="كل سيارة كهربائية"
+                  >Every electric car</span
+                ></span
+              >
+              <span class="line"
+                ><span data-en="in the UAE." data-ar="في الإمارات."
+                  >in the UAE.</span
+                ></span
+              >
+              <span class="line"
+                ><span class="accent" data-en="One souk." data-ar="سوقٌ واحد."
+                  >One souk.</span
+                ></span
+              >
+            </h1>
+            <p
+              class="hero__sub"
+              data-en="Browse verified EVs from private sellers and dealerships across all seven emirates — with battery health, real-world range, and monthly running cost on every single listing."
+              data-ar="تصفّح سيارات كهربائية موثّقة من الأفراد والوكلاء في الإمارات السبع — مع تقرير صحة البطارية والمدى الحقيقي وتكلفة التشغيل الشهرية في كل إعلان."
+            >
+              Browse verified EVs from private sellers and dealerships across
+              all seven emirates — with battery health, real-world range, and
+              monthly running cost on every single listing.
+            </p>
+            <div class="hero__cta">
+              <a
+                href="#download"
+                class="btn btn--solid"
+                data-en="Download EV Souk"
+                data-ar="حمّل إي في سوق"
+                >Download EV Souk</a
+              >
+              <a
+                href="#who"
+                class="btn btn--ghost"
+                data-en="Selling a car?"
+                data-ar="تبيع سيارتك؟"
+                >Selling a car?</a
+              >
+            </div>
+            <div class="stats">
+              <div>
+                <div class="stat__n" data-count="4200" data-suffix="+">0</div>
+                <div
+                  class="stat__l"
+                  data-en="EVs listed nationwide"
+                  data-ar="سيارة كهربائية معروضة"
+                >
+                  EVs listed nationwide
+                </div>
+              </div>
+              <div>
+                <div class="stat__n" data-count="180" data-suffix="+">0</div>
+                <div
+                  class="stat__l"
+                  data-en="Verified dealerships"
+                  data-ar="وكيل ومعرض موثّق"
+                >
+                  Verified dealerships
+                </div>
+              </div>
+              <div>
+                <div
+                  class="stat__n"
+                  data-count="9"
+                  data-suffix=" days"
+                  data-suffix-ar=" أيام"
+                >
+                  0
+                </div>
+                <div
+                  class="stat__l"
+                  data-en="Average time to sell"
+                  data-ar="متوسط مدة البيع"
+                >
+                  Average time to sell
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="phone">
+            <div class="screen">
+              <div class="screen__bar">
+                <span>9:41</span><span>UAE · 5G</span>
+              </div>
+              <div class="screen__search">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+                <span
+                  data-en="Search EVs in Dubai"
+                  data-ar="ابحث عن سيارات في دبي"
+                  >Search EVs in Dubai</span
+                >
+              </div>
+              <div class="screen__list" id="screenList"><!-- injected --></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ TICKER ══ -->
+      <div class="ticker">
+        <div class="ticker__in">
+          <div class="ticker__label">
+            <span class="dot"></span
+            ><span data-en="Sold this week" data-ar="بيعت هذا الأسبوع"
+              >Sold this week</span
+            >
+          </div>
+          <div class="ticker__mask">
+            <div class="ticker__track" id="ticker"><!-- injected --></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ FEATURES ══ -->
+      <section class="band" id="features">
+        <div class="wrap">
+          <div class="feat__head rv">
+            <div>
+              <div
+                class="eyebrow"
+                data-en="Built for electric"
+                data-ar="مصمّم للسيارات الكهربائية"
+              >
+                Built for electric
+              </div>
+              <h2
+                class="h2"
+                data-en="A used-car app can't tell you what a battery is worth."
+                data-ar="تطبيقات السيارات المستعملة لا تعرف قيمة البطارية."
+              >
+                A used-car app can't tell you what a battery is worth.
+              </h2>
+            </div>
+            <p
+              class="lede"
+              data-en="An EV is a battery with seats. We built the listing around that — so you know what you're buying before you drive across the emirates to see it."
+              data-ar="السيارة الكهربائية بطارية بمقاعد. بنينا الإعلان حول هذه الفكرة — لتعرف ما تشتريه قبل أن تقطع الإمارات لرؤيته."
+            >
+              An EV is a battery with seats. We built the listing around that —
+              so you know what you're buying before you drive across the
+              emirates to see it.
+            </p>
+          </div>
+
+          <div class="grid3 rv">
+            <article class="tile">
+              <svg class="tile__ico" viewBox="0 0 40 40">
+                <rect x="4" y="12" width="26" height="16" rx="3" />
+                <path d="M30 18h4v4h-4" />
+                <path d="M9 20h8M13 16v8" />
+              </svg>
+              <h3
+                data-en="Battery health, verified"
+                data-ar="صحة البطارية، موثّقة"
+              >
+                Battery health, verified
+              </h3>
+              <p
+                data-en="Every listing carries a state-of-health reading pulled from the car itself, not the seller's word. Degradation, charge cycles, and warranty years remaining."
+                data-ar="كل إعلان يحمل قراءة لحالة البطارية مأخوذة من السيارة نفسها لا من كلام البائع: نسبة التآكل ودورات الشحن وسنوات الضمان المتبقية."
+              >
+                Every listing carries a state-of-health reading pulled from the
+                car itself, not the seller's word. Degradation, charge cycles,
+                and warranty years remaining.
+              </p>
+            </article>
+            <article class="tile">
+              <svg class="tile__ico" viewBox="0 0 40 40">
+                <path d="M6 26c0-8 6-14 14-14s14 6 14 14" />
+                <path d="M20 26l7-8" />
+                <circle cx="20" cy="26" r="2" />
+              </svg>
+              <h3
+                data-en="Real range, not brochure range"
+                data-ar="المدى الحقيقي لا مدى الكتيّب"
+              >
+                Real range, not brochure range
+              </h3>
+              <p
+                data-en="We adjust the manufacturer figure for 45°C summers, air conditioning, and Sheikh Zayed Road speeds. The number you see is the number you'll drive."
+                data-ar="نعدّل رقم الشركة المصنّعة ليناسب صيف الـ45 درجة والتكييف وسرعات شارع الشيخ زايد. الرقم الذي تراه هو الرقم الذي ستقوده."
+              >
+                We adjust the manufacturer figure for 45°C summers, air
+                conditioning, and Sheikh Zayed Road speeds. The number you see
+                is the number you'll drive.
+              </p>
+            </article>
+            <article class="tile">
+              <svg class="tile__ico" viewBox="0 0 40 40">
+                <path
+                  d="M20 34s11-8.5 11-16a11 11 0 1 0-22 0c0 7.5 11 16 11 16z"
+                />
+                <path d="M21 12l-4 6h3l-1 5 4-6h-3z" />
+              </svg>
+              <h3 data-en="Chargers on the map" data-ar="الشواحن على الخريطة">
+                Chargers on the map
+              </h3>
+              <p
+                data-en="See DEWA, ADDC and private chargers around any listing before you commit — plus what a full charge costs at home versus on the road."
+                data-ar="شاهد شواحن ديوا وشركة أبوظبي والشواحن الخاصة حول أي إعلان قبل أن تقرر — مع تكلفة الشحن الكامل في المنزل وخارجه."
+              >
+                See DEWA, ADDC and private chargers around any listing before
+                you commit — plus what a full charge costs at home versus on the
+                road.
+              </p>
+            </article>
+            <article class="tile">
+              <svg class="tile__ico" viewBox="0 0 40 40">
+                <path d="M20 5l13 6v9c0 8-5.5 13-13 15C12.5 33 7 28 7 20v-9z" />
+                <path d="M15 20l4 4 7-8" />
+              </svg>
+              <h3 data-en="Sellers we've checked" data-ar="بائعون تحقّقنا منهم">
+                Sellers we've checked
+              </h3>
+              <p
+                data-en="Emirates ID or trade licence on every account. Chassis numbers run against accident and import history before a listing goes live."
+                data-ar="هوية إماراتية أو رخصة تجارية لكل حساب، ومطابقة رقم الهيكل بسجل الحوادث والاستيراد قبل نشر الإعلان."
+              >
+                Emirates ID or trade licence on every account. Chassis numbers
+                run against accident and import history before a listing goes
+                live.
+              </p>
+            </article>
+            <article class="tile">
+              <svg class="tile__ico" viewBox="0 0 40 40">
+                <path d="M8 30V16M16 30V10M24 30v-8M32 30V6" />
+              </svg>
+              <h3 data-en="Prices that make sense" data-ar="أسعار مفهومة">
+                Prices that make sense
+              </h3>
+              <p
+                data-en="Each listing sits on a live price band for that model, year and mileage in the UAE — so you can tell a fair ask from an optimistic one at a glance."
+                data-ar="كل إعلان يظهر ضمن نطاق سعري حيّ لنفس الطراز والسنة والمسافة في الإمارات — لتميّز السعر العادل من المبالغ فيه بنظرة واحدة."
+              >
+                Each listing sits on a live price band for that model, year and
+                mileage in the UAE — so you can tell a fair ask from an
+                optimistic one at a glance.
+              </p>
+            </article>
+            <article class="tile">
+              <svg class="tile__ico" viewBox="0 0 40 40">
+                <rect x="7" y="8" width="26" height="24" rx="3" />
+                <path d="M7 15h26M13 22h9M13 26h14" />
+              </svg>
+              <h3 data-en="Paperwork, handled" data-ar="المعاملات، منتهية">
+                Paperwork, handled
+              </h3>
+              <p
+                data-en="Transfer appointments, insurance quotes and RTA or Tasjeel steps laid out in the app, with a checklist both sides tick off together."
+                data-ar="مواعيد نقل الملكية وعروض التأمين وخطوات الهيئة والتسجيل داخل التطبيق، مع قائمة يتابعها الطرفان معًا."
+              >
+                Transfer appointments, insurance quotes and RTA or Tasjeel steps
+                laid out in the app, with a checklist both sides tick off
+                together.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ AUDIENCE ══ -->
+      <section class="band aud" id="who">
+        <div class="wrap">
+          <div class="rv">
             <div
               class="eyebrow"
-              data-en="Built for electric"
-              data-ar="مصمّم للسيارات الكهربائية"
+              data-en="Three sides of the market"
+              data-ar="ثلاثة أطراف في السوق"
             >
-              Built for electric
+              Three sides of the market
             </div>
             <h2
               class="h2"
-              data-en="A used-car app can't tell you what a battery is worth."
-              data-ar="تطبيقات السيارات المستعملة لا تعرف قيمة البطارية."
+              style="margin-bottom: 44px"
+              data-en="Pick your side of the deal."
+              data-ar="اختر موقعك من الصفقة."
             >
-              A used-car app can't tell you what a battery is worth.
+              Pick your side of the deal.
             </h2>
           </div>
-          <p
-            class="lede"
-            data-en="An EV is a battery with seats. We built the listing around that — so you know what you're buying before you drive across the emirates to see it."
-            data-ar="السيارة الكهربائية بطارية بمقاعد. بنينا الإعلان حول هذه الفكرة — لتعرف ما تشتريه قبل أن تقطع الإمارات لرؤيته."
-          >
-            An EV is a battery with seats. We built the listing around that — so
-            you know what you're buying before you drive across the emirates to
-            see it.
-          </p>
-        </div>
 
-        <div class="grid3 rv">
-          <article class="tile">
-            <svg class="tile__ico" viewBox="0 0 40 40">
-              <rect x="4" y="12" width="26" height="16" rx="3" />
-              <path d="M30 18h4v4h-4" />
-              <path d="M9 20h8M13 16v8" />
-            </svg>
-            <h3
-              data-en="Battery health, verified"
-              data-ar="صحة البطارية، موثّقة"
-            >
-              Battery health, verified
-            </h3>
-            <p
-              data-en="Every listing carries a state-of-health reading pulled from the car itself, not the seller's word. Degradation, charge cycles, and warranty years remaining."
-              data-ar="كل إعلان يحمل قراءة لحالة البطارية مأخوذة من السيارة نفسها لا من كلام البائع: نسبة التآكل ودورات الشحن وسنوات الضمان المتبقية."
-            >
-              Every listing carries a state-of-health reading pulled from the
-              car itself, not the seller's word. Degradation, charge cycles, and
-              warranty years remaining.
-            </p>
-          </article>
-          <article class="tile">
-            <svg class="tile__ico" viewBox="0 0 40 40">
-              <path d="M6 26c0-8 6-14 14-14s14 6 14 14" />
-              <path d="M20 26l7-8" />
-              <circle cx="20" cy="26" r="2" />
-            </svg>
-            <h3
-              data-en="Real range, not brochure range"
-              data-ar="المدى الحقيقي لا مدى الكتيّب"
-            >
-              Real range, not brochure range
-            </h3>
-            <p
-              data-en="We adjust the manufacturer figure for 45°C summers, air conditioning, and Sheikh Zayed Road speeds. The number you see is the number you'll drive."
-              data-ar="نعدّل رقم الشركة المصنّعة ليناسب صيف الـ45 درجة والتكييف وسرعات شارع الشيخ زايد. الرقم الذي تراه هو الرقم الذي ستقوده."
-            >
-              We adjust the manufacturer figure for 45°C summers, air
-              conditioning, and Sheikh Zayed Road speeds. The number you see is
-              the number you'll drive.
-            </p>
-          </article>
-          <article class="tile">
-            <svg class="tile__ico" viewBox="0 0 40 40">
-              <path
-                d="M20 34s11-8.5 11-16a11 11 0 1 0-22 0c0 7.5 11 16 11 16z"
-              />
-              <path d="M21 12l-4 6h3l-1 5 4-6h-3z" />
-            </svg>
-            <h3 data-en="Chargers on the map" data-ar="الشواحن على الخريطة">
-              Chargers on the map
-            </h3>
-            <p
-              data-en="See DEWA, ADDC and private chargers around any listing before you commit — plus what a full charge costs at home versus on the road."
-              data-ar="شاهد شواحن ديوا وشركة أبوظبي والشواحن الخاصة حول أي إعلان قبل أن تقرر — مع تكلفة الشحن الكامل في المنزل وخارجه."
-            >
-              See DEWA, ADDC and private chargers around any listing before you
-              commit — plus what a full charge costs at home versus on the road.
-            </p>
-          </article>
-          <article class="tile">
-            <svg class="tile__ico" viewBox="0 0 40 40">
-              <path d="M20 5l13 6v9c0 8-5.5 13-13 15C12.5 33 7 28 7 20v-9z" />
-              <path d="M15 20l4 4 7-8" />
-            </svg>
-            <h3 data-en="Sellers we've checked" data-ar="بائعون تحقّقنا منهم">
-              Sellers we've checked
-            </h3>
-            <p
-              data-en="Emirates ID or trade licence on every account. Chassis numbers run against accident and import history before a listing goes live."
-              data-ar="هوية إماراتية أو رخصة تجارية لكل حساب، ومطابقة رقم الهيكل بسجل الحوادث والاستيراد قبل نشر الإعلان."
-            >
-              Emirates ID or trade licence on every account. Chassis numbers run
-              against accident and import history before a listing goes live.
-            </p>
-          </article>
-          <article class="tile">
-            <svg class="tile__ico" viewBox="0 0 40 40">
-              <path d="M8 30V16M16 30V10M24 30v-8M32 30V6" />
-            </svg>
-            <h3 data-en="Prices that make sense" data-ar="أسعار مفهومة">
-              Prices that make sense
-            </h3>
-            <p
-              data-en="Each listing sits on a live price band for that model, year and mileage in the UAE — so you can tell a fair ask from an optimistic one at a glance."
-              data-ar="كل إعلان يظهر ضمن نطاق سعري حيّ لنفس الطراز والسنة والمسافة في الإمارات — لتميّز السعر العادل من المبالغ فيه بنظرة واحدة."
-            >
-              Each listing sits on a live price band for that model, year and
-              mileage in the UAE — so you can tell a fair ask from an optimistic
-              one at a glance.
-            </p>
-          </article>
-          <article class="tile">
-            <svg class="tile__ico" viewBox="0 0 40 40">
-              <rect x="7" y="8" width="26" height="24" rx="3" />
-              <path d="M7 15h26M13 22h9M13 26h14" />
-            </svg>
-            <h3 data-en="Paperwork, handled" data-ar="المعاملات، منتهية">
-              Paperwork, handled
-            </h3>
-            <p
-              data-en="Transfer appointments, insurance quotes and RTA or Tasjeel steps laid out in the app, with a checklist both sides tick off together."
-              data-ar="مواعيد نقل الملكية وعروض التأمين وخطوات الهيئة والتسجيل داخل التطبيق، مع قائمة يتابعها الطرفان معًا."
-            >
-              Transfer appointments, insurance quotes and RTA or Tasjeel steps
-              laid out in the app, with a checklist both sides tick off
-              together.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ AUDIENCE ══ -->
-    <section class="band aud" id="who">
-      <div class="wrap">
-        <div class="rv">
           <div
-            class="eyebrow"
-            data-en="Three sides of the market"
-            data-ar="ثلاثة أطراف في السوق"
+            class="tabs rv"
+            role="tablist"
+            aria-label="Choose your role in the marketplace"
           >
-            Three sides of the market
-          </div>
-          <h2
-            class="h2"
-            style="margin-bottom: 44px"
-            data-en="Pick your side of the deal."
-            data-ar="اختر موقعك من الصفقة."
-          >
-            Pick your side of the deal.
-          </h2>
-        </div>
-
-        <div class="tabs rv" role="tablist">
-          <button
-            class="tab is-active"
-            data-tab="buy"
-            role="tab"
-            data-en="I'm buying"
-            data-ar="أريد الشراء"
-          >
-            I'm buying
-          </button>
-          <button
-            class="tab"
-            data-tab="sell"
-            role="tab"
-            data-en="I'm selling"
-            data-ar="أريد البيع"
-          >
-            I'm selling
-          </button>
-          <button
-            class="tab"
-            data-tab="dealer"
-            role="tab"
-            data-en="I'm a dealership"
-            data-ar="أنا معرض سيارات"
-          >
-            I'm a dealership
-          </button>
-        </div>
-
-        <!-- BUY -->
-        <div class="panel is-active rv" data-panel="buy">
-          <div>
-            <h3
-              data-en="Find it, check it, then drive to see it."
-              data-ar="ابحث، تحقّق، ثم اذهب للمعاينة."
+            <button
+              class="tab is-active"
+              data-tab="buy"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-buy"
+              data-en="I'm buying"
+              data-ar="أريد الشراء"
             >
-              Find it, check it, then drive to see it.
-            </h3>
-            <ul class="list">
-              <li>
-                <span class="n">01</span
-                ><span
-                  ><b
-                    data-en="Filter the way EV owners think"
-                    data-ar="فلترة بعقلية مالك السيارة الكهربائية"
-                    >Filter the way EV owners think</b
-                  ><span
-                    data-en="By usable range, charging speed, plug type, or whether it fits your building's parking charger."
-                    data-ar="حسب المدى الفعلي وسرعة الشحن ونوع القابس، أو توافقها مع شاحن موقف مبناك."
-                    >By usable range, charging speed, plug type, or whether it
-                    fits your building's parking charger.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">02</span
-                ><span
-                  ><b
-                    data-en="Compare four cars side by side"
-                    data-ar="قارن أربع سيارات جنبًا إلى جنب"
-                    >Compare four cars side by side</b
-                  ><span
-                    data-en="Battery health, price band, service history and monthly cost lined up in one table."
-                    data-ar="صحة البطارية والنطاق السعري وسجل الصيانة والتكلفة الشهرية في جدول واحد."
-                    >Battery health, price band, service history and monthly
-                    cost lined up in one table.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">03</span
-                ><span
-                  ><b
-                    data-en="Book the viewing in chat"
-                    data-ar="احجز المعاينة من المحادثة"
-                    >Book the viewing in chat</b
-                  ><span
-                    data-en="Message the seller, agree a time and place, and get a reminder. Your number stays private."
-                    data-ar="راسل البائع واتفقا على الوقت والمكان مع تذكير تلقائي، ورقمك يبقى خاصًا."
-                    >Message the seller, agree a time and place, and get a
-                    reminder. Your number stays private.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">04</span
-                ><span
-                  ><b
-                    data-en="Finance and insure in place"
-                    data-ar="التمويل والتأمين في مكانهما"
-                    >Finance and insure in place</b
-                  ><span
-                    data-en="Bank offers and insurance quotes for that exact car, before you hand anything over."
-                    data-ar="عروض البنوك والتأمين لهذه السيارة تحديدًا، قبل أن تسلّم أي مبلغ."
-                    >Bank offers and insurance quotes for that exact car, before
-                    you hand anything over.</span
-                  ></span
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mock">
-            <div class="mock__h">
-              <span data-en="Saved comparison" data-ar="مقارنة محفوظة"
-                >Saved comparison</span
-              ><span>3</span>
-            </div>
-            <div class="row">
-              <div class="row__sq">SOH</div>
-              <div>
-                <div class="row__t">Tesla Model 3 LR</div>
-                <div class="row__s">2022 · 41,200 km</div>
-                <div class="bar" data-fill="94"><i></i></div>
-              </div>
-              <div class="row__e">
-                AED 129,000<br /><span class="row__s">602 km</span>
-              </div>
-            </div>
-            <div class="row">
-              <div class="row__sq">SOH</div>
-              <div>
-                <div class="row__t">BYD Seal Design</div>
-                <div class="row__s">2024 · 12,900 km</div>
-                <div class="bar" data-fill="99"><i></i></div>
-              </div>
-              <div class="row__e">
-                AED 149,900<br /><span class="row__s">520 km</span>
-              </div>
-            </div>
-            <div class="row">
-              <div class="row__sq">SOH</div>
-              <div>
-                <div class="row__t">Hyundai Ioniq 5</div>
-                <div class="row__s">2023 · 28,400 km</div>
-                <div class="bar" data-fill="97"><i></i></div>
-              </div>
-              <div class="row__e">
-                AED 139,000<br /><span class="row__s">481 km</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SELL -->
-        <div class="panel rv" data-panel="sell">
-          <div>
-            <h3
-              data-en="List in four minutes. No dealer haircut."
-              data-ar="أعلن خلال أربع دقائق. دون خصم الوسيط."
+              I'm buying
+            </button>
+            <button
+              class="tab"
+              data-tab="sell"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-sell"
+              data-en="I'm selling"
+              data-ar="أريد البيع"
             >
-              List in four minutes. No dealer haircut.
-            </h3>
-            <ul class="list">
-              <li>
-                <span class="n">01</span
-                ><span
-                  ><b
-                    data-en="Scan the plate, we fill the rest"
-                    data-ar="صوّر اللوحة ونكمل نحن"
-                    >Scan the plate, we fill the rest</b
-                  ><span
-                    data-en="Model, trim, year and battery pack pulled automatically. You add photos and a price."
-                    data-ar="الطراز والفئة والسنة وحزمة البطارية تُجلب تلقائيًا. أنت تضيف الصور والسعر."
-                    >Model, trim, year and battery pack pulled automatically.
-                    You add photos and a price.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">02</span
-                ><span
-                  ><b
-                    data-en="Price it against live listings"
-                    data-ar="سعّرها مقابل إعلانات حيّة"
-                    >Price it against live listings</b
-                  ><span
-                    data-en="See what identical cars asked, and what they actually sold for last month."
-                    data-ar="اطّلع على أسعار السيارات المطابقة وأسعار بيعها الفعلية الشهر الماضي."
-                    >See what identical cars asked, and what they actually sold
-                    for last month.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">03</span
-                ><span
-                  ><b data-en="Serious buyers only" data-ar="مشترون جادّون فقط"
-                    >Serious buyers only</b
-                  ><span
-                    data-en="Every enquiry comes from a verified account, so your phone doesn't fill with brokers."
-                    data-ar="كل استفسار يأتي من حساب موثّق، فلا يمتلئ هاتفك بالوسطاء."
-                    >Every enquiry comes from a verified account, so your phone
-                    doesn't fill with brokers.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">04</span
-                ><span
-                  ><b
-                    data-en="Free to list. Always."
-                    data-ar="الإعلان مجاني. دائمًا."
-                    >Free to list. Always.</b
-                  ><span
-                    data-en="Private sellers pay nothing to post or to sell. Boost the listing only if you want to."
-                    data-ar="لا يدفع الأفراد شيئًا للنشر أو البيع. الترويج اختياري تمامًا."
-                    >Private sellers pay nothing to post or to sell. Boost the
-                    listing only if you want to.</span
-                  ></span
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mock">
-            <div class="mock__h">
-              <span data-en="Your listing" data-ar="إعلانك">Your listing</span
-              ><span data-en="Live" data-ar="منشور">Live</span>
-            </div>
-            <div class="row">
-              <div class="row__sq">👁</div>
-              <div>
-                <div
-                  class="row__t"
-                  data-en="Views this week"
-                  data-ar="مشاهدات هذا الأسبوع"
-                >
-                  Views this week
-                </div>
-                <div
-                  class="row__s"
-                  data-en="+38% vs last week"
-                  data-ar="+38% عن الأسبوع الماضي"
-                >
-                  +38% vs last week
-                </div>
-              </div>
-              <div class="row__e">1,284</div>
-            </div>
-            <div class="row">
-              <div class="row__sq">💬</div>
-              <div>
-                <div class="row__t" data-en="Enquiries" data-ar="استفسارات">
-                  Enquiries
-                </div>
-                <div
-                  class="row__s"
-                  data-en="6 verified buyers"
-                  data-ar="6 مشترين موثّقين"
-                >
-                  6 verified buyers
-                </div>
-              </div>
-              <div class="row__e">6</div>
-            </div>
-            <div class="row">
-              <div class="row__sq">AED</div>
-              <div>
-                <div
-                  class="row__t"
-                  data-en="Best offer so far"
-                  data-ar="أفضل عرض حتى الآن"
-                >
-                  Best offer so far
-                </div>
-                <div
-                  class="row__s"
-                  data-en="97% of your asking price"
-                  data-ar="97% من سعرك المطلوب"
-                >
-                  97% of your asking price
-                </div>
-              </div>
-              <div class="row__e">125,000</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- DEALER -->
-        <div class="panel rv" data-panel="dealer">
-          <div>
-            <h3
-              data-en="Your whole EV floor, in front of buyers who only want EVs."
-              data-ar="معرضك الكهربائي بالكامل أمام مشترين لا يبحثون عن غيره."
+              I'm selling
+            </button>
+            <button
+              class="tab"
+              data-tab="dealer"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-dealer"
+              data-en="I'm a dealership"
+              data-ar="أنا معرض سيارات"
             >
-              Your whole EV floor, in front of buyers who only want EVs.
-            </h3>
-            <ul class="list">
-              <li>
-                <span class="n">01</span
-                ><span
-                  ><b
-                    data-en="Bulk upload your stock"
-                    data-ar="ارفع مخزونك دفعة واحدة"
-                    >Bulk upload your stock</b
-                  ><span
-                    data-en="Import a spreadsheet or connect your DMS. Inventory syncs every night, sold cars drop off."
-                    data-ar="استورد ملفًا أو اربط نظام الإدارة لديك. يتزامن المخزون ليليًا وتُزال المباعة تلقائيًا."
-                    >Import a spreadsheet or connect your DMS. Inventory syncs
-                    every night, sold cars drop off.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">02</span
-                ><span
-                  ><b
-                    data-en="A branded showroom page"
-                    data-ar="صفحة معرض بهويتك"
-                    >A branded showroom page</b
-                  ><span
-                    data-en="Your logo, location, opening hours, team and reviews — one place buyers can follow."
-                    data-ar="شعارك وموقعك وساعات العمل وفريقك والتقييمات — في صفحة واحدة يتابعها المشترون."
-                    >Your logo, location, opening hours, team and reviews — one
-                    place buyers can follow.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">03</span
-                ><span
-                  ><b
-                    data-en="Leads that reach a person"
-                    data-ar="عملاء يصلون إلى موظف حقيقي"
-                    >Leads that reach a person</b
-                  ><span
-                    data-en="Route enquiries to the right salesperson, track response time, and see which cars pull traffic."
-                    data-ar="وجّه الاستفسارات إلى البائع المناسب، وتابع زمن الرد، واعرف أي السيارات تجذب الاهتمام."
-                    >Route enquiries to the right salesperson, track response
-                    time, and see which cars pull traffic.</span
-                  ></span
-                >
-              </li>
-              <li>
-                <span class="n">04</span
-                ><span
-                  ><b
-                    data-en="Know your market weekly"
-                    data-ar="اعرف سوقك أسبوعيًا"
-                    >Know your market weekly</b
-                  ><span
-                    data-en="A report on EV demand, price movement and stock gaps across the emirates you sell in."
-                    data-ar="تقرير عن الطلب وحركة الأسعار والنقص في المخزون في الإمارات التي تبيع فيها."
-                    >A report on EV demand, price movement and stock gaps across
-                    the emirates you sell in.</span
-                  ></span
-                >
-              </li>
-            </ul>
+              I'm a dealership
+            </button>
           </div>
-          <div class="mock">
-            <div class="mock__h">
-              <span data-en="Dealer dashboard" data-ar="لوحة الوكيل"
-                >Dealer dashboard</span
-              ><span data-en="Last 30 days" data-ar="آخر 30 يومًا"
-                >Last 30 days</span
-              >
-            </div>
-            <div class="row">
-              <div class="row__sq">📈</div>
-              <div>
-                <div
-                  class="row__t"
-                  data-en="Listing views"
-                  data-ar="مشاهدات الإعلانات"
-                >
-                  Listing views
-                </div>
-                <div
-                  class="row__s"
-                  data-en="Across 46 live cars"
-                  data-ar="عبر 46 سيارة معروضة"
-                >
-                  Across 46 live cars
-                </div>
-              </div>
-              <div class="row__e">42,910</div>
-            </div>
-            <div class="row">
-              <div class="row__sq">☎</div>
-              <div>
-                <div
-                  class="row__t"
-                  data-en="Qualified leads"
-                  data-ar="عملاء مؤهّلون"
-                >
-                  Qualified leads
-                </div>
-                <div
-                  class="row__s"
-                  data-en="Avg. reply 11 minutes"
-                  data-ar="متوسط الرد 11 دقيقة"
-                >
-                  Avg. reply 11 minutes
-                </div>
-              </div>
-              <div class="row__e">318</div>
-            </div>
-            <div class="row">
-              <div class="row__sq">★</div>
-              <div>
-                <div
-                  class="row__t"
-                  data-en="Showroom rating"
-                  data-ar="تقييم المعرض"
-                >
-                  Showroom rating
-                </div>
-                <div
-                  class="row__s"
-                  data-en="From 209 buyer reviews"
-                  data-ar="من 209 تقييمات"
-                >
-                  From 209 buyer reviews
-                </div>
-              </div>
-              <div class="row__e">4.8</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ══ CALCULATOR ══ -->
-    <section class="band" id="savings">
-      <div class="wrap calc">
-        <div class="rv">
-          <div class="eyebrow" data-en="Running cost" data-ar="تكلفة التشغيل">
-            Running cost
-          </div>
-          <h2
-            class="h2"
-            data-en="Move the slider. Watch the petrol bill go away."
-            data-ar="حرّك المؤشر وشاهد فاتورة البنزين تختفي."
+          <!-- BUY -->
+          <div
+            class="panel is-active rv"
+            data-panel="buy"
+            id="panel-buy"
+            role="tabpanel"
           >
-            Move the slider. Watch the petrol bill go away.
-          </h2>
-          <p
-            class="lede"
-            data-en="Drag it to however far you actually drive each month. The same comparison sits inside every listing in the app, using that car's own consumption figures."
-            data-ar="اسحب المؤشر إلى المسافة التي تقطعها فعليًا كل شهر. المقارنة نفسها موجودة داخل كل إعلان في التطبيق باستهلاك تلك السيارة تحديدًا."
-          >
-            Drag it to however far you actually drive each month. The same
-            comparison sits inside every listing in the app, using that car's
-            own consumption figures.
-          </p>
-          <p
-            class="note"
-            data-en="Assumes petrol at AED 2.90/litre at 9.5 L/100 km, and home charging at AED 0.29/kWh at 17 kWh/100 km. Placeholder rates — adjust to current UAE pricing."
-            data-ar="بافتراض سعر البنزين 2.90 درهم/لتر باستهلاك 9.5 لتر/100 كم، والشحن المنزلي 0.29 درهم/ك.و.س باستهلاك 17 ك.و.س/100 كم. أرقام مبدئية قابلة للتعديل."
-          >
-            Assumes petrol at AED 2.90/litre at 9.5 L/100 km, and home charging
-            at AED 0.29/kWh at 17 kWh/100 km. Placeholder rates — adjust to
-            current UAE pricing.
-          </p>
-        </div>
-
-        <div class="calc__box rv">
-          <div class="calc__lbl">
-            <span
-              data-en="Kilometres driven per month"
-              data-ar="الكيلومترات شهريًا"
-              >Kilometres driven per month</span
-            >
-            <span class="calc__val"><span id="kmOut">1,600</span> km</span>
-          </div>
-          <input
-            type="range"
-            id="kmRange"
-            min="400"
-            max="5000"
-            step="100"
-            value="1600"
-            aria-label="Kilometres per month"
-          />
-
-          <div class="cmp">
-            <div class="cmp__r">
-              <span
-                ><span data-en="Petrol equivalent" data-ar="نظير بنزين"
-                  >Petrol equivalent</span
-                ><em id="petrolOut">AED 441</em></span
-              >
-              <div class="cmp__bar">
-                <i class="b-petrol" id="petrolBar"></i>
-              </div>
-            </div>
-            <div class="cmp__r">
-              <span
-                ><span data-en="Electric" data-ar="كهربائية">Electric</span
-                ><em id="evOut">AED 79</em></span
-              >
-              <div class="cmp__bar"><i class="b-ev" id="evBar"></i></div>
-            </div>
-          </div>
-
-          <div class="saved">
             <div>
-              <div class="saved__n" id="savedOut">AED 4,344</div>
-              <div
-                class="stat__l"
-                style="max-width: 24ch"
-                data-en="Kept in your pocket every year"
-                data-ar="تبقى في جيبك كل سنة"
+              <h3
+                data-en="Find it, check it, then drive to see it."
+                data-ar="ابحث، تحقّق، ثم اذهب للمعاينة."
               >
-                Kept in your pocket every year
+                Find it, check it, then drive to see it.
+              </h3>
+              <ul class="list">
+                <li>
+                  <span class="n">01</span
+                  ><span
+                    ><b
+                      data-en="Filter the way EV owners think"
+                      data-ar="فلترة بعقلية مالك السيارة الكهربائية"
+                      >Filter the way EV owners think</b
+                    ><span
+                      data-en="By usable range, charging speed, plug type, or whether it fits your building's parking charger."
+                      data-ar="حسب المدى الفعلي وسرعة الشحن ونوع القابس، أو توافقها مع شاحن موقف مبناك."
+                      >By usable range, charging speed, plug type, or whether it
+                      fits your building's parking charger.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">02</span
+                  ><span
+                    ><b
+                      data-en="Compare four cars side by side"
+                      data-ar="قارن أربع سيارات جنبًا إلى جنب"
+                      >Compare four cars side by side</b
+                    ><span
+                      data-en="Battery health, price band, service history and monthly cost lined up in one table."
+                      data-ar="صحة البطارية والنطاق السعري وسجل الصيانة والتكلفة الشهرية في جدول واحد."
+                      >Battery health, price band, service history and monthly
+                      cost lined up in one table.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">03</span
+                  ><span
+                    ><b
+                      data-en="Book the viewing in chat"
+                      data-ar="احجز المعاينة من المحادثة"
+                      >Book the viewing in chat</b
+                    ><span
+                      data-en="Message the seller, agree a time and place, and get a reminder. Your number stays private."
+                      data-ar="راسل البائع واتفقا على الوقت والمكان مع تذكير تلقائي، ورقمك يبقى خاصًا."
+                      >Message the seller, agree a time and place, and get a
+                      reminder. Your number stays private.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">04</span
+                  ><span
+                    ><b
+                      data-en="Finance and insure in place"
+                      data-ar="التمويل والتأمين في مكانهما"
+                      >Finance and insure in place</b
+                    ><span
+                      data-en="Bank offers and insurance quotes for that exact car, before you hand anything over."
+                      data-ar="عروض البنوك والتأمين لهذه السيارة تحديدًا، قبل أن تسلّم أي مبلغ."
+                      >Bank offers and insurance quotes for that exact car,
+                      before you hand anything over.</span
+                    ></span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="mock">
+              <div class="mock__h">
+                <span data-en="Saved comparison" data-ar="مقارنة محفوظة"
+                  >Saved comparison</span
+                ><span>3</span>
+              </div>
+              <div class="row">
+                <div class="row__sq">SOH</div>
+                <div>
+                  <div class="row__t">Tesla Model 3 LR</div>
+                  <div class="row__s">2022 · 41,200 km</div>
+                  <div class="bar" data-fill="94"><i></i></div>
+                </div>
+                <div class="row__e">
+                  AED 129,000<br /><span class="row__s">602 km</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="row__sq">SOH</div>
+                <div>
+                  <div class="row__t">BYD Seal Design</div>
+                  <div class="row__s">2024 · 12,900 km</div>
+                  <div class="bar" data-fill="99"><i></i></div>
+                </div>
+                <div class="row__e">
+                  AED 149,900<br /><span class="row__s">520 km</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="row__sq">SOH</div>
+                <div>
+                  <div class="row__t">Hyundai Ioniq 5</div>
+                  <div class="row__s">2023 · 28,400 km</div>
+                  <div class="bar" data-fill="97"><i></i></div>
+                </div>
+                <div class="row__e">
+                  AED 139,000<br /><span class="row__s">481 km</span>
+                </div>
               </div>
             </div>
-            <a
-              href="#download"
-              class="btn btn--solid"
-              data-en="Browse EVs"
-              data-ar="تصفّح السيارات"
-              >Browse EVs</a
-            >
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ══ HOW ══ -->
-    <section
-      class="band"
-      id="how"
-      style="
-        background: var(--surface-2);
-        border-block: 1px solid var(--line-soft);
-      "
-    >
-      <div class="wrap">
-        <div class="rv">
+          <!-- SELL -->
           <div
-            class="eyebrow"
-            data-en="From download to number plate"
-            data-ar="من التحميل إلى اللوحة"
+            class="panel rv"
+            data-panel="sell"
+            id="panel-sell"
+            role="tabpanel"
           >
-            From download to number plate
+            <div>
+              <h3
+                data-en="List in four minutes. No dealer haircut."
+                data-ar="أعلن خلال أربع دقائق. دون خصم الوسيط."
+              >
+                List in four minutes. No dealer haircut.
+              </h3>
+              <ul class="list">
+                <li>
+                  <span class="n">01</span
+                  ><span
+                    ><b
+                      data-en="Scan the plate, we fill the rest"
+                      data-ar="صوّر اللوحة ونكمل نحن"
+                      >Scan the plate, we fill the rest</b
+                    ><span
+                      data-en="Model, trim, year and battery pack pulled automatically. You add photos and a price."
+                      data-ar="الطراز والفئة والسنة وحزمة البطارية تُجلب تلقائيًا. أنت تضيف الصور والسعر."
+                      >Model, trim, year and battery pack pulled automatically.
+                      You add photos and a price.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">02</span
+                  ><span
+                    ><b
+                      data-en="Price it against live listings"
+                      data-ar="سعّرها مقابل إعلانات حيّة"
+                      >Price it against live listings</b
+                    ><span
+                      data-en="See what identical cars asked, and what they actually sold for last month."
+                      data-ar="اطّلع على أسعار السيارات المطابقة وأسعار بيعها الفعلية الشهر الماضي."
+                      >See what identical cars asked, and what they actually
+                      sold for last month.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">03</span
+                  ><span
+                    ><b
+                      data-en="Serious buyers only"
+                      data-ar="مشترون جادّون فقط"
+                      >Serious buyers only</b
+                    ><span
+                      data-en="Every enquiry comes from a verified account, so your phone doesn't fill with brokers."
+                      data-ar="كل استفسار يأتي من حساب موثّق، فلا يمتلئ هاتفك بالوسطاء."
+                      >Every enquiry comes from a verified account, so your
+                      phone doesn't fill with brokers.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">04</span
+                  ><span
+                    ><b
+                      data-en="Free to list. Always."
+                      data-ar="الإعلان مجاني. دائمًا."
+                      >Free to list. Always.</b
+                    ><span
+                      data-en="Private sellers pay nothing to post or to sell. Boost the listing only if you want to."
+                      data-ar="لا يدفع الأفراد شيئًا للنشر أو البيع. الترويج اختياري تمامًا."
+                      >Private sellers pay nothing to post or to sell. Boost the
+                      listing only if you want to.</span
+                    ></span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="mock">
+              <div class="mock__h">
+                <span data-en="Your listing" data-ar="إعلانك">Your listing</span
+                ><span data-en="Live" data-ar="منشور">Live</span>
+              </div>
+              <div class="row">
+                <div class="row__sq">👁</div>
+                <div>
+                  <div
+                    class="row__t"
+                    data-en="Views this week"
+                    data-ar="مشاهدات هذا الأسبوع"
+                  >
+                    Views this week
+                  </div>
+                  <div
+                    class="row__s"
+                    data-en="+38% vs last week"
+                    data-ar="+38% عن الأسبوع الماضي"
+                  >
+                    +38% vs last week
+                  </div>
+                </div>
+                <div class="row__e">1,284</div>
+              </div>
+              <div class="row">
+                <div class="row__sq">💬</div>
+                <div>
+                  <div class="row__t" data-en="Enquiries" data-ar="استفسارات">
+                    Enquiries
+                  </div>
+                  <div
+                    class="row__s"
+                    data-en="6 verified buyers"
+                    data-ar="6 مشترين موثّقين"
+                  >
+                    6 verified buyers
+                  </div>
+                </div>
+                <div class="row__e">6</div>
+              </div>
+              <div class="row">
+                <div class="row__sq">AED</div>
+                <div>
+                  <div
+                    class="row__t"
+                    data-en="Best offer so far"
+                    data-ar="أفضل عرض حتى الآن"
+                  >
+                    Best offer so far
+                  </div>
+                  <div
+                    class="row__s"
+                    data-en="97% of your asking price"
+                    data-ar="97% من سعرك المطلوب"
+                  >
+                    97% of your asking price
+                  </div>
+                </div>
+                <div class="row__e">125,000</div>
+              </div>
+            </div>
           </div>
-          <h2
-            class="h2"
-            data-en="Three steps, and the keys are yours."
-            data-ar="ثلاث خطوات، وتصبح المفاتيح لك."
+
+          <!-- DEALER -->
+          <div
+            class="panel rv"
+            data-panel="dealer"
+            id="panel-dealer"
+            role="tabpanel"
           >
-            Three steps, and the keys are yours.
-          </h2>
+            <div>
+              <h3
+                data-en="Your whole EV floor, in front of buyers who only want EVs."
+                data-ar="معرضك الكهربائي بالكامل أمام مشترين لا يبحثون عن غيره."
+              >
+                Your whole EV floor, in front of buyers who only want EVs.
+              </h3>
+              <ul class="list">
+                <li>
+                  <span class="n">01</span
+                  ><span
+                    ><b
+                      data-en="Bulk upload your stock"
+                      data-ar="ارفع مخزونك دفعة واحدة"
+                      >Bulk upload your stock</b
+                    ><span
+                      data-en="Import a spreadsheet or connect your DMS. Inventory syncs every night, sold cars drop off."
+                      data-ar="استورد ملفًا أو اربط نظام الإدارة لديك. يتزامن المخزون ليليًا وتُزال المباعة تلقائيًا."
+                      >Import a spreadsheet or connect your DMS. Inventory syncs
+                      every night, sold cars drop off.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">02</span
+                  ><span
+                    ><b
+                      data-en="A branded showroom page"
+                      data-ar="صفحة معرض بهويتك"
+                      >A branded showroom page</b
+                    ><span
+                      data-en="Your logo, location, opening hours, team and reviews — one place buyers can follow."
+                      data-ar="شعارك وموقعك وساعات العمل وفريقك والتقييمات — في صفحة واحدة يتابعها المشترون."
+                      >Your logo, location, opening hours, team and reviews —
+                      one place buyers can follow.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">03</span
+                  ><span
+                    ><b
+                      data-en="Leads that reach a person"
+                      data-ar="عملاء يصلون إلى موظف حقيقي"
+                      >Leads that reach a person</b
+                    ><span
+                      data-en="Route enquiries to the right salesperson, track response time, and see which cars pull traffic."
+                      data-ar="وجّه الاستفسارات إلى البائع المناسب، وتابع زمن الرد، واعرف أي السيارات تجذب الاهتمام."
+                      >Route enquiries to the right salesperson, track response
+                      time, and see which cars pull traffic.</span
+                    ></span
+                  >
+                </li>
+                <li>
+                  <span class="n">04</span
+                  ><span
+                    ><b
+                      data-en="Know your market weekly"
+                      data-ar="اعرف سوقك أسبوعيًا"
+                      >Know your market weekly</b
+                    ><span
+                      data-en="A report on EV demand, price movement and stock gaps across the emirates you sell in."
+                      data-ar="تقرير عن الطلب وحركة الأسعار والنقص في المخزون في الإمارات التي تبيع فيها."
+                      >A report on EV demand, price movement and stock gaps
+                      across the emirates you sell in.</span
+                    ></span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="mock">
+              <div class="mock__h">
+                <span data-en="Dealer dashboard" data-ar="لوحة الوكيل"
+                  >Dealer dashboard</span
+                ><span data-en="Last 30 days" data-ar="آخر 30 يومًا"
+                  >Last 30 days</span
+                >
+              </div>
+              <div class="row">
+                <div class="row__sq">📈</div>
+                <div>
+                  <div
+                    class="row__t"
+                    data-en="Listing views"
+                    data-ar="مشاهدات الإعلانات"
+                  >
+                    Listing views
+                  </div>
+                  <div
+                    class="row__s"
+                    data-en="Across 46 live cars"
+                    data-ar="عبر 46 سيارة معروضة"
+                  >
+                    Across 46 live cars
+                  </div>
+                </div>
+                <div class="row__e">42,910</div>
+              </div>
+              <div class="row">
+                <div class="row__sq">☎</div>
+                <div>
+                  <div
+                    class="row__t"
+                    data-en="Qualified leads"
+                    data-ar="عملاء مؤهّلون"
+                  >
+                    Qualified leads
+                  </div>
+                  <div
+                    class="row__s"
+                    data-en="Avg. reply 11 minutes"
+                    data-ar="متوسط الرد 11 دقيقة"
+                  >
+                    Avg. reply 11 minutes
+                  </div>
+                </div>
+                <div class="row__e">318</div>
+              </div>
+              <div class="row">
+                <div class="row__sq">★</div>
+                <div>
+                  <div
+                    class="row__t"
+                    data-en="Showroom rating"
+                    data-ar="تقييم المعرض"
+                  >
+                    Showroom rating
+                  </div>
+                  <div
+                    class="row__s"
+                    data-en="From 209 buyer reviews"
+                    data-ar="من 209 تقييمات"
+                  >
+                    From 209 buyer reviews
+                  </div>
+                </div>
+                <div class="row__e">4.8</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="steps">
-          <article class="step rv">
-            <div class="step__n">01</div>
-            <h3 data-en="Tell us how you drive" data-ar="أخبرنا كيف تقود">
-              Tell us how you drive
-            </h3>
+      </section>
+
+      <!-- ══ CALCULATOR ══ -->
+      <section class="band" id="savings">
+        <div class="wrap calc">
+          <div class="rv">
+            <div class="eyebrow" data-en="Running cost" data-ar="تكلفة التشغيل">
+              Running cost
+            </div>
+            <h2
+              class="h2"
+              data-en="Move the slider. Watch the petrol bill go away."
+              data-ar="حرّك المؤشر وشاهد فاتورة البنزين تختفي."
+            >
+              Move the slider. Watch the petrol bill go away.
+            </h2>
             <p
-              data-en="Daily distance, where you park, whether you can charge at home. Two questions, and the feed reorders around you."
-              data-ar="مسافتك اليومية ومكان وقوفك وإمكانية الشحن في المنزل. سؤالان فقط وتُعاد ترتيب القائمة حولك."
+              class="lede"
+              data-en="Drag it to however far you actually drive each month. The same comparison sits inside every listing in the app, using that car's own consumption figures."
+              data-ar="اسحب المؤشر إلى المسافة التي تقطعها فعليًا كل شهر. المقارنة نفسها موجودة داخل كل إعلان في التطبيق باستهلاك تلك السيارة تحديدًا."
             >
-              Daily distance, where you park, whether you can charge at home.
-              Two questions, and the feed reorders around you.
+              Drag it to however far you actually drive each month. The same
+              comparison sits inside every listing in the app, using that car's
+              own consumption figures.
             </p>
-          </article>
-          <article class="step rv">
-            <div class="step__n">02</div>
-            <h3 data-en="Shortlist and inspect" data-ar="اختر وافحص">
-              Shortlist and inspect
-            </h3>
             <p
-              data-en="Save the ones you like, compare them, then book an independent EV inspection through the app if you want a second opinion."
-              data-ar="احفظ ما يعجبك وقارن بينها، ثم احجز فحصًا مستقلاً للسيارة الكهربائية عبر التطبيق إن أردت رأيًا ثانيًا."
+              class="note"
+              data-en="Assumes petrol at AED 2.90/litre at 9.5 L/100 km, and home charging at AED 0.29/kWh at 17 kWh/100 km. Placeholder rates — adjust to current UAE pricing."
+              data-ar="بافتراض سعر البنزين 2.90 درهم/لتر باستهلاك 9.5 لتر/100 كم، والشحن المنزلي 0.29 درهم/ك.و.س باستهلاك 17 ك.و.س/100 كم. أرقام مبدئية قابلة للتعديل."
             >
-              Save the ones you like, compare them, then book an independent EV
-              inspection through the app if you want a second opinion.
+              Assumes petrol at AED 2.90/litre at 9.5 L/100 km, and home
+              charging at AED 0.29/kWh at 17 kWh/100 km. Placeholder rates —
+              adjust to current UAE pricing.
             </p>
-          </article>
-          <article class="step rv">
-            <div class="step__n">03</div>
-            <h3
-              data-en="Agree, transfer, drive"
-              data-ar="اتفق، انقل الملكية، انطلق"
+          </div>
+
+          <div class="calc__box rv">
+            <div class="calc__lbl">
+              <span
+                data-en="Kilometres driven per month"
+                data-ar="الكيلومترات شهريًا"
+                >Kilometres driven per month</span
+              >
+              <span class="calc__val"><span id="kmOut">1,600</span> km</span>
+            </div>
+            <input
+              type="range"
+              id="kmRange"
+              min="400"
+              max="5000"
+              step="100"
+              value="1600"
+              aria-label="Kilometres per month"
+            />
+
+            <div class="cmp">
+              <div class="cmp__r">
+                <span
+                  ><span data-en="Petrol equivalent" data-ar="نظير بنزين"
+                    >Petrol equivalent</span
+                  ><em id="petrolOut">AED 441</em></span
+                >
+                <div class="cmp__bar">
+                  <i class="b-petrol" id="petrolBar"></i>
+                </div>
+              </div>
+              <div class="cmp__r">
+                <span
+                  ><span data-en="Electric" data-ar="كهربائية">Electric</span
+                  ><em id="evOut">AED 79</em></span
+                >
+                <div class="cmp__bar"><i class="b-ev" id="evBar"></i></div>
+              </div>
+            </div>
+
+            <div class="saved">
+              <div>
+                <div class="saved__n" id="savedOut">AED 4,344</div>
+                <div
+                  class="stat__l"
+                  style="max-width: 24ch"
+                  data-en="Kept in your pocket every year"
+                  data-ar="تبقى في جيبك كل سنة"
+                >
+                  Kept in your pocket every year
+                </div>
+              </div>
+              <a
+                href="#download"
+                class="btn btn--solid"
+                data-en="Browse EVs"
+                data-ar="تصفّح السيارات"
+                >Browse EVs</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ HOW ══ -->
+      <section
+        class="band"
+        id="how"
+        style="
+          background: var(--surface-2);
+          border-block: 1px solid var(--line-soft);
+        "
+      >
+        <div class="wrap">
+          <div class="rv">
+            <div
+              class="eyebrow"
+              data-en="From download to number plate"
+              data-ar="من التحميل إلى اللوحة"
             >
-              Agree, transfer, drive
-            </h3>
+              From download to number plate
+            </div>
+            <h2
+              class="h2"
+              data-en="Three steps, and the keys are yours."
+              data-ar="ثلاث خطوات، وتصبح المفاتيح لك."
+            >
+              Three steps, and the keys are yours.
+            </h2>
+          </div>
+          <div class="steps">
+            <article class="step rv">
+              <div class="step__n">01</div>
+              <h3 data-en="Tell us how you drive" data-ar="أخبرنا كيف تقود">
+                Tell us how you drive
+              </h3>
+              <p
+                data-en="Daily distance, where you park, whether you can charge at home. Two questions, and the feed reorders around you."
+                data-ar="مسافتك اليومية ومكان وقوفك وإمكانية الشحن في المنزل. سؤالان فقط وتُعاد ترتيب القائمة حولك."
+              >
+                Daily distance, where you park, whether you can charge at home.
+                Two questions, and the feed reorders around you.
+              </p>
+            </article>
+            <article class="step rv">
+              <div class="step__n">02</div>
+              <h3 data-en="Shortlist and inspect" data-ar="اختر وافحص">
+                Shortlist and inspect
+              </h3>
+              <p
+                data-en="Save the ones you like, compare them, then book an independent EV inspection through the app if you want a second opinion."
+                data-ar="احفظ ما يعجبك وقارن بينها، ثم احجز فحصًا مستقلاً للسيارة الكهربائية عبر التطبيق إن أردت رأيًا ثانيًا."
+              >
+                Save the ones you like, compare them, then book an independent
+                EV inspection through the app if you want a second opinion.
+              </p>
+            </article>
+            <article class="step rv">
+              <div class="step__n">03</div>
+              <h3
+                data-en="Agree, transfer, drive"
+                data-ar="اتفق، انقل الملكية، انطلق"
+              >
+                Agree, transfer, drive
+              </h3>
+              <p
+                data-en="Settle the price in chat, follow the transfer checklist together, and close it at the registration centre the same week."
+                data-ar="اتفقا على السعر في المحادثة، واتبعا قائمة نقل الملكية معًا، وأنهيا الأمر في مركز التسجيل خلال الأسبوع نفسه."
+              >
+                Settle the price in chat, follow the transfer checklist
+                together, and close it at the registration centre the same week.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ DEALERS ══ -->
+      <section class="band deal">
+        <div class="wrap deal__in">
+          <div class="rv">
+            <div
+              class="eyebrow"
+              data-en="For dealerships"
+              data-ar="للمعارض والوكلاء"
+            >
+              For dealerships
+            </div>
+            <h2
+              class="h2"
+              data-en="The UAE is going electric faster than your listings are."
+              data-ar="الإمارات تتحوّل إلى الكهرباء أسرع من إعلاناتك."
+            >
+              The UAE is going electric faster than your listings are.
+            </h2>
             <p
-              data-en="Settle the price in chat, follow the transfer checklist together, and close it at the registration centre the same week."
-              data-ar="اتفقا على السعر في المحادثة، واتبعا قائمة نقل الملكية معًا، وأنهيا الأمر في مركز التسجيل خلال الأسبوع نفسه."
+              class="lede"
+              data-en="EV Souk puts your stock in front of buyers who have already decided to go electric — and gives your team the tools to answer them before someone else does."
+              data-ar="يضع إي في سوق مخزونك أمام مشترين حسموا قرارهم بالتحوّل إلى الكهرباء، ويمنح فريقك أدوات الرد قبل أن يسبقك غيرك."
             >
-              Settle the price in chat, follow the transfer checklist together,
-              and close it at the registration centre the same week.
+              EV Souk puts your stock in front of buyers who have already
+              decided to go electric — and gives your team the tools to answer
+              them before someone else does.
             </p>
-          </article>
+            <div
+              style="
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-top: 34px;
+              "
+            >
+              <a
+                href="#download"
+                class="btn btn--solid"
+                data-en="Partner with us"
+                data-ar="كن شريكًا معنا"
+                >Partner with us</a
+              >
+              <a
+                href="#download"
+                class="btn btn--ghost"
+                data-en="See dealer pricing"
+                data-ar="اطّلع على الباقات"
+                >See dealer pricing</a
+              >
+            </div>
+          </div>
+          <div class="kpi rv">
+            <div>
+              <b>3×</b
+              ><span
+                data-en="More enquiries per EV than on general classifieds"
+                data-ar="استفسارات أكثر لكل سيارة مقارنة بالمواقع العامة"
+                >More enquiries per EV than on general classifieds</span
+              >
+            </div>
+            <div>
+              <b>11 min</b
+              ><span
+                data-en="Average first response from partner showrooms"
+                data-ar="متوسط أول رد من المعارض الشريكة"
+                >Average first response from partner showrooms</span
+              >
+            </div>
+            <div>
+              <b>46%</b
+              ><span
+                data-en="Of buyers arrive with finance pre-approved"
+                data-ar="من المشترين يصلون بتمويل معتمد مسبقًا"
+                >Of buyers arrive with finance pre-approved</span
+              >
+            </div>
+            <div>
+              <b>7</b
+              ><span
+                data-en="Emirates covered from one dashboard"
+                data-ar="إمارات تديرها من لوحة واحدة"
+                >Emirates covered from one dashboard</span
+              >
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ══ DEALERS ══ -->
-    <section class="band deal">
-      <div class="wrap deal__in">
-        <div class="rv">
-          <div
-            class="eyebrow"
-            data-en="For dealerships"
-            data-ar="للمعارض والوكلاء"
-          >
-            For dealerships
+      <!-- ══ FAQ ══ -->
+      <section class="band" id="faq">
+        <div class="wrap">
+          <div class="rv" style="text-align: center">
+            <div
+              class="eyebrow"
+              style="justify-content: center"
+              data-en="Questions"
+              data-ar="أسئلة"
+            >
+              Questions
+            </div>
+            <h2
+              class="h2"
+              style="margin-inline: auto"
+              data-en="Before you download."
+              data-ar="قبل أن تحمّل التطبيق."
+            >
+              Before you download.
+            </h2>
           </div>
-          <h2
-            class="h2"
-            data-en="The UAE is going electric faster than your listings are."
-            data-ar="الإمارات تتحوّل إلى الكهرباء أسرع من إعلاناتك."
-          >
-            The UAE is going electric faster than your listings are.
-          </h2>
-          <p
-            class="lede"
-            data-en="EV Souk puts your stock in front of buyers who have already decided to go electric — and gives your team the tools to answer them before someone else does."
-            data-ar="يضع إي في سوق مخزونك أمام مشترين حسموا قرارهم بالتحوّل إلى الكهرباء، ويمنح فريقك أدوات الرد قبل أن يسبقك غيرك."
-          >
-            EV Souk puts your stock in front of buyers who have already decided
-            to go electric — and gives your team the tools to answer them before
-            someone else does.
-          </p>
-          <div
-            style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px"
-          >
-            <a
-              href="#download"
-              class="btn btn--solid"
-              data-en="Partner with us"
-              data-ar="كن شريكًا معنا"
-              >Partner with us</a
-            >
-            <a
-              href="#download"
-              class="btn btn--ghost"
-              data-en="See dealer pricing"
-              data-ar="اطّلع على الباقات"
-              >See dealer pricing</a
-            >
+          <div class="faq rv">
+            <div class="q">
+              <button
+                class="q__b"
+                aria-expanded="false"
+                aria-controls="faq-a1"
+                id="faq-q1"
+              >
+                <span
+                  data-en="Does it cost anything to list my car?"
+                  data-ar="هل نشر إعلان سيارتي مجاني؟"
+                  >Does it cost anything to list my car?</span
+                ><span class="q__i"></span>
+              </button>
+              <div
+                class="q__a"
+                id="faq-a1"
+                role="region"
+                aria-labelledby="faq-q1"
+              >
+                <p
+                  data-en="Nothing, for private sellers. You can post, chat and sell without paying. Optional boosts move a listing to the top of search, and dealerships pay a monthly subscription based on how many cars they keep live."
+                  data-ar="لا شيء بالنسبة للأفراد. يمكنك النشر والمراسلة والبيع دون دفع. الترويج اختياري يرفع الإعلان إلى أعلى نتائج البحث، أما المعارض فتشترك شهريًا حسب عدد السيارات المعروضة."
+                >
+                  Nothing, for private sellers. You can post, chat and sell
+                  without paying. Optional boosts move a listing to the top of
+                  search, and dealerships pay a monthly subscription based on
+                  how many cars they keep live.
+                </p>
+              </div>
+            </div>
+            <div class="q">
+              <button
+                class="q__b"
+                aria-expanded="false"
+                aria-controls="faq-a2"
+                id="faq-q2"
+              >
+                <span
+                  data-en="How do you check battery health?"
+                  data-ar="كيف تتحقّقون من صحة البطارية؟"
+                  >How do you check battery health?</span
+                ><span class="q__i"></span>
+              </button>
+              <div
+                class="q__a"
+                id="faq-a2"
+                role="region"
+                aria-labelledby="faq-q2"
+              >
+                <p
+                  data-en="Sellers connect the car's own diagnostics through the app, or upload a report from an approved EV inspection centre. Listings without a reading are marked clearly, so you always know which is which."
+                  data-ar="يربط البائع تشخيصات السيارة عبر التطبيق أو يرفع تقريرًا من مركز فحص معتمد للسيارات الكهربائية. الإعلانات دون قراءة تُعلَّم بوضوح لتعرف الفرق دائمًا."
+                >
+                  Sellers connect the car's own diagnostics through the app, or
+                  upload a report from an approved EV inspection centre.
+                  Listings without a reading are marked clearly, so you always
+                  know which is which.
+                </p>
+              </div>
+            </div>
+            <div class="q">
+              <button
+                class="q__b"
+                aria-expanded="false"
+                aria-controls="faq-a3"
+                id="faq-q3"
+              >
+                <span
+                  data-en="Which emirates do you cover?"
+                  data-ar="أي إمارات يغطّيها التطبيق؟"
+                  >Which emirates do you cover?</span
+                ><span class="q__i"></span>
+              </button>
+              <div
+                class="q__a"
+                id="faq-a3"
+                role="region"
+                aria-labelledby="faq-q3"
+              >
+                <p
+                  data-en="All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. You can search a single emirate or the whole country, and filter by how far you're willing to travel for a viewing."
+                  data-ar="الإمارات السبع جميعها: أبوظبي ودبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة. يمكنك البحث في إمارة واحدة أو الدولة كاملة، والفلترة حسب المسافة التي تقبل قطعها للمعاينة."
+                >
+                  All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain,
+                  Ras Al Khaimah and Fujairah. You can search a single emirate
+                  or the whole country, and filter by how far you're willing to
+                  travel for a viewing.
+                </p>
+              </div>
+            </div>
+            <div class="q">
+              <button
+                class="q__b"
+                aria-expanded="false"
+                aria-controls="faq-a4"
+                id="faq-q4"
+              >
+                <span
+                  data-en="Do you handle payment between buyer and seller?"
+                  data-ar="هل تتولّون الدفع بين البائع والمشتري؟"
+                  >Do you handle payment between buyer and seller?</span
+                ><span class="q__i"></span>
+              </button>
+              <div
+                class="q__a"
+                id="faq-a4"
+                role="region"
+                aria-labelledby="faq-q4"
+              >
+                <p
+                  data-en="Money moves directly between the two of you at the registration centre. The app gives you a step-by-step transfer checklist and a record of what was agreed in chat, so nothing is left to memory."
+                  data-ar="ينتقل المبلغ مباشرة بينكما في مركز التسجيل. يمنحكما التطبيق قائمة خطوات لنقل الملكية وسجلًا لما اتُّفق عليه في المحادثة، فلا يُترك شيء للذاكرة."
+                >
+                  Money moves directly between the two of you at the
+                  registration centre. The app gives you a step-by-step transfer
+                  checklist and a record of what was agreed in chat, so nothing
+                  is left to memory.
+                </p>
+              </div>
+            </div>
+            <div class="q">
+              <button
+                class="q__b"
+                aria-expanded="false"
+                aria-controls="faq-a5"
+                id="faq-q5"
+              >
+                <span
+                  data-en="Is the app in Arabic?"
+                  data-ar="هل التطبيق متوفّر بالعربية؟"
+                  >Is the app in Arabic?</span
+                ><span class="q__i"></span>
+              </button>
+              <div
+                class="q__a"
+                id="faq-a5"
+                role="region"
+                aria-labelledby="faq-q5"
+              >
+                <p
+                  data-en="Fully — interface, listings, chat and support, in Arabic and English. Switch language any time from settings, and the app follows your phone's setting by default."
+                  data-ar="بالكامل — الواجهة والإعلانات والمحادثة والدعم بالعربية والإنجليزية. غيّر اللغة متى شئت من الإعدادات، ويتبع التطبيق لغة هاتفك افتراضيًا."
+                >
+                  Fully — interface, listings, chat and support, in Arabic and
+                  English. Switch language any time from settings, and the app
+                  follows your phone's setting by default.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="kpi rv">
-          <div>
-            <b>3×</b
-            ><span
-              data-en="More enquiries per EV than on general classifieds"
-              data-ar="استفسارات أكثر لكل سيارة مقارنة بالمواقع العامة"
-              >More enquiries per EV than on general classifieds</span
-            >
-          </div>
-          <div>
-            <b>11 min</b
-            ><span
-              data-en="Average first response from partner showrooms"
-              data-ar="متوسط أول رد من المعارض الشريكة"
-              >Average first response from partner showrooms</span
-            >
-          </div>
-          <div>
-            <b>46%</b
-            ><span
-              data-en="Of buyers arrive with finance pre-approved"
-              data-ar="من المشترين يصلون بتمويل معتمد مسبقًا"
-              >Of buyers arrive with finance pre-approved</span
-            >
-          </div>
-          <div>
-            <b>7</b
-            ><span
-              data-en="Emirates covered from one dashboard"
-              data-ar="إمارات تديرها من لوحة واحدة"
-              >Emirates covered from one dashboard</span
-            >
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ══ FAQ ══ -->
-    <section class="band" id="faq">
-      <div class="wrap">
-        <div class="rv" style="text-align: center">
-          <div
-            class="eyebrow"
-            style="justify-content: center"
-            data-en="Questions"
-            data-ar="أسئلة"
-          >
-            Questions
-          </div>
-          <h2
-            class="h2"
-            style="margin-inline: auto"
-            data-en="Before you download."
-            data-ar="قبل أن تحمّل التطبيق."
-          >
-            Before you download.
-          </h2>
-        </div>
-        <div class="faq rv">
-          <div class="q">
-            <button class="q__b">
-              <span
-                data-en="Does it cost anything to list my car?"
-                data-ar="هل نشر إعلان سيارتي مجاني؟"
-                >Does it cost anything to list my car?</span
-              ><span class="q__i"></span>
-            </button>
-            <div class="q__a">
-              <p
-                data-en="Nothing, for private sellers. You can post, chat and sell without paying. Optional boosts move a listing to the top of search, and dealerships pay a monthly subscription based on how many cars they keep live."
-                data-ar="لا شيء بالنسبة للأفراد. يمكنك النشر والمراسلة والبيع دون دفع. الترويج اختياري يرفع الإعلان إلى أعلى نتائج البحث، أما المعارض فتشترك شهريًا حسب عدد السيارات المعروضة."
-              >
-                Nothing, for private sellers. You can post, chat and sell
-                without paying. Optional boosts move a listing to the top of
-                search, and dealerships pay a monthly subscription based on how
-                many cars they keep live.
-              </p>
-            </div>
-          </div>
-          <div class="q">
-            <button class="q__b">
-              <span
-                data-en="How do you check battery health?"
-                data-ar="كيف تتحقّقون من صحة البطارية؟"
-                >How do you check battery health?</span
-              ><span class="q__i"></span>
-            </button>
-            <div class="q__a">
-              <p
-                data-en="Sellers connect the car's own diagnostics through the app, or upload a report from an approved EV inspection centre. Listings without a reading are marked clearly, so you always know which is which."
-                data-ar="يربط البائع تشخيصات السيارة عبر التطبيق أو يرفع تقريرًا من مركز فحص معتمد للسيارات الكهربائية. الإعلانات دون قراءة تُعلَّم بوضوح لتعرف الفرق دائمًا."
-              >
-                Sellers connect the car's own diagnostics through the app, or
-                upload a report from an approved EV inspection centre. Listings
-                without a reading are marked clearly, so you always know which
-                is which.
-              </p>
-            </div>
-          </div>
-          <div class="q">
-            <button class="q__b">
-              <span
-                data-en="Which emirates do you cover?"
-                data-ar="أي إمارات يغطّيها التطبيق؟"
-                >Which emirates do you cover?</span
-              ><span class="q__i"></span>
-            </button>
-            <div class="q__a">
-              <p
-                data-en="All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. You can search a single emirate or the whole country, and filter by how far you're willing to travel for a viewing."
-                data-ar="الإمارات السبع جميعها: أبوظبي ودبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة. يمكنك البحث في إمارة واحدة أو الدولة كاملة، والفلترة حسب المسافة التي تقبل قطعها للمعاينة."
-              >
-                All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras
-                Al Khaimah and Fujairah. You can search a single emirate or the
-                whole country, and filter by how far you're willing to travel
-                for a viewing.
-              </p>
-            </div>
-          </div>
-          <div class="q">
-            <button class="q__b">
-              <span
-                data-en="Do you handle payment between buyer and seller?"
-                data-ar="هل تتولّون الدفع بين البائع والمشتري؟"
-                >Do you handle payment between buyer and seller?</span
-              ><span class="q__i"></span>
-            </button>
-            <div class="q__a">
-              <p
-                data-en="Money moves directly between the two of you at the registration centre. The app gives you a step-by-step transfer checklist and a record of what was agreed in chat, so nothing is left to memory."
-                data-ar="ينتقل المبلغ مباشرة بينكما في مركز التسجيل. يمنحكما التطبيق قائمة خطوات لنقل الملكية وسجلًا لما اتُّفق عليه في المحادثة، فلا يُترك شيء للذاكرة."
-              >
-                Money moves directly between the two of you at the registration
-                centre. The app gives you a step-by-step transfer checklist and
-                a record of what was agreed in chat, so nothing is left to
-                memory.
-              </p>
-            </div>
-          </div>
-          <div class="q">
-            <button class="q__b">
-              <span
-                data-en="Is the app in Arabic?"
-                data-ar="هل التطبيق متوفّر بالعربية؟"
-                >Is the app in Arabic?</span
-              ><span class="q__i"></span>
-            </button>
-            <div class="q__a">
-              <p
-                data-en="Fully — interface, listings, chat and support, in Arabic and English. Switch language any time from settings, and the app follows your phone's setting by default."
-                data-ar="بالكامل — الواجهة والإعلانات والمحادثة والدعم بالعربية والإنجليزية. غيّر اللغة متى شئت من الإعدادات، ويتبع التطبيق لغة هاتفك افتراضيًا."
-              >
-                Fully — interface, listings, chat and support, in Arabic and
-                English. Switch language any time from settings, and the app
-                follows your phone's setting by default.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ DOWNLOAD ══ -->
-    <section class="band dl" id="download">
-      <div class="dl__glow"></div>
-      <div class="lattice" style="opacity: 0.7"></div>
-      <div class="wrap" style="position: relative; z-index: 2">
-        <div class="rv">
-          <div
-            class="eyebrow"
-            style="justify-content: center"
-            data-en="Free · iOS and Android"
-            data-ar="مجاني · آيفون وأندرويد"
-          >
-            Free · iOS and Android
-          </div>
-          <h2
-            data-en="Your next car doesn't need petrol."
-            data-ar="سيارتك القادمة لا تحتاج بنزين."
-          >
-            Your next car doesn't need petrol.
-          </h2>
-          <p
-            class="lede"
-            data-en="Download EV Souk and see every electric car for sale near you tonight."
-            data-ar="حمّل إي في سوق وشاهد كل سيارة كهربائية معروضة بالقرب منك الليلة."
-          >
-            Download EV Souk and see every electric car for sale near you
-            tonight.
-          </p>
-
-          <div class="dl__row">
-            <!-- PLACEHOLDER: App Store link -->
-            <a
-              class="store"
-              id="link-appstore"
-              href="#"
-              aria-label="Download on the App Store"
+      <!-- ══ DOWNLOAD ══ -->
+      <section class="band dl" id="download">
+        <div class="dl__glow"></div>
+        <div class="lattice" style="opacity: 0.7"></div>
+        <div class="wrap" style="position: relative; z-index: 2">
+          <div class="rv">
+            <div
+              class="eyebrow"
+              style="justify-content: center"
+              data-en="Free · iOS and Android"
+              data-ar="مجاني · آيفون وأندرويد"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.02-.99.99-2.09 1.56-3.28 1.47-.03-.12-.05-.32-.05-.53 0-1.1.47-2.24 1.28-3.03.9-.88 2.16-1.5 3.2-1.55.03.2.1.42.1.62z"
-                />
-                <path
-                  d="M20.72 17.1c-.3.69-.65 1.32-1.06 1.9-.56.79-1.02 1.34-1.38 1.64-.55.5-1.15.76-1.78.78-.46 0-1.01-.13-1.65-.4-.64-.26-1.23-.39-1.77-.39-.56 0-1.17.13-1.82.4-.65.27-1.18.41-1.58.42-.61.03-1.22-.24-1.83-.8-.39-.33-.87-.9-1.45-1.72-.62-.87-1.13-1.88-1.53-3.03-.43-1.24-.64-2.45-.64-3.61 0-1.34.29-2.49.87-3.45a5.1 5.1 0 0 1 1.82-1.84A4.9 4.9 0 0 1 9.4 6.3c.49 0 1.12.15 1.9.44.78.29 1.28.44 1.5.44.17 0 .73-.17 1.66-.52.88-.32 1.63-.45 2.24-.4 1.65.14 2.89.79 3.72 1.96-1.48.9-2.21 2.15-2.2 3.76.02 1.25.47 2.29 1.36 3.12.4.38.85.68 1.35.89-.11.32-.22.62-.35.92z"
-                />
-              </svg>
-              <span class="store__t"
-                ><small data-en="Download on the" data-ar="حمّله من"
-                  >Download on the</small
-                ><b>App Store</b></span
-              >
-            </a>
-            <!-- PLACEHOLDER: Google Play link -->
-            <a
-              class="store"
-              id="link-playstore"
-              href="#"
-              aria-label="Get it on Google Play"
-            >
-              <svg viewBox="0 0 24 24">
-                <defs>
-                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#12795C" />
-                    <stop offset="1" stop-color="#34C98A" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M3.5 2.2v19.6c0 .5.5.8.9.5l11.3-9.8c.3-.3.3-.7 0-1L4.4 1.7c-.4-.3-.9 0-.9.5z"
-                  fill="url(#g1)"
-                />
-                <path
-                  d="M17.4 9.6l3.1 1.8c.6.4.6 1.2 0 1.6l-3.1 1.8-2.6-2.6 2.6-2.6z"
-                  fill="#0B5442"
-                />
-              </svg>
-              <span class="store__t"
-                ><small data-en="Get it on" data-ar="احصل عليه من"
-                  >Get it on</small
-                ><b>Google Play</b></span
-              >
-            </a>
-          </div>
-
-          <div class="qr">
-            <!-- PLACEHOLDER: replace this SVG with <img src="qr.png"> -->
-            <div class="qr__box" id="qr-code">
-              <svg
-                viewBox="0 0 29 29"
-                shape-rendering="crispEdges"
-                aria-label="QR code placeholder"
-              >
-                <rect width="29" height="29" fill="#FFFFFF" />
-                <g fill="#0C2C22">
-                  <path d="M1 1h7v7h-7zM2 2v5h5v-5z" />
-                  <rect x="3" y="3" width="3" height="3" />
-                  <path d="M21 1h7v7h-7zM22 2v5h5v-5z" />
-                  <rect x="23" y="3" width="3" height="3" />
-                  <path d="M1 21h7v7h-7zM2 22v5h5v-5z" />
-                  <rect x="3" y="23" width="3" height="3" />
-                  <rect x="10" y="1" width="1" height="1" />
-                  <rect x="12" y="1" width="1" height="2" />
-                  <rect x="14" y="2" width="1" height="1" />
-                  <rect x="16" y="1" width="1" height="1" />
-                  <rect x="18" y="2" width="1" height="1" />
-                  <rect x="10" y="4" width="2" height="1" />
-                  <rect x="13" y="4" width="1" height="2" />
-                  <rect x="15" y="5" width="2" height="1" />
-                  <rect x="18" y="4" width="1" height="1" />
-                  <rect x="1" y="10" width="1" height="1" />
-                  <rect x="3" y="10" width="2" height="1" />
-                  <rect x="6" y="10" width="1" height="2" />
-                  <rect x="1" y="12" width="2" height="1" />
-                  <rect x="4" y="13" width="1" height="1" />
-                  <rect x="2" y="15" width="1" height="2" />
-                  <rect x="5" y="16" width="2" height="1" />
-                  <rect x="1" y="18" width="1" height="1" />
-                  <rect x="4" y="18" width="2" height="1" />
-                  <rect x="10" y="7" width="1" height="2" />
-                  <rect x="12" y="8" width="2" height="1" />
-                  <rect x="15" y="7" width="1" height="1" />
-                  <rect x="17" y="8" width="1" height="2" />
-                  <rect x="19" y="7" width="1" height="1" />
-                  <rect x="10" y="10" width="2" height="2" />
-                  <rect x="13" y="11" width="1" height="1" />
-                  <rect x="15" y="10" width="1" height="2" />
-                  <rect x="17" y="12" width="2" height="1" />
-                  <rect x="20" y="10" width="1" height="1" />
-                  <rect x="11" y="13" width="1" height="2" />
-                  <rect x="13" y="14" width="2" height="1" />
-                  <rect x="16" y="13" width="1" height="1" />
-                  <rect x="18" y="14" width="1" height="2" />
-                  <rect x="21" y="13" width="1" height="1" />
-                  <rect x="10" y="16" width="1" height="1" />
-                  <rect x="12" y="16" width="2" height="1" />
-                  <rect x="15" y="17" width="1" height="2" />
-                  <rect x="17" y="16" width="1" height="1" />
-                  <rect x="19" y="17" width="2" height="1" />
-                  <rect x="10" y="19" width="2" height="1" />
-                  <rect x="13" y="19" width="1" height="2" />
-                  <rect x="16" y="20" width="1" height="1" />
-                  <rect x="18" y="19" width="1" height="1" />
-                  <rect x="20" y="20" width="1" height="2" />
-                  <rect x="22" y="10" width="1" height="2" />
-                  <rect x="24" y="11" width="2" height="1" />
-                  <rect x="27" y="10" width="1" height="1" />
-                  <rect x="23" y="13" width="2" height="1" />
-                  <rect x="26" y="14" width="1" height="2" />
-                  <rect x="22" y="16" width="1" height="1" />
-                  <rect x="24" y="17" width="2" height="1" />
-                  <rect x="27" y="16" width="1" height="2" />
-                  <rect x="10" y="22" width="1" height="2" />
-                  <rect x="12" y="23" width="2" height="1" />
-                  <rect x="15" y="22" width="1" height="1" />
-                  <rect x="17" y="23" width="1" height="2" />
-                  <rect x="19" y="22" width="2" height="1" />
-                  <rect x="22" y="23" width="1" height="1" />
-                  <rect x="24" y="22" width="2" height="2" />
-                  <rect x="27" y="23" width="1" height="1" />
-                  <rect x="10" y="26" width="2" height="1" />
-                  <rect x="13" y="26" width="1" height="2" />
-                  <rect x="16" y="26" width="2" height="1" />
-                  <rect x="19" y="26" width="1" height="1" />
-                  <rect x="21" y="26" width="1" height="2" />
-                  <rect x="23" y="27" width="2" height="1" />
-                  <rect x="26" y="26" width="1" height="1" />
-                </g>
-              </svg>
+              Free · iOS and Android
             </div>
-            <small data-en="Scan to install" data-ar="امسح للتثبيت"
-              >Scan to install</small
+            <h2
+              data-en="Your next car doesn't need petrol."
+              data-ar="سيارتك القادمة لا تحتاج بنزين."
             >
+              Your next car doesn't need petrol.
+            </h2>
+            <p
+              class="lede"
+              data-en="Download EV Souk and see every electric car for sale near you tonight."
+              data-ar="حمّل إي في سوق وشاهد كل سيارة كهربائية معروضة بالقرب منك الليلة."
+            >
+              Download EV Souk and see every electric car for sale near you
+              tonight.
+            </p>
+
+            <div class="dl__row">
+              <!-- PLACEHOLDER: App Store link -->
+              <a
+                class="store"
+                id="link-appstore"
+                href="#"
+                aria-label="Download on the App Store"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.02-.99.99-2.09 1.56-3.28 1.47-.03-.12-.05-.32-.05-.53 0-1.1.47-2.24 1.28-3.03.9-.88 2.16-1.5 3.2-1.55.03.2.1.42.1.62z"
+                  />
+                  <path
+                    d="M20.72 17.1c-.3.69-.65 1.32-1.06 1.9-.56.79-1.02 1.34-1.38 1.64-.55.5-1.15.76-1.78.78-.46 0-1.01-.13-1.65-.4-.64-.26-1.23-.39-1.77-.39-.56 0-1.17.13-1.82.4-.65.27-1.18.41-1.58.42-.61.03-1.22-.24-1.83-.8-.39-.33-.87-.9-1.45-1.72-.62-.87-1.13-1.88-1.53-3.03-.43-1.24-.64-2.45-.64-3.61 0-1.34.29-2.49.87-3.45a5.1 5.1 0 0 1 1.82-1.84A4.9 4.9 0 0 1 9.4 6.3c.49 0 1.12.15 1.9.44.78.29 1.28.44 1.5.44.17 0 .73-.17 1.66-.52.88-.32 1.63-.45 2.24-.4 1.65.14 2.89.79 3.72 1.96-1.48.9-2.21 2.15-2.2 3.76.02 1.25.47 2.29 1.36 3.12.4.38.85.68 1.35.89-.11.32-.22.62-.35.92z"
+                  />
+                </svg>
+                <span class="store__t"
+                  ><small data-en="Download on the" data-ar="حمّله من"
+                    >Download on the</small
+                  ><b>App Store</b></span
+                >
+              </a>
+              <!-- PLACEHOLDER: Google Play link -->
+              <a
+                class="store"
+                id="link-playstore"
+                href="#"
+                aria-label="Get it on Google Play"
+              >
+                <svg viewBox="0 0 24 24">
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#12795C" />
+                      <stop offset="1" stop-color="#34C98A" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M3.5 2.2v19.6c0 .5.5.8.9.5l11.3-9.8c.3-.3.3-.7 0-1L4.4 1.7c-.4-.3-.9 0-.9.5z"
+                    fill="url(#g1)"
+                  />
+                  <path
+                    d="M17.4 9.6l3.1 1.8c.6.4.6 1.2 0 1.6l-3.1 1.8-2.6-2.6 2.6-2.6z"
+                    fill="#0B5442"
+                  />
+                </svg>
+                <span class="store__t"
+                  ><small data-en="Get it on" data-ar="احصل عليه من"
+                    >Get it on</small
+                  ><b>Google Play</b></span
+                >
+              </a>
+            </div>
+
+            <div class="qr">
+              <!-- PLACEHOLDER: replace this SVG with <img src="qr.png"> -->
+              <div class="qr__box" id="qr-code">
+                <svg
+                  viewBox="0 0 29 29"
+                  shape-rendering="crispEdges"
+                  aria-label="QR code placeholder"
+                >
+                  <rect width="29" height="29" fill="#FFFFFF" />
+                  <g fill="#0C2C22">
+                    <path d="M1 1h7v7h-7zM2 2v5h5v-5z" />
+                    <rect x="3" y="3" width="3" height="3" />
+                    <path d="M21 1h7v7h-7zM22 2v5h5v-5z" />
+                    <rect x="23" y="3" width="3" height="3" />
+                    <path d="M1 21h7v7h-7zM2 22v5h5v-5z" />
+                    <rect x="3" y="23" width="3" height="3" />
+                    <rect x="10" y="1" width="1" height="1" />
+                    <rect x="12" y="1" width="1" height="2" />
+                    <rect x="14" y="2" width="1" height="1" />
+                    <rect x="16" y="1" width="1" height="1" />
+                    <rect x="18" y="2" width="1" height="1" />
+                    <rect x="10" y="4" width="2" height="1" />
+                    <rect x="13" y="4" width="1" height="2" />
+                    <rect x="15" y="5" width="2" height="1" />
+                    <rect x="18" y="4" width="1" height="1" />
+                    <rect x="1" y="10" width="1" height="1" />
+                    <rect x="3" y="10" width="2" height="1" />
+                    <rect x="6" y="10" width="1" height="2" />
+                    <rect x="1" y="12" width="2" height="1" />
+                    <rect x="4" y="13" width="1" height="1" />
+                    <rect x="2" y="15" width="1" height="2" />
+                    <rect x="5" y="16" width="2" height="1" />
+                    <rect x="1" y="18" width="1" height="1" />
+                    <rect x="4" y="18" width="2" height="1" />
+                    <rect x="10" y="7" width="1" height="2" />
+                    <rect x="12" y="8" width="2" height="1" />
+                    <rect x="15" y="7" width="1" height="1" />
+                    <rect x="17" y="8" width="1" height="2" />
+                    <rect x="19" y="7" width="1" height="1" />
+                    <rect x="10" y="10" width="2" height="2" />
+                    <rect x="13" y="11" width="1" height="1" />
+                    <rect x="15" y="10" width="1" height="2" />
+                    <rect x="17" y="12" width="2" height="1" />
+                    <rect x="20" y="10" width="1" height="1" />
+                    <rect x="11" y="13" width="1" height="2" />
+                    <rect x="13" y="14" width="2" height="1" />
+                    <rect x="16" y="13" width="1" height="1" />
+                    <rect x="18" y="14" width="1" height="2" />
+                    <rect x="21" y="13" width="1" height="1" />
+                    <rect x="10" y="16" width="1" height="1" />
+                    <rect x="12" y="16" width="2" height="1" />
+                    <rect x="15" y="17" width="1" height="2" />
+                    <rect x="17" y="16" width="1" height="1" />
+                    <rect x="19" y="17" width="2" height="1" />
+                    <rect x="10" y="19" width="2" height="1" />
+                    <rect x="13" y="19" width="1" height="2" />
+                    <rect x="16" y="20" width="1" height="1" />
+                    <rect x="18" y="19" width="1" height="1" />
+                    <rect x="20" y="20" width="1" height="2" />
+                    <rect x="22" y="10" width="1" height="2" />
+                    <rect x="24" y="11" width="2" height="1" />
+                    <rect x="27" y="10" width="1" height="1" />
+                    <rect x="23" y="13" width="2" height="1" />
+                    <rect x="26" y="14" width="1" height="2" />
+                    <rect x="22" y="16" width="1" height="1" />
+                    <rect x="24" y="17" width="2" height="1" />
+                    <rect x="27" y="16" width="1" height="2" />
+                    <rect x="10" y="22" width="1" height="2" />
+                    <rect x="12" y="23" width="2" height="1" />
+                    <rect x="15" y="22" width="1" height="1" />
+                    <rect x="17" y="23" width="1" height="2" />
+                    <rect x="19" y="22" width="2" height="1" />
+                    <rect x="22" y="23" width="1" height="1" />
+                    <rect x="24" y="22" width="2" height="2" />
+                    <rect x="27" y="23" width="1" height="1" />
+                    <rect x="10" y="26" width="2" height="1" />
+                    <rect x="13" y="26" width="1" height="2" />
+                    <rect x="16" y="26" width="2" height="1" />
+                    <rect x="19" y="26" width="1" height="1" />
+                    <rect x="21" y="26" width="1" height="2" />
+                    <rect x="23" y="27" width="2" height="1" />
+                    <rect x="26" y="26" width="1" height="1" />
+                  </g>
+                </svg>
+              </div>
+              <small data-en="Scan to install" data-ar="امسح للتثبيت"
+                >Scan to install</small
+              >
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- ══ FOOTER ══ -->
-    <footer class="foot">
+    <footer class="foot" role="contentinfo">
       <div class="wrap">
         <div class="foot__in">
           <div>
             <a href="#top" class="logo" style="margin-bottom: 16px">
-              <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M16 2 L30 16 L16 30 L2 16 Z" />
-                <path d="M16 8 L24 16 L16 24 L8 16 Z" />
+              <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true">
                 <path
-                  class="bolt"
-                  d="M17 10 l-5.5 8 h4 L14.8 24 l5.7-8.4h-4.2z"
+                  fill-rule="evenodd"
+                  d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
                 />
               </svg>
               <span data-en="EV Souk" data-ar="إي في سوق">EV Souk</span>
@@ -2819,6 +1653,48 @@
               The UAE's marketplace for electric cars. Buy, sell, and know
               exactly what you're driving away with.
             </p>
+            <div class="social">
+              <a
+                href="https://instagram.com/evsoukae"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"
+                  /></svg
+              ></a>
+              <a
+                href="https://www.tiktok.com/@evsoukae"
+                target="_blank"
+                rel="noopener"
+                aria-label="TikTok"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+                  /></svg
+              ></a>
+              <a
+                href="https://snapchat.com/add/evsoukae"
+                target="_blank"
+                rel="noopener"
+                aria-label="Snapchat"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.21.79c.99 0 4.35.28 5.93 3.82.53 1.19.4 3.22.3 4.85l-.4.61c-.03.49-.06.87-.06 1.15 0 .21.02.36.06.44.05.1.22.23.55.23.3 0 .68-.11 1.11-.32.11-.05.24-.08.38-.08.19 0 .39.05.55.13.4.2.63.55.63.94-.01.5-.45.93-1.31 1.27-.1.04-.22.08-.35.12-.46.14-1.16.36-1.35.81-.1.23-.06.53.11.89l.1.02c.6.14 1.49 3.44 4.71 3.97.25.04.43.26.42.51 0 .07-.02.15-.05.22-.24.57-1.27.98-3.14 1.27-.06.08-.12.38-.16.57-.03.18-.07.36-.13.55-.07.25-.25.37-.5.37h-.03c-.12 0-.28-.02-.49-.06-.31-.06-.66-.12-1.1-.12-.26 0-.53.02-.8.07-.52.09-.97.4-1.49.77-.74.52-1.58 1.11-2.86 1.11h-.28c-1.28 0-2.11-.59-2.85-1.11-.52-.37-.96-.68-1.48-.77-.27-.05-.55-.07-.81-.07-.46 0-.83.07-1.1.13-.2.04-.36.07-.48.07-.32 0-.45-.19-.5-.38-.06-.19-.1-.38-.13-.56-.04-.19-.1-.49-.16-.57-1.89-.29-2.92-.7-3.16-1.28-.03-.07-.05-.14-.05-.22-.01-.25.17-.47.42-.51 3.22-.53 4.65-3.83 4.71-3.97l.01-.02c.17-.36.21-.66.11-.89-.19-.45-.89-.67-1.35-.81-.13-.04-.25-.08-.35-.12-1.15-.45-1.31-.97-1.29-1.33.03-.51.5-.85 1.03-.85.16 0 .3.03.42.09.45.21.85.32 1.19.32.4 0 .58-.15.62-.24.04-.08.06-.23.05-.44 0-.28-.02-.66-.05-1.14l-.01-.14c-.11-1.63-.24-3.66.28-4.85C7.85 1.08 11.2.8 12.19.8z"
+                  /></svg
+              ></a>
+              <a
+                href="https://www.linkedin.com/company/ev-souk"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"
+                  /></svg
+              ></a>
+            </div>
           </div>
           <div>
             <h4 data-en="App" data-ar="التطبيق">App</h4>
@@ -2872,9 +1748,15 @@
           <div>
             <h4 data-en="Contact" data-ar="تواصل">Contact</h4>
             <ul>
-              <!-- PLACEHOLDER: contact details -->
-              <li><a href="mailto:hello@evsouk.ae">hello@evsouk.ae</a></li>
-              <li><a href="tel:+97140000000">+971 4 000 0000</a></li>
+              <li>
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                >
+              </li>
+              <li>
+                <a href="tel:+971542743438" dir="ltr">+971 54 274 3438</a>
+              </li>
+              <li><a href="https://evsoukae.com" dir="ltr">evsoukae.com</a></li>
               <li>
                 <a
                   href="#"
@@ -2883,15 +1765,23 @@
                   >Dubai, United Arab Emirates</a
                 >
               </li>
-              <li><a href="#">Instagram · LinkedIn</a></li>
+              <li>
+                <a
+                  href="https://instagram.com/evsoukae"
+                  target="_blank"
+                  rel="noopener"
+                  dir="ltr"
+                  >@evsoukae</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="foot__bot">
           <span
-            data-en="© 2026 EV Souk. All rights reserved."
-            data-ar="© 2026 إي في سوق. جميع الحقوق محفوظة."
-            >© 2026 EV Souk. All rights reserved.</span
+            data-en="© 2026 EV Souk · evsoukae.com"
+            data-ar="© 2026 إي في سوق · evsoukae.com"
+            >© 2026 EV Souk · evsoukae.com</span
           >
           <span
             ><a href="#" data-en="Privacy" data-ar="الخصوصية">Privacy</a> ·
@@ -2900,402 +1790,5 @@
         </div>
       </div>
     </footer>
-
-    <script>
-      (function () {
-        'use strict';
-        var reduce = window.matchMedia(
-          '(prefers-reduced-motion: reduce)',
-        ).matches;
-
-        /* ---------- PLACEHOLDER DATA ---------- */
-        var LISTINGS = [
-          {
-            en: 'Tesla Model 3 Long Range',
-            ar: 'تسلا موديل 3 لونغ رينج',
-            y: '2022 · 41,200 km · Dubai',
-            yAr: '2022 · 41,200 كم · دبي',
-            p: 'AED 129,000',
-            r: '602 km',
-            soh: '94%',
-            tag: 'VERIFIED',
-            tagAr: 'موثّقة',
-            hue: 196,
-          },
-          {
-            en: 'BYD Seal Performance',
-            ar: 'بي واي دي سيل بيرفورمنس',
-            y: '2024 · 12,900 km · Abu Dhabi',
-            yAr: '2024 · 12,900 كم · أبوظبي',
-            p: 'AED 149,900',
-            r: '520 km',
-            soh: '99%',
-            tag: 'NEW IN',
-            tagAr: 'جديدة',
-            hue: 168,
-          },
-          {
-            en: 'Hyundai Ioniq 5 AWD',
-            ar: 'هيونداي أيونيك 5',
-            y: '2023 · 28,400 km · Sharjah',
-            yAr: '2023 · 28,400 كم · الشارقة',
-            p: 'AED 139,000',
-            r: '481 km',
-            soh: '97%',
-            tag: 'DEALER',
-            tagAr: 'وكيل',
-            hue: 142,
-          },
-          {
-            en: 'Polestar 2 Dual Motor',
-            ar: 'بولستار 2 دوال موتور',
-            y: '2023 · 33,700 km · Dubai',
-            yAr: '2023 · 33,700 كم · دبي',
-            p: 'AED 155,000',
-            r: '487 km',
-            soh: '96%',
-            tag: 'PRICE DROP',
-            tagAr: 'انخفض السعر',
-            hue: 210,
-          },
-        ];
-
-        var DEALS = [
-          ['Tesla Model Y', 'Dubai', 'AED 142,000', '6 days'],
-          ['Nissan Leaf e+', 'Sharjah', 'AED 62,500', '4 days'],
-          ['BMW i4 eDrive40', 'Abu Dhabi', 'AED 219,000', '11 days'],
-          ['MG4 Luxury', 'Ajman', 'AED 71,900', '3 days'],
-          ['Audi Q8 e-tron', 'Dubai', 'AED 268,000', '9 days'],
-          ['Kia EV6 GT-Line', 'Ras Al Khaimah', 'AED 158,000', '7 days'],
-          ['Volvo EX30 Plus', 'Dubai', 'AED 134,500', '5 days'],
-          ['Porsche Taycan 4S', 'Abu Dhabi', 'AED 349,000', '14 days'],
-        ];
-
-        var CALC = {
-          petrolPrice: 2.9,
-          petrolCons: 9.5,
-          kwhPrice: 0.29,
-          evCons: 17,
-        };
-        /* -------------------------------------- */
-
-        var lang = 'en';
-
-        /* ---------- LANGUAGE ---------- */
-        function applyLang() {
-          var html = document.documentElement;
-          html.lang = lang;
-          html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-          document.title =
-            lang === 'ar'
-              ? 'إي في سوق — كل سيارة كهربائية في الإمارات، سوق واحد'
-              : 'EV Souk — Every electric car in the UAE, one marketplace';
-          document.querySelectorAll('[data-en]').forEach(function (el) {
-            var v = el.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
-            if (v !== null) el.textContent = v;
-          });
-          document.getElementById('langBtn').textContent =
-            lang === 'ar' ? 'English' : 'العربية';
-          document.querySelectorAll('[data-count]').forEach(function (el) {
-            if (el.dataset.done) countUp(el, true);
-          });
-          buildTicker();
-          renderCard(cardIndex, true);
-          updateCalc();
-        }
-        document
-          .getElementById('langBtn')
-          .addEventListener('click', function () {
-            lang = lang === 'en' ? 'ar' : 'en';
-            applyLang();
-          });
-
-        /* ---------- SCROLL CHARGE GAUGE ---------- */
-        var CELLS = 18,
-          gauge = document.getElementById('gauge'),
-          cells = [];
-        for (var i = 0; i < CELLS; i++) {
-          var c = document.createElement('span');
-          c.className = 'gauge__cell';
-          gauge.appendChild(c);
-          cells.push(c);
-        }
-        var pct = document.createElement('span');
-        pct.className = 'gauge__pct';
-        pct.textContent = '0%';
-        gauge.appendChild(pct);
-
-        function onScroll() {
-          var max = document.body.scrollHeight - window.innerHeight;
-          var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-          var lit = Math.round(p * CELLS);
-          for (var i = 0; i < CELLS; i++) {
-            cells[i].classList.toggle('is-on', CELLS - i <= lit);
-          }
-          pct.textContent = Math.round(p * 100) + '%';
-          document
-            .getElementById('nav')
-            .classList.toggle('is-stuck', window.scrollY > 40);
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        /* ---------- REVEAL ---------- */
-        var io = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              e.target.classList.add('is-in');
-              if (e.target.classList.contains('step'))
-                e.target.classList.add('is-in');
-              e.target
-                .querySelectorAll('.bar[data-fill] i')
-                .forEach(function (b) {
-                  b.style.width =
-                    b.parentElement.getAttribute('data-fill') + '%';
-                });
-              if (e.target.hasAttribute('data-count')) countUp(e.target);
-              e.target.querySelectorAll('[data-count]').forEach(countUp);
-              io.unobserve(e.target);
-            });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-        );
-        document
-          .querySelectorAll('.rv, .step, [data-count]')
-          .forEach(function (el) {
-            io.observe(el);
-          });
-
-        function suffixOf(el) {
-          return (
-            (lang === 'ar'
-              ? el.getAttribute('data-suffix-ar') ||
-                el.getAttribute('data-suffix')
-              : el.getAttribute('data-suffix')) || ''
-          );
-        }
-        function countUp(el, instant) {
-          var target = parseFloat(el.getAttribute('data-count'));
-          var suffix = suffixOf(el);
-          if (reduce || instant) {
-            el.textContent = target.toLocaleString('en-US') + suffix;
-            return;
-          }
-          el.dataset.done = '1';
-          var t0 = performance.now(),
-            dur = 1400;
-          (function tick(t) {
-            var k = Math.min(1, (t - t0) / dur);
-            var e = 1 - Math.pow(1 - k, 3);
-            el.textContent =
-              Math.round(target * e).toLocaleString('en-US') + suffix;
-            if (k < 1) requestAnimationFrame(tick);
-          })(t0);
-        }
-
-        /* ---------- PHONE CAROUSEL ---------- */
-        var list = document.getElementById('screenList'),
-          cardIndex = 0;
-
-        function carSvg(hue) {
-          return (
-            '<svg viewBox="0 0 200 90" preserveAspectRatio="none">' +
-            '<defs><linearGradient id="cg' +
-            hue +
-            '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0" stop-color="hsl(' +
-            hue +
-            ',26%,90%)"/>' +
-            '<stop offset="1" stop-color="hsl(' +
-            hue +
-            ',22%,80%)"/></linearGradient></defs>' +
-            '<rect width="200" height="90" fill="url(#cg' +
-            hue +
-            ')"/>' +
-            '<path d="M28 62 L44 42 Q50 36 62 35 L128 35 Q142 36 150 44 L170 56 Q176 58 176 62 L176 66 L28 66 Z" fill="rgba(12,44,34,.24)"/>' +
-            '<path d="M62 40 L120 40 Q132 41 138 47 L146 55 L58 55 Z" fill="rgba(12,44,34,.14)"/>' +
-            '<circle cx="60" cy="66" r="9" fill="rgba(12,44,34,.62)"/><circle cx="60" cy="66" r="4" fill="rgba(255,255,255,.6)"/>' +
-            '<circle cx="146" cy="66" r="9" fill="rgba(12,44,34,.62)"/><circle cx="146" cy="66" r="4" fill="rgba(255,255,255,.6)"/>' +
-            '<rect x="26" y="66" width="150" height="1.2" fill="rgba(18,121,92,.45)"/></svg>'
-          );
-        }
-
-        function renderCard(idx, instant) {
-          var d = LISTINGS[idx],
-            ar = lang === 'ar';
-          var others = [
-            LISTINGS[(idx + 1) % LISTINGS.length],
-            LISTINGS[(idx + 2) % LISTINGS.length],
-          ];
-          var mini = others
-            .map(function (o) {
-              return (
-                '<div class="card" style="padding:9px 11px">' +
-                '<div class="card__t">' +
-                (ar ? o.ar : o.en) +
-                '</div>' +
-                '<div class="card__row" style="margin-top:6px;padding-top:6px">' +
-                '<span class="card__p" style="font-size:11.5px">' +
-                o.p +
-                '</span>' +
-                '<span class="chip">' +
-                o.soh +
-                (ar ? ' بطارية' : ' SOH') +
-                '</span>' +
-                '</div></div>'
-              );
-            })
-            .join('');
-
-          list.innerHTML =
-            '<div class="card card--live' +
-            (instant ? '' : ' fade-swap') +
-            '">' +
-            '<div class="card__img">' +
-            carSvg(d.hue) +
-            '<span class="card__tag">' +
-            (ar ? d.tagAr : d.tag) +
-            '</span>' +
-            '</div>' +
-            '<div class="card__t">' +
-            (ar ? d.ar : d.en) +
-            '</div>' +
-            '<div class="card__m">' +
-            (ar ? d.yAr : d.y) +
-            '</div>' +
-            '<div class="card__row">' +
-            '<span class="card__p">' +
-            d.p +
-            '</span>' +
-            '<span class="chip">' +
-            d.soh +
-            (ar ? ' بطارية · ' : ' SOH · ') +
-            d.r +
-            '</span>' +
-            '</div>' +
-            '</div>' +
-            mini;
-        }
-        renderCard(0, true);
-        if (!reduce) {
-          setInterval(function () {
-            cardIndex = (cardIndex + 1) % LISTINGS.length;
-            renderCard(cardIndex, false);
-          }, 3600);
-        }
-
-        /* ---------- TICKER ---------- */
-        function buildTicker() {
-          var ar = lang === 'ar';
-          var one = DEALS.map(function (d) {
-            return (
-              '<span class="ticker__item"><b>' +
-              d[0] +
-              '</b>' +
-              '<span>' +
-              d[1] +
-              '</span>' +
-              '<span>' +
-              d[2] +
-              '</span>' +
-              '<i>' +
-              (ar
-                ? 'بيعت خلال ' +
-                  d[3].replace('days', 'يوم').replace('day', 'يوم')
-                : 'sold in ' + d[3]) +
-              '</i></span>'
-            );
-          }).join('');
-          document.getElementById('ticker').innerHTML = one + one;
-        }
-        buildTicker();
-
-        /* ---------- TABS ---------- */
-        document.querySelectorAll('.tab').forEach(function (tab) {
-          tab.addEventListener('click', function () {
-            var key = tab.getAttribute('data-tab');
-            document.querySelectorAll('.tab').forEach(function (t) {
-              t.classList.toggle('is-active', t === tab);
-            });
-            document.querySelectorAll('.panel').forEach(function (p) {
-              var on = p.getAttribute('data-panel') === key;
-              p.classList.toggle('is-active', on);
-              if (on) {
-                p.classList.add('is-in');
-                p.querySelectorAll('.bar[data-fill] i').forEach(function (b) {
-                  b.style.width = '0';
-                  setTimeout(function () {
-                    b.style.width =
-                      b.parentElement.getAttribute('data-fill') + '%';
-                  }, 60);
-                });
-              }
-            });
-          });
-        });
-
-        /* ---------- CALCULATOR ---------- */
-        var kmRange = document.getElementById('kmRange');
-        var kmOut = document.getElementById('kmOut');
-        var petrolOut = document.getElementById('petrolOut');
-        var evOut = document.getElementById('evOut');
-        var savedOut = document.getElementById('savedOut');
-        var petrolBar = document.getElementById('petrolBar');
-        var evBar = document.getElementById('evBar');
-
-        function money(n) {
-          return (
-            (lang === 'ar' ? 'د.إ ' : 'AED ') +
-            Math.round(n).toLocaleString('en-US')
-          );
-        }
-        function updateCalc() {
-          var km = parseFloat(kmRange.value);
-          var petrol = (km / 100) * CALC.petrolCons * CALC.petrolPrice;
-          var ev = (km / 100) * CALC.evCons * CALC.kwhPrice;
-          kmOut.textContent = km.toLocaleString('en-US');
-          petrolOut.textContent = money(petrol);
-          evOut.textContent = money(ev);
-          savedOut.textContent = money((petrol - ev) * 12);
-          petrolBar.style.width = '100%';
-          evBar.style.width = Math.max(4, (ev / petrol) * 100) + '%';
-        }
-        kmRange.addEventListener('input', updateCalc);
-        updateCalc();
-
-        /* ---------- FAQ ---------- */
-        document.querySelectorAll('.q__b').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var q = btn.parentElement,
-              a = q.querySelector('.q__a');
-            var open = q.classList.contains('is-open');
-            document.querySelectorAll('.q').forEach(function (o) {
-              o.classList.remove('is-open');
-              o.querySelector('.q__a').style.maxHeight = null;
-            });
-            if (!open) {
-              q.classList.add('is-open');
-              a.style.maxHeight = a.scrollHeight + 'px';
-            }
-          });
-        });
-
-        /* ---------- SMOOTH ANCHORS (offset for fixed nav) ---------- */
-        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-          a.addEventListener('click', function (e) {
-            var id = a.getAttribute('href');
-            if (id.length < 2) return;
-            var el = document.querySelector(id);
-            if (!el) return;
-            e.preventDefault();
-            window.scrollTo({
-              top: el.getBoundingClientRect().top + window.scrollY - 60,
-              behavior: reduce ? 'auto' : 'smooth',
-            });
-          });
-        });
-      })();
-    </script>
   </body>
 </html>
