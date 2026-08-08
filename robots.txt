@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://evsoukae.com/sitemap.xml
+Sitemap: https://www.evsoukae.com/sitemap.xml
