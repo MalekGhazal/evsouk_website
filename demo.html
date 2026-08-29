@@ -1,0 +1,2773 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EV Souk — Inside the app</title>
+    <meta
+      name="description"
+      content="A working walkthrough of the EV Souk app. Tap through the real screens in English and Arabic."
+    />
+    <meta name="theme-color" content="#12795C" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #fbfcfa;
+        --surface: #ffffff;
+        --surface-2: #edf3ec;
+        --pine: #0c2c22;
+        --muted: #4a5b52;
+        --green: #12795c;
+        --green-deep: #0b5442;
+        --volt: #34c98a;
+        --mint: #e3f0e7;
+        --display: 'Bricolage Grotesque', sans-serif;
+        --body: 'IBM Plex Sans', sans-serif;
+        --mono: 'IBM Plex Mono', monospace;
+        --ar-display: 'Reem Kufi', sans-serif;
+        --ar-body: 'Noto Sans Arabic', sans-serif;
+        --r-sm: 8px;
+        --r-md: 12px;
+        --r-lg: 16px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      body {
+        background: var(--paper);
+        color: var(--pine);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 6vw, 4.6rem);
+      }
+      h2 {
+        font-size: clamp(2rem, 4vw, 3.1rem);
+      }
+      h3 {
+        font-size: 1.35rem;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .eyebrow::before {
+        content: '';
+        width: 26px;
+        height: 2px;
+        background: var(--volt);
+        border-radius: 2px;
+      }
+      .lede {
+        font-size: 1.15rem;
+        color: var(--muted);
+        max-width: 56ch;
+      }
+
+      /* ---------- top bar ---------- */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: rgba(251, 252, 250, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--surface-2);
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-size: 1.25rem;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+        color: var(--pine);
+      }
+      .brand svg {
+        width: 26px;
+        height: 26px;
+        flex: none;
+      }
+      .top nav {
+        display: flex;
+        gap: 26px;
+        font-size: 14px;
+      }
+      .top nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .top nav a:hover {
+        color: var(--green);
+      }
+      @media (max-width: 860px) {
+        .top nav {
+          display: none;
+        }
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        padding: 76px 0 40px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .hero h1 {
+        margin: 14px 0 22px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--green);
+      }
+      .stats {
+        display: flex;
+        gap: 34px;
+        margin-top: 38px;
+        flex-wrap: wrap;
+      }
+      .stat b {
+        display: block;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 1.7rem;
+        color: var(--green-deep);
+        line-height: 1.2;
+      }
+      .stat span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+      }
+
+      /* ---------- phone ---------- */
+      .phone {
+        width: 328px;
+        height: 672px;
+        border-radius: 44px;
+        background: #0c2c22;
+        padding: 11px;
+        box-shadow:
+          0 30px 70px -28px rgba(12, 44, 34, 0.45),
+          0 0 0 1px rgba(12, 44, 34, 0.1);
+        margin: 0 auto;
+        position: relative;
+        flex: none;
+      }
+      .screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 34px;
+        overflow: hidden;
+        background: var(--paper);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .statusbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 11px 20px 3px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--pine);
+        flex: none;
+      }
+      .statusbar .sig {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .statusbar .sig i {
+        display: block;
+        width: 3px;
+        background: var(--pine);
+        border-radius: 1px;
+      }
+      .appview {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0 18px;
+        scrollbar-width: none;
+      }
+      .appview::-webkit-scrollbar {
+        display: none;
+      }
+      .appview.flush {
+        padding: 0;
+      }
+      [dir='rtl'] .appview {
+        text-align: right;
+      }
+
+      /* app typography */
+      .a-title {
+        font-family: var(--display);
+        font-size: 23px;
+        letter-spacing: -0.03em;
+        padding: 6px 0 14px;
+      }
+      [dir='rtl'] .a-title {
+        font-family: var(--ar-display);
+        letter-spacing: 0;
+      }
+      .a-h {
+        font-family: var(--display);
+        font-size: 21px;
+        letter-spacing: -0.03em;
+        margin-bottom: 14px;
+      }
+      [dir='rtl'] .a-h {
+        font-family: var(--ar-display);
+        letter-spacing: 0;
+      }
+      .a-body {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .a-num {
+        font-family: var(--mono);
+        font-weight: 600;
+      }
+      [dir='rtl'] .appview {
+        font-family: var(--ar-body);
+      }
+
+      /* chips row */
+      .chiprow {
+        display: flex;
+        gap: 9px;
+        padding-bottom: 14px;
+      }
+      .iconbtn {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--r-md);
+        background: var(--surface-2);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .pill {
+        height: 40px;
+        padding: 0 15px;
+        border-radius: var(--r-md);
+        background: var(--surface-2);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+
+      /* listing card */
+      .card {
+        background: var(--surface);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        margin-bottom: 14px;
+        box-shadow: 0 1px 2px rgba(12, 44, 34, 0.05);
+      }
+      .card-photo {
+        position: relative;
+        height: 150px;
+        background: linear-gradient(160deg, #fff 0%, #f2f6f1 100%);
+        display: grid;
+        place-items: center;
+      }
+      .card-photo svg {
+        width: 78%;
+      }
+      .heart {
+        position: absolute;
+        top: 11px;
+        inset-inline-end: 11px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.94);
+        display: grid;
+        place-items: center;
+      }
+      .card-body {
+        padding: 13px 14px 15px;
+      }
+      .card-title {
+        font-size: 15.5px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .price {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 11px;
+        flex-wrap: wrap;
+      }
+      .price b {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 19px;
+        color: var(--green-deep);
+        letter-spacing: -0.02em;
+      }
+      .price span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .specs {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-bottom: 11px;
+      }
+      .spec {
+        background: var(--mint);
+        border-radius: 10px;
+        padding: 6px 10px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .spec svg {
+        flex: none;
+      }
+      .spec b {
+        display: block;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 12.5px;
+        color: var(--pine);
+        white-space: nowrap;
+      }
+      .spec i {
+        display: block;
+        font-style: normal;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      .seller {
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+      .meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* bottom nav */
+      .tabbar {
+        flex: none;
+        background: var(--surface);
+        border-top: 1px solid var(--surface-2);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        padding: 9px 6px 13px;
+        position: relative;
+      }
+      .tab {
+        background: none;
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 10.5px;
+        color: var(--muted);
+        padding: 2px 4px;
+        min-width: 52px;
+      }
+      .tab.on {
+        color: var(--green);
+        font-weight: 600;
+      }
+      .tab.sell {
+        color: var(--green);
+        font-weight: 600;
+      }
+      .tab.sell .fab {
+        width: 47px;
+        height: 47px;
+        border-radius: 50%;
+        background: var(--green);
+        display: grid;
+        place-items: center;
+        margin-top: -19px;
+        box-shadow: 0 5px 14px -4px rgba(18, 121, 92, 0.6);
+      }
+      .tab:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+
+      /* detail screen */
+      .hero-photo {
+        position: relative;
+        height: 225px;
+        background: linear-gradient(160deg, #fff, #edf3ec);
+        display: grid;
+        place-items: center;
+      }
+      .hero-photo svg.car {
+        width: 88%;
+      }
+      .roundbtn {
+        position: absolute;
+        top: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 2px 8px rgba(12, 44, 34, 0.13);
+      }
+      .roundbtn.back {
+        inset-inline-start: 12px;
+      }
+      .roundbtn.fav {
+        inset-inline-end: 12px;
+      }
+      .counter {
+        position: absolute;
+        bottom: 12px;
+        inset-inline-end: 12px;
+        background: rgba(74, 91, 82, 0.85);
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 20px;
+      }
+      .negchip {
+        background: var(--mint);
+        color: var(--pine);
+        font-size: 11.5px;
+        padding: 3px 9px;
+        border-radius: 20px;
+      }
+      .specgrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin: 14px 0 18px;
+      }
+      .specgrid .spec {
+        flex-direction: row;
+      }
+      .section-h {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      /* steps */
+      .stepno {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 7px;
+      }
+      .bars {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 18px;
+      }
+      .bars i {
+        height: 4px;
+        flex: 1;
+        border-radius: 3px;
+        background: var(--mint);
+      }
+      .bars i.on {
+        background: var(--green);
+      }
+      .field {
+        margin-bottom: 19px;
+      }
+      .field label {
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      .field label.act {
+        color: var(--green);
+      }
+      .field .val {
+        font-size: 17px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .field .val.act {
+        border-bottom: 2px solid var(--green);
+      }
+      .field .val.ph {
+        color: var(--muted);
+      }
+      .field .val .u {
+        font-family: var(--mono);
+        font-size: 15px;
+      }
+      .selrow {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .sel {
+        background: var(--mint);
+        border-radius: 10px;
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+      .sel.on {
+        background: var(--green-deep);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .cta {
+        margin: auto 0 0;
+        padding: 14px 0 4px;
+      }
+      .btn {
+        width: 100%;
+        height: 50px;
+        border-radius: 14px;
+        background: var(--green);
+        color: #fff;
+        font-family: var(--body);
+        font-weight: 600;
+        font-size: 15px;
+        display: grid;
+        place-items: center;
+        border: 0;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1.5px solid var(--green);
+        color: var(--green);
+      }
+      .thumbs {
+        display: flex;
+        gap: 9px;
+        margin-bottom: 14px;
+      }
+      .thumb {
+        width: 74px;
+        height: 74px;
+        border-radius: var(--r-md);
+        background: linear-gradient(150deg, #fff, #edf3ec);
+        position: relative;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--surface-2);
+      }
+      .thumb svg {
+        width: 84%;
+      }
+      .thumb .x {
+        position: absolute;
+        top: 4px;
+        inset-inline-end: 4px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: rgba(74, 91, 82, 0.85);
+        color: #fff;
+        font-size: 11px;
+        display: grid;
+        place-items: center;
+      }
+      .thumb .cov {
+        position: absolute;
+        bottom: 4px;
+        inset-inline-start: 4px;
+        background: rgba(74, 91, 82, 0.9);
+        color: #fff;
+        font-size: 9px;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .addbtn {
+        border: 1.5px solid var(--green);
+        color: var(--green);
+        border-radius: 24px;
+        padding: 10px 18px;
+        font-size: 13.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      }
+
+      /* account */
+      .avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--mint);
+        display: grid;
+        place-items: center;
+        font-family: var(--display);
+        font-size: 19px;
+        color: var(--green-deep);
+        flex: none;
+      }
+      .acct-head {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--mint);
+        border-radius: 20px;
+        padding: 3px 11px;
+        font-size: 11.5px;
+        margin-top: 5px;
+      }
+      .banner {
+        background: var(--mint);
+        border-radius: var(--r-md);
+        padding: 13px 14px;
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        margin-bottom: 8px;
+      }
+      .banner b {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+      .banner p {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .banner a {
+        color: var(--green);
+        font-weight: 600;
+        font-size: 13px;
+        white-space: nowrap;
+        align-self: center;
+        text-decoration: none;
+      }
+      .rows {
+        margin-top: 8px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px 2px;
+        border-bottom: 1px solid var(--surface-2);
+        font-size: 15px;
+      }
+      .row .chev {
+        margin-inline-start: auto;
+        color: var(--muted);
+      }
+      [dir='rtl'] .row .chev {
+        transform: scaleX(-1);
+      }
+      .row.soon .chev {
+        opacity: 0.4;
+      }
+      .soonpill {
+        font-size: 9.5px;
+        font-family: var(--mono);
+        background: var(--surface-2);
+        color: var(--muted);
+        padding: 2px 7px;
+        border-radius: 20px;
+        margin-inline-start: auto;
+      }
+
+      /* chat */
+      .bubbles {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 14px 0;
+      }
+      .bub {
+        max-width: 76%;
+        padding: 10px 13px;
+        border-radius: 16px;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+      .bub.them {
+        background: var(--surface);
+        align-self: flex-start;
+        border-start-start-radius: 5px;
+        box-shadow: 0 1px 2px rgba(12, 44, 34, 0.06);
+      }
+      .bub.me {
+        background: var(--green);
+        color: #fff;
+        align-self: flex-end;
+        border-end-end-radius: 5px;
+      }
+      .bub time {
+        display: block;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        opacity: 0.6;
+        margin-top: 4px;
+      }
+      .chat-head {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        background: var(--surface);
+        border-radius: var(--r-md);
+        padding: 9px;
+        margin-bottom: 6px;
+      }
+      .chat-head .mini {
+        width: 44px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--mint);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .chat-head b {
+        display: block;
+        font-size: 13.5px;
+      }
+      .chat-head span {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--green-deep);
+        font-weight: 600;
+      }
+      .composer {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        padding: 10px 0 4px;
+        margin-top: auto;
+      }
+      .composer .inp {
+        flex: 1;
+        background: var(--surface);
+        border: 1px solid var(--surface-2);
+        border-radius: 22px;
+        padding: 11px 15px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .composer .send {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--green);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      [dir='rtl'] .composer .send svg {
+        transform: scaleX(-1);
+      }
+      .emptyst {
+        text-align: center;
+        padding: 74px 20px;
+      }
+      .emptyst h4 {
+        font-family: var(--body);
+        font-weight: 600;
+        font-size: 16px;
+        margin: 14px 0 7px;
+      }
+      .emptyst p {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* auth */
+      .authwrap {
+        padding-top: 34px;
+      }
+      .authwrap h2.a-h {
+        font-size: 26px;
+        margin-bottom: 26px;
+      }
+      .oauth {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .oauth button {
+        width: 100%;
+        height: 48px;
+        border-radius: 14px;
+        border: 1.5px solid var(--surface-2);
+        background: var(--surface);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--pine);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .divider::before,
+      .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--surface-2);
+      }
+      .otpbox {
+        border-bottom: 2px solid var(--green);
+        padding-bottom: 10px;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 26px;
+        letter-spacing: 0.35em;
+        color: var(--pine);
+        margin: 26px 0 14px;
+      }
+      .resend {
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .choice {
+        border: 1.5px solid var(--surface-2);
+        background: var(--surface);
+        border-radius: var(--r-md);
+        padding: 15px;
+        margin-bottom: 11px;
+      }
+      .choice.on {
+        border: 2px solid var(--green);
+        background: var(--mint);
+      }
+      .choice b {
+        display: block;
+        font-size: 15.5px;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .choice span {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      /* settings */
+      .setrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 2px;
+        border-bottom: 1px solid var(--surface-2);
+        font-size: 15px;
+      }
+      .langtog {
+        display: flex;
+        background: var(--surface-2);
+        border-radius: 20px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .langtog b {
+        font-size: 12px;
+        padding: 5px 13px;
+        border-radius: 16px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .langtog b.on {
+        background: var(--green);
+        color: #fff;
+      }
+      .switch {
+        width: 44px;
+        height: 26px;
+        border-radius: 20px;
+        background: var(--green);
+        position: relative;
+        flex: none;
+      }
+      .switch::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        inset-inline-end: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .switch.off {
+        background: var(--surface-2);
+      }
+      .switch.off::after {
+        inset-inline-end: auto;
+        inset-inline-start: 3px;
+      }
+
+      /* ---------- walkthrough ---------- */
+      .walk {
+        padding: 74px 0 84px;
+        border-top: 1px solid var(--surface-2);
+        background: linear-gradient(
+          180deg,
+          var(--surface) 0%,
+          var(--paper) 100%
+        );
+      }
+      .walk-grid {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 60px;
+        align-items: start;
+        margin-top: 44px;
+      }
+      .walk-phone {
+        position: sticky;
+        top: 96px;
+      }
+      .langbar {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+      .langbar button {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 22px;
+        border: 1.5px solid var(--surface-2);
+        background: var(--surface);
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .langbar button.on {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+      }
+      .langbar button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .hint {
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 16px;
+      }
+      .groups {
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+      }
+      .group > h4 {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .group > h4::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--surface-2);
+      }
+      .screens {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+        gap: 9px;
+      }
+      .pick {
+        text-align: start;
+        background: var(--surface);
+        border: 1.5px solid var(--surface-2);
+        border-radius: var(--r-md);
+        padding: 13px 15px;
+        cursor: pointer;
+        font: inherit;
+        transition:
+          border-color 0.16s,
+          transform 0.16s;
+      }
+      .pick:hover {
+        border-color: var(--volt);
+        transform: translateY(-1px);
+      }
+      .pick.on {
+        border-color: var(--green);
+        background: var(--mint);
+      }
+      .pick:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .pick b {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .pick span {
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.4;
+        display: block;
+      }
+      .pick .tagsoon {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        background: var(--surface-2);
+        color: var(--muted);
+        padding: 2px 7px;
+        border-radius: 20px;
+        margin-top: 7px;
+      }
+      @media (max-width: 960px) {
+        .walk-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .walk-phone {
+          position: static;
+        }
+      }
+
+      /* ---------- status ---------- */
+      .status {
+        padding: 78px 0 90px;
+        border-top: 1px solid var(--surface-2);
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 40px;
+      }
+      .col {
+        background: var(--surface);
+        border: 1px solid var(--surface-2);
+        border-radius: var(--r-lg);
+        padding: 24px;
+      }
+      .col h3 {
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+        letter-spacing: -0.02em;
+      }
+      .col > p {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .col li {
+        font-size: 14px;
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        line-height: 1.4;
+      }
+      .col li svg {
+        flex: none;
+        margin-top: 3px;
+      }
+      .col.live {
+        border-color: var(--green);
+        box-shadow: 0 0 0 1px var(--green);
+      }
+      @media (max-width: 900px) {
+        .stat-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- foot ---------- */
+      .foot {
+        border-top: 1px solid var(--surface-2);
+        padding: 36px 0;
+        font-size: 13px;
+        color: var(--muted);
+        background: var(--surface);
+      }
+      .foot .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .foot a {
+        color: var(--green);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="mark" viewBox="0 0 100 100">
+          <path
+            fill-rule="evenodd"
+            fill="currentColor"
+            d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
+          />
+        </symbol>
+        <symbol id="car" viewBox="0 0 260 96">
+          <g
+            fill="none"
+            stroke="#4A5B52"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            opacity=".62"
+          >
+            <path
+              d="M14 68 C14 52 26 46 44 44 L74 26 C82 21 92 19 104 19 L156 19 C172 19 184 23 194 31 L214 45 C232 48 246 53 246 68 L246 74 L14 74 Z"
+            />
+            <path d="M84 42 L106 27 M134 25 L134 42 M62 44 L188 42" />
+          </g>
+          <circle
+            cx="72"
+            cy="74"
+            r="15"
+            fill="none"
+            stroke="#0C2C22"
+            stroke-width="3.4"
+            opacity=".72"
+          />
+          <circle
+            cx="196"
+            cy="74"
+            r="15"
+            fill="none"
+            stroke="#0C2C22"
+            stroke-width="3.4"
+            opacity=".72"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#top"
+          ><svg style="color: var(--green)"><use href="#mark" /></svg> EV
+          Souk</a
+        >
+        <nav>
+          <a href="#walk">Walk the app</a>
+          <a href="#build">What's built</a>
+          <a href="https://www.evsoukae.com/">Main site</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Working build · Android</p>
+            <h1>Not a mockup.<br />The <em>actual app</em>.</h1>
+            <p class="lede">
+              Every screen below is running code — phone sign-in, live listings,
+              real-time chat, push notifications. Tap the phone. Switch it to
+              Arabic and watch the whole interface mirror.
+            </p>
+            <div class="stats">
+              <div class="stat"><b>14</b><span>Screens built</span></div>
+              <div class="stat"><b>2</b><span>Languages, full RTL</span></div>
+              <div class="stat"><b>53</b><span>EV makes catalogued</span></div>
+              <div class="stat"><b>5</b><span>Cloud functions live</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="phone"><div class="screen" id="heroScreen"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="walk" id="walk">
+        <div class="wrap">
+          <p class="eyebrow">Interactive</p>
+          <h2>Tap through it yourself.</h2>
+          <p class="lede" style="margin-top: 16px">
+            Pick any screen. The bottom bar works too. Arabic isn't a
+            translation layer — the layout mirrors, the display face changes,
+            and figures stay in Western digits the way UAE interfaces do.
+          </p>
+
+          <div class="walk-grid">
+            <div class="walk-phone">
+              <div class="langbar" role="group" aria-label="Interface language">
+                <button id="btnEn" class="on" type="button">English</button>
+                <button id="btnAr" type="button">العربية</button>
+              </div>
+              <div class="phone">
+                <div class="screen" id="mainScreen"></div>
+              </div>
+              <p class="hint">Tap the tab bar, or choose a screen →</p>
+            </div>
+
+            <div class="groups" id="picker"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="status" id="build">
+        <div class="wrap">
+          <p class="eyebrow">Straight answer</p>
+          <h2>What runs today, and what doesn't.</h2>
+          <p class="lede" style="margin-top: 16px">
+            The marketing site describes the full product vision. This is the
+            engineering position underneath it — useful to have on the table
+            before anyone asks.
+          </p>
+
+          <div class="stat-grid">
+            <div class="col live">
+              <h3>Shipped and running</h3>
+              <p>Working against live Firebase in production</p>
+              <ul>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" fill="#12795C" />
+                    <path
+                      d="M5 8.2l2 2 4-4.4"
+                      stroke="#fff"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Phone sign-in with OTP
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" fill="#12795C" />
+                    <path
+                      d="M5 8.2l2 2 4-4.4"
+                      stroke="#fff"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Individual and dealer accounts
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" fill="#12795C" />
+                    <path
+                      d="M5 8.2l2 2 4-4.4"
+                      stroke="#fff"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Six-step listing flow with photo upload
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" fill="#12795C" />
+                    <path
+                      d="M5 8.2l2 2 4-4.4"
+                      stroke="#fff"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Feed, filters, sorting, search
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" fill="#12795C" />
+                    <path
+                      d="M5 8.2l2 2 4-4.4"
+                      stroke="#fff"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Buyer–seller chat with push
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" fill="#12795C" />
+                    <path
+                      d="M5 8.2l2 2 4-4.4"
+                      stroke="#fff"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Favourites and seller dashboard
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" fill="#12795C" />
+                    <path
+                      d="M5 8.2l2 2 4-4.4"
+                      stroke="#fff"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Complete English and Arabic, RTL throughout
+                </li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h3>Next</h3>
+              <p>Before the app reaches real users</p>
+              <ul>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#34C98A"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M8 4.6v3.6l2.4 1.4"
+                      stroke="#34C98A"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Emirates ID review workflow
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#34C98A"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M8 4.6v3.6l2.4 1.4"
+                      stroke="#34C98A"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Dealer storefront pages
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#34C98A"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M8 4.6v3.6l2.4 1.4"
+                      stroke="#34C98A"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Google and Apple sign-in
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#34C98A"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M8 4.6v3.6l2.4 1.4"
+                      stroke="#34C98A"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Abuse protection before launch
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#34C98A"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M8 4.6v3.6l2.4 1.4"
+                      stroke="#34C98A"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  iOS build and App Store submission
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#34C98A"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M8 4.6v3.6l2.4 1.4"
+                      stroke="#34C98A"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Closed beta with UAE sellers
+                </li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h3>On the roadmap</h3>
+              <p>Deliberately out of the first release</p>
+              <ul>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#4A5B52"
+                      stroke-width="1.6"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M5.2 8h5.6"
+                      stroke="#4A5B52"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      opacity=".55"
+                    />
+                  </svg>
+                  Battery health read from the vehicle
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#4A5B52"
+                      stroke-width="1.6"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M5.2 8h5.6"
+                      stroke="#4A5B52"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      opacity=".55"
+                    />
+                  </svg>
+                  Charging map around each listing
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#4A5B52"
+                      stroke-width="1.6"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M5.2 8h5.6"
+                      stroke="#4A5B52"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      opacity=".55"
+                    />
+                  </svg>
+                  Side-by-side comparison
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#4A5B52"
+                      stroke-width="1.6"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M5.2 8h5.6"
+                      stroke="#4A5B52"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      opacity=".55"
+                    />
+                  </svg>
+                  Live price bands by model
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#4A5B52"
+                      stroke-width="1.6"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M5.2 8h5.6"
+                      stroke="#4A5B52"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      opacity=".55"
+                    />
+                  </svg>
+                  Dealer inventory sync
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      fill="none"
+                      stroke="#4A5B52"
+                      stroke-width="1.6"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M5.2 8h5.6"
+                      stroke="#4A5B52"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      opacity=".55"
+                    />
+                  </svg>
+                  Dealer subscriptions
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span
+          >EV Souk — إي في سوق · Built by
+          <a href="https://webelle.ae">WeBelle</a></span
+        >
+        <span><a href="https://www.evsoukae.com/">evsoukae.com</a></span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var L = 'en';
+        var current = 'feed';
+
+        var T = {
+          en: {
+            dir: 'ltr',
+            brand: 'EV Souk',
+            newest: 'Newest',
+            search: 'Search',
+            chats: 'Chats',
+            account: 'Account',
+            home: 'Home',
+            sell: 'Sell',
+            range: 'Range',
+            battery: 'Battery',
+            year: 'Year',
+            mileage: 'Mileage',
+            connector: 'Connector',
+            emirate: 'Emirate',
+            negotiable: 'Negotiable',
+            dubai: 'Dubai',
+            ago: '2 hours ago',
+            desc: 'Description',
+            descBody:
+              'One owner from new, full Tesla service history, ceramic coated. Home charger included.',
+            contact: 'Contact seller',
+            call: 'Call',
+            welcome: 'Welcome to EV Souk',
+            mobile: 'Mobile number',
+            sendCode: 'Send code',
+            orUse: 'or continue with',
+            google: 'Continue with Google',
+            apple: 'Continue with Apple',
+            email: 'Continue with email',
+            enterCode: 'Enter the code',
+            sentTo: 'We sent a 6-digit code to +971 50 000 0001',
+            resend: 'Resend in 57s',
+            howUse: 'How will you use EV Souk?',
+            indiv: 'Individual',
+            indivD: 'Selling or buying a personal car',
+            dealer: 'Dealership',
+            dealerD: 'Licensed dealer with stock',
+            cont: 'Continue',
+            photos: 'Photos',
+            photosD:
+              'Add 3 to 6 photos. Drag to reorder — the first is your cover photo.',
+            cover: 'Cover',
+            addPhotos: 'Add photos',
+            vehicle: 'Vehicle',
+            make: 'Make',
+            model: 'Model',
+            variant: 'Variant (optional)',
+            batteryCharging: 'Battery & charging',
+            batteryCap: 'Battery capacity',
+            connectors: 'Connector types',
+            health: 'Battery health % (optional)',
+            evidence: 'Add evidence photo (optional)',
+            reported: 'Reported by seller',
+            priceLoc: 'Price & location',
+            price: 'Price',
+            area: 'Area (optional)',
+            review: 'Review',
+            reviewD: 'This is exactly how buyers will see it.',
+            publish: 'Publish',
+            step: 'Step',
+            of: 'of',
+            myListings: 'My Listings',
+            active: 'Active',
+            views: 'views',
+            edit: 'Edit',
+            deactivate: 'Deactivate',
+            markSold: 'Mark sold',
+            noChats: 'No conversations yet',
+            noChatsD:
+              "Message a seller from a listing you're interested in, and it'll show up here.",
+            unverified: 'Unverified',
+            unverifiedD: 'Verify your Emirates ID to build trust with buyers.',
+            verifyId: 'Verify your ID',
+            favourites: 'Favourites',
+            editProfile: 'Edit profile',
+            verifyEid: 'Verify Emirates ID',
+            settings: 'Settings',
+            help: 'Help & Support',
+            terms: 'Terms',
+            privacy: 'Privacy',
+            signOut: 'Sign out',
+            language: 'Language',
+            notifications: 'Push notifications',
+            version: 'Version',
+            profilePhoto: 'Profile photo',
+            displayName: 'Display name',
+            emailOpt: 'Email (optional)',
+            soon: 'Planned',
+            msg1: 'Hi, is the Model Y still available?',
+            msg2: 'Yes it is. Happy to arrange a viewing this week.',
+            msg3: 'Great — would Saturday morning work?',
+            typeMsg: 'Message',
+            you: 'Ahmed Al Mazrouei',
+          },
+          ar: {
+            dir: 'rtl',
+            brand: 'إي في سوق',
+            newest: 'الأحدث',
+            search: 'بحث',
+            chats: 'المحادثات',
+            account: 'الحساب',
+            home: 'الرئيسية',
+            sell: 'بيع',
+            range: 'المدى',
+            battery: 'البطارية',
+            year: 'سنة الصنع',
+            mileage: 'المسافة',
+            connector: 'نوع الشاحن',
+            emirate: 'الإمارة',
+            negotiable: 'قابل للتفاوض',
+            dubai: 'دبي',
+            ago: 'قبل ساعتين',
+            desc: 'الوصف',
+            descBody:
+              'مالك واحد منذ الجديد، سجل صيانة كامل من تسلا، طلاء سيراميك. شاحن منزلي مشمول.',
+            contact: 'تواصل مع البائع',
+            call: 'اتصال',
+            welcome: 'مرحباً بك في إي في سوق',
+            mobile: 'رقم الهاتف',
+            sendCode: 'إرسال الرمز',
+            orUse: 'أو تابع باستخدام',
+            google: 'المتابعة عبر Google',
+            apple: 'المتابعة عبر Apple',
+            email: 'المتابعة بالبريد الإلكتروني',
+            enterCode: 'أدخل الرمز',
+            sentTo: 'أرسلنا رمزاً من 6 أرقام إلى ‎+971 50 000 0001',
+            resend: 'إعادة الإرسال خلال 57 ثانية',
+            howUse: 'كيف ستستخدم إي في سوق؟',
+            indiv: 'فرد',
+            indivD: 'بيع أو شراء سيارة شخصية',
+            dealer: 'معرض سيارات',
+            dealerD: 'تاجر مرخّص لديه مخزون',
+            cont: 'متابعة',
+            photos: 'الصور',
+            photosD:
+              'أضف من 3 إلى 6 صور. اسحب لإعادة الترتيب — الأولى هي صورة الغلاف.',
+            cover: 'الغلاف',
+            addPhotos: 'إضافة صور',
+            vehicle: 'السيارة',
+            make: 'الماركة',
+            model: 'الموديل',
+            variant: 'الفئة (اختياري)',
+            batteryCharging: 'البطارية والشحن',
+            batteryCap: 'سعة البطارية',
+            connectors: 'أنواع الشواحن',
+            health: 'صحة البطارية % (اختياري)',
+            evidence: 'إضافة صورة إثبات (اختياري)',
+            reported: 'حسب إفادة البائع',
+            priceLoc: 'السعر والموقع',
+            price: 'السعر',
+            area: 'المنطقة (اختياري)',
+            review: 'المراجعة',
+            reviewD: 'هكذا سيراها المشترون تماماً.',
+            publish: 'نشر',
+            step: 'الخطوة',
+            of: 'من',
+            myListings: 'إعلاناتي',
+            active: 'نشط',
+            views: 'مشاهدة',
+            edit: 'تعديل',
+            deactivate: 'إيقاف',
+            markSold: 'تم البيع',
+            noChats: 'لا توجد محادثات بعد',
+            noChatsD: 'راسل البائع من الإعلان الذي يهمك، وستظهر المحادثة هنا.',
+            unverified: 'غير موثّق',
+            unverifiedD: 'وثّق هويتك الإماراتية لبناء الثقة مع المشترين.',
+            verifyId: 'وثّق هويتك',
+            favourites: 'المفضلة',
+            editProfile: 'تعديل الملف',
+            verifyEid: 'توثيق الهوية الإماراتية',
+            settings: 'الإعدادات',
+            help: 'المساعدة والدعم',
+            terms: 'الشروط',
+            privacy: 'الخصوصية',
+            signOut: 'تسجيل الخروج',
+            language: 'اللغة',
+            notifications: 'الإشعارات',
+            version: 'الإصدار',
+            profilePhoto: 'صورة الملف',
+            displayName: 'الاسم',
+            emailOpt: 'البريد الإلكتروني (اختياري)',
+            soon: 'مخطط',
+            msg1: 'مرحباً، هل السيارة ما زالت متاحة؟',
+            msg2: 'نعم متاحة. يسعدني ترتيب معاينة هذا الأسبوع.',
+            msg3: 'ممتاز — هل يناسبك صباح السبت؟',
+            typeMsg: 'اكتب رسالة',
+            you: 'أحمد المزروعي',
+          },
+        };
+        function t(k) {
+          return T[L][k];
+        }
+
+        var CAR =
+          '<svg class="car" viewBox="0 0 260 96"><use href="#car"/></svg>';
+
+        function statusbar() {
+          return (
+            '<div class="statusbar"><span>9:41</span><span class="sig">' +
+            '<i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i>' +
+            '<span style="margin-inline-start:6px">100</span></span></div>'
+          );
+        }
+
+        function tabbar(active) {
+          var items = [
+            [
+              'feed',
+              'home',
+              '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>',
+            ],
+            [
+              'search',
+              'search',
+              '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>',
+            ],
+            ['sell', 'sell', ''],
+            [
+              'chats',
+              'chats',
+              '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg>',
+            ],
+            [
+              'account',
+              'account',
+              '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.7 3.8-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg>',
+            ],
+          ];
+          var h = '<div class="tabbar">';
+          for (var i = 0; i < items.length; i++) {
+            var id = items[i][0],
+              key = items[i][1],
+              ic = items[i][2];
+            if (id === 'sell') {
+              h +=
+                '<button class="tab sell" data-go="sell" type="button"><span class="fab">' +
+                '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+                '</span>' +
+                t('sell') +
+                '</button>';
+            } else {
+              h +=
+                '<button class="tab' +
+                (active === id ? ' on' : '') +
+                '" data-go="' +
+                id +
+                '" type="button">' +
+                ic +
+                t(key) +
+                '</button>';
+            }
+          }
+          return h + '</div>';
+        }
+
+        /* ---- shared bits ---- */
+        function specChip(icon, val, label) {
+          return (
+            '<div class="spec">' +
+            icon +
+            '<span><b>' +
+            val +
+            '</b><i>' +
+            label +
+            '</i></span></div>'
+          );
+        }
+        var IC = {
+          range:
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="1.9" stroke-linecap="round"><path d="M7 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4"/><path d="M4.6 10.5 7 7.6l2.4 2.9"/></svg>',
+          batt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#12795C" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="6" width="12" height="13" rx="2"/><path d="M16 10h2.5v5H16"/><path d="M10.6 8.6 8 13h3l-.6 3.4 3-4.4h-2.6z" fill="#34C98A" stroke="none"/></svg>',
+          year: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.4"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+          mile: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 12l3.6-3.6"/></svg>',
+          plug: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="1.9" stroke-linecap="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg>',
+          pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+        };
+        var HEART =
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.4-4.7-7.4-9.4A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.4 2.4C19.4 15.3 12 20 12 20z"/></svg>';
+
+        function card() {
+          return (
+            '<div class="card"><div class="card-photo">' +
+            CAR +
+            '<span class="heart">' +
+            HEART +
+            '</span></div>' +
+            '<div class="card-body"><div class="card-title">Tesla Model Y Long Range</div>' +
+            '<div class="price"><b>AED 129,000</b><span>' +
+            t('negotiable') +
+            '</span></div>' +
+            '<div class="specs">' +
+            specChip(IC.range, '533 km', t('range')) +
+            specChip(IC.batt, '75 kWh', t('battery')) +
+            specChip(IC.year, '2023', t('year')) +
+            '</div>' +
+            '<div class="seller">' +
+            t('you') +
+            '</div>' +
+            '<div class="meta">' +
+            t('dubai') +
+            ' · <span class="a-num">38,400</span> km · ' +
+            t('ago') +
+            '</div>' +
+            '</div></div>'
+          );
+        }
+        function card2() {
+          return (
+            '<div class="card"><div class="card-photo">' +
+            CAR +
+            '<span class="heart">' +
+            HEART +
+            '</span></div>' +
+            '<div class="card-body"><div class="card-title">BYD Seal Design</div>' +
+            '<div class="price"><b>AED 149,900</b></div>' +
+            '<div class="specs">' +
+            specChip(IC.range, '520 km', t('range')) +
+            specChip(IC.batt, '82 kWh', t('battery')) +
+            specChip(IC.year, '2024', t('year')) +
+            '</div>' +
+            '<div class="seller">Emirates EV Motors</div>' +
+            '<div class="meta">Abu Dhabi · <span class="a-num">12,900</span> km</div>' +
+            '</div></div>'
+          );
+        }
+        function steps(n) {
+          var h =
+            '<div class="stepno">' +
+            t('step') +
+            ' ' +
+            n +
+            ' ' +
+            t('of') +
+            ' 6</div><div class="bars">';
+          for (var i = 1; i <= 6; i++)
+            h += '<i class="' + (i <= n ? 'on' : '') + '"></i>';
+          return h + '</div>';
+        }
+        function backbar() {
+          return (
+            '<div style="padding:8px 0 4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="' +
+            (L === 'ar' ? 'transform:scaleX(-1)' : '') +
+            '"><path d="M15 5l-7 7 7 7"/></svg></div>'
+          );
+        }
+
+        /* ---- screens ---- */
+        var S = {};
+
+        S.feed = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            '<div class="a-title">' +
+            t('brand') +
+            '</div>' +
+            '<div class="chiprow"><span class="iconbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>' +
+            '<span class="pill">' +
+            t('newest') +
+            ' <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></div>' +
+            card() +
+            card2() +
+            '</div>' +
+            tabbar('feed')
+          );
+        };
+
+        S.search = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            '<div class="a-title">' +
+            t('search') +
+            '</div>' +
+            '<div class="pill" style="width:100%;height:46px;justify-content:flex-start;margin-bottom:12px">' +
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg> Tesla' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="2" stroke-linecap="round" style="margin-inline-start:auto"><path d="M6 6l12 12M18 6L6 18"/></svg></div>' +
+            '<div class="chiprow"><span class="iconbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>' +
+            '<span class="pill">' +
+            t('newest') +
+            '</span></div>' +
+            card() +
+            '</div>' +
+            tabbar('search')
+          );
+        };
+
+        S.detail = function () {
+          return (
+            statusbar() +
+            '<div class="appview flush">' +
+            '<div class="hero-photo">' +
+            CAR +
+            '<span class="roundbtn back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="' +
+            (L === 'ar' ? 'transform:scaleX(-1)' : '') +
+            '"><path d="M15 5l-7 7 7 7"/></svg></span>' +
+            '<span class="roundbtn fav">' +
+            HEART +
+            '</span><span class="counter">1/5</span></div>' +
+            '<div style="padding:16px 18px 18px">' +
+            '<div class="a-h" style="margin-bottom:8px">Tesla Model Y Long Range</div>' +
+            '<div class="price" style="margin-bottom:2px"><b style="font-size:23px">AED 129,000</b><span class="negchip">' +
+            t('negotiable') +
+            '</span></div>' +
+            '<div class="specgrid">' +
+            specChip(IC.batt, '75 kWh', t('battery')) +
+            specChip(IC.range, '533 km', t('range')) +
+            specChip(IC.year, '2023', t('year')) +
+            specChip(IC.mile, '38,400 km', t('mileage')) +
+            specChip(IC.plug, 'Type 2', t('connector')) +
+            specChip(IC.pin, t('dubai'), t('emirate')) +
+            '</div>' +
+            '<div style="background:var(--surface);border:1px solid var(--surface-2);border-radius:12px;padding:12px 13px;margin-bottom:16px;display:flex;align-items:center;gap:11px">' +
+            '<div><div class="a-num" style="font-size:19px;color:var(--green-deep)">94%</div>' +
+            '<div style="font-size:11px;color:var(--muted)">' +
+            t('battery') +
+            '</div></div>' +
+            '<span style="margin-inline-start:auto;background:var(--surface-2);color:var(--muted);font-size:10.5px;padding:4px 10px;border-radius:20px">' +
+            t('reported') +
+            '</span>' +
+            '</div>' +
+            '<div class="section-h">' +
+            t('desc') +
+            '</div>' +
+            '<p class="a-body" style="margin-bottom:16px">' +
+            t('descBody') +
+            '</p>' +
+            '<div style="display:flex;gap:9px"><span class="btn" style="height:46px">' +
+            t('contact') +
+            '</span>' +
+            '<span class="btn ghost" style="width:46px;height:46px;flex:none;border-radius:14px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#12795C" stroke-width="1.9" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.6 1.6 0 0 1-1.8 1.6C10.9 20 4 13.1 3.4 5.8A1.6 1.6 0 0 1 5 4z"/></svg></span></div>' +
+            '</div></div>'
+          );
+        };
+
+        S.signin = function () {
+          return (
+            statusbar() +
+            '<div class="appview"><div class="authwrap">' +
+            '<div style="color:var(--green);margin-bottom:20px"><svg width="42" height="42"><use href="#mark"/></svg></div>' +
+            '<h2 class="a-h" style="font-size:26px">' +
+            t('welcome') +
+            '</h2>' +
+            '<div class="field"><label class="act">' +
+            t('mobile') +
+            '</label><div class="val act"><span class="a-num">+971 5X XXX XXXX</span></div></div>' +
+            '<div class="btn" style="height:46px">' +
+            t('sendCode') +
+            '</div>' +
+            '<div class="divider">' +
+            t('orUse') +
+            '</div>' +
+            '<div class="oauth">' +
+            '<button type="button"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 4.9-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z"/></svg>' +
+            t('google') +
+            '</button>' +
+            '<button type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0C2C22"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.9c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3z"/></svg>' +
+            t('apple') +
+            '</button>' +
+            '<button type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M3.6 6.5 12 13l8.4-6.5"/></svg>' +
+            t('email') +
+            '</button>' +
+            '</div></div></div>'
+          );
+        };
+
+        S.otp = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            backbar() +
+            '<div style="padding-top:22px"><h2 class="a-h" style="font-size:26px">' +
+            t('enterCode') +
+            '</h2>' +
+            '<p class="a-body" style="margin-bottom:6px">' +
+            t('sentTo') +
+            '</p>' +
+            '<div class="otpbox">4 8 2 · · ·</div>' +
+            '<div class="resend">' +
+            t('resend') +
+            '</div></div></div>'
+          );
+        };
+
+        S.accounttype = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            backbar() +
+            '<div style="padding-top:16px"><h2 class="a-h" style="font-size:24px">' +
+            t('howUse') +
+            '</h2>' +
+            '<div class="choice on"><b>' +
+            t('indiv') +
+            '</b><span>' +
+            t('indivD') +
+            '</span></div>' +
+            '<div class="choice"><b>' +
+            t('dealer') +
+            '</b><span>' +
+            t('dealerD') +
+            '</span></div>' +
+            '<div class="cta"><div class="btn">' +
+            t('cont') +
+            '</div></div></div></div>'
+          );
+        };
+
+        S.sell1 = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            backbar() +
+            steps(1) +
+            '<div class="a-h">' +
+            t('photos') +
+            '</div><p class="a-body" style="margin-bottom:16px">' +
+            t('photosD') +
+            '</p>' +
+            '<div class="thumbs">' +
+            '<div class="thumb">' +
+            CAR +
+            '<span class="x">×</span><span class="cov">' +
+            t('cover') +
+            '</span></div>' +
+            '<div class="thumb">' +
+            CAR +
+            '<span class="x">×</span></div>' +
+            '<div class="thumb">' +
+            CAR +
+            '<span class="x">×</span></div>' +
+            '</div>' +
+            '<span class="addbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12795C" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2.2"/><path d="M20 7v6M23 10h-6"/></svg>' +
+            t('addPhotos') +
+            '</span>' +
+            '<div class="cta"><div class="btn">' +
+            t('cont') +
+            '</div></div></div>'
+          );
+        };
+
+        S.sell2 = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            backbar() +
+            steps(2) +
+            '<div class="a-h">' +
+            t('vehicle') +
+            '</div>' +
+            '<div class="field"><label>' +
+            t('make') +
+            '</label><div class="val">Tesla<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>' +
+            '<div class="field"><label>' +
+            t('model') +
+            '</label><div class="val">Model Y<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>' +
+            '<div class="field"><label>' +
+            t('variant') +
+            '</label><div class="val">Long Range</div></div>' +
+            '<div class="field"><label>' +
+            t('year') +
+            '</label><div class="val"><span class="a-num">2023</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>' +
+            '<div class="field"><label class="act">' +
+            t('mileage') +
+            '</label><div class="val act"><span class="a-num">38,400</span><span class="u">km</span></div></div>' +
+            '<div class="cta"><div class="btn">' +
+            t('cont') +
+            '</div></div></div>'
+          );
+        };
+
+        S.sell3 = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            backbar() +
+            steps(3) +
+            '<div class="a-h">' +
+            t('batteryCharging') +
+            '</div>' +
+            '<div class="field"><label>' +
+            t('batteryCap') +
+            '</label><div class="val"><span class="a-num">75</span><span class="u">kWh</span></div></div>' +
+            '<div class="field"><label class="act">' +
+            t('range') +
+            '</label><div class="val act"><span class="a-num">533</span><span class="u">km</span></div></div>' +
+            '<div style="font-size:15px;font-weight:600;margin-bottom:10px">' +
+            t('connectors') +
+            '</div>' +
+            '<div class="selrow"><span class="sel on"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Type 2</span>' +
+            '<span class="sel">CCS2</span><span class="sel">CHAdeMO</span><span class="sel">GB/T</span></div>' +
+            '<div class="field"><label>' +
+            t('health') +
+            '</label><div class="val"><span class="a-num">94</span><span class="u">%</span></div></div>' +
+            '<div style="background:var(--mint);border-radius:10px;padding:10px 12px;font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:14px">' +
+            t('reported') +
+            ' — buyers see this label next to the figure.</div>' +
+            '<span class="addbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12795C" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.2"/><circle cx="12" cy="12.5" r="3.2"/></svg>' +
+            t('evidence') +
+            '</span>' +
+            '<div class="cta"><div class="btn">' +
+            t('cont') +
+            '</div></div></div>'
+          );
+        };
+
+        S.sell4 = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            backbar() +
+            steps(4) +
+            '<div class="a-h">' +
+            t('priceLoc') +
+            '</div>' +
+            '<div class="field"><label>' +
+            t('price') +
+            '</label><div class="val"><span class="a-num">AED 129,000</span></div></div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0 20px"><span style="font-size:16px">' +
+            t('negotiable') +
+            '</span><span class="switch"></span></div>' +
+            '<div class="field"><label class="act">' +
+            t('emirate') +
+            '</label><div class="val act"><b style="font-weight:600">' +
+            t('dubai') +
+            '</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>' +
+            '<div class="field"><label>' +
+            t('area') +
+            '</label><div class="val ph">—</div></div>' +
+            '<div class="cta"><div class="btn">' +
+            t('cont') +
+            '</div></div></div>'
+          );
+        };
+
+        S.sell6 = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            backbar() +
+            steps(6) +
+            '<div class="a-h">' +
+            t('review') +
+            '</div><p class="a-body" style="margin-bottom:14px">' +
+            t('reviewD') +
+            '</p>' +
+            card() +
+            '<div class="cta"><div class="btn">' +
+            t('publish') +
+            '</div></div></div>'
+          );
+        };
+
+        S.mylistings = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            '<div style="display:flex;align-items:center;gap:12px;padding:6px 0 14px">' +
+            '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="' +
+            (L === 'ar' ? 'transform:scaleX(-1)' : '') +
+            '"><path d="M15 5l-7 7 7 7"/></svg>' +
+            '<span class="a-title" style="padding:0">' +
+            t('myListings') +
+            '</span></div>' +
+            '<div class="card"><div class="card-body">' +
+            '<div style="display:flex;gap:12px;align-items:flex-start">' +
+            '<div style="width:74px;height:52px;border-radius:9px;background:var(--mint);display:grid;place-items:center;flex:none">' +
+            CAR +
+            '</div>' +
+            '<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px"><span class="card-title" style="margin:0;flex:1">Tesla Model Y</span>' +
+            '<span class="badge" style="margin:0">' +
+            t('active') +
+            '</span></div>' +
+            '<div class="a-num" style="font-size:18px;color:var(--green-deep);margin:4px 0 2px">AED 129,000</div>' +
+            '<div class="meta"><span class="a-num">247</span> ' +
+            t('views') +
+            '</div></div></div>' +
+            '<div style="display:flex;gap:7px;margin-top:12px">' +
+            '<span class="sel" style="background:transparent;border:1.4px solid var(--surface-2);color:var(--green);flex:1;text-align:center;border-radius:20px">' +
+            t('edit') +
+            '</span>' +
+            '<span class="sel" style="background:transparent;border:1.4px solid var(--surface-2);color:var(--green);flex:1;text-align:center;border-radius:20px">' +
+            t('deactivate') +
+            '</span>' +
+            '<span class="sel" style="background:transparent;border:1.4px solid var(--surface-2);color:var(--green);flex:1;text-align:center;border-radius:20px">' +
+            t('markSold') +
+            '</span>' +
+            '</div></div></div></div>' +
+            tabbar('sell')
+          );
+        };
+
+        S.chatsempty = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            '<div class="a-title">' +
+            t('chats') +
+            '</div>' +
+            '<div class="emptyst"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.5" stroke-linejoin="round" opacity=".85"><path d="M4 5h16v11H8l-4 4z"/></svg>' +
+            '<h4>' +
+            t('noChats') +
+            '</h4><p>' +
+            t('noChatsD') +
+            '</p></div></div>' +
+            tabbar('chats')
+          );
+        };
+
+        S.thread = function () {
+          return (
+            statusbar() +
+            '<div class="appview" style="display:flex;flex-direction:column">' +
+            backbar() +
+            '<div class="chat-head"><span class="mini">' +
+            CAR +
+            '</span><div><b>Tesla Model Y Long Range</b><span>AED 129,000</span></div></div>' +
+            '<div class="bubbles">' +
+            '<div class="bub them">' +
+            t('msg1') +
+            '<time>14:22</time></div>' +
+            '<div class="bub me">' +
+            t('msg2') +
+            '<time>14:25</time></div>' +
+            '<div class="bub them">' +
+            t('msg3') +
+            '<time>14:26</time></div>' +
+            '</div>' +
+            '<div class="composer"><span class="inp">' +
+            t('typeMsg') +
+            '</span>' +
+            '<span class="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.6-6z"/></svg></span></div>' +
+            '</div>'
+          );
+        };
+
+        S.account = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            '<div class="a-title">' +
+            t('account') +
+            '</div>' +
+            '<div class="acct-head"><span class="avatar">AM</span><div>' +
+            '<div style="font-size:17px;font-weight:600">' +
+            t('you') +
+            '</div>' +
+            '<div class="a-num" style="font-size:13px;color:var(--muted)">+971 50 000 0001</div>' +
+            '<span class="badge">' +
+            t('indiv') +
+            '</span></div></div>' +
+            '<div class="banner"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.8" stroke-linecap="round" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>' +
+            '<div style="flex:1"><b>' +
+            t('unverified') +
+            '</b><p>' +
+            t('unverifiedD') +
+            '</p></div>' +
+            '<a href="#">' +
+            t('verifyId') +
+            '</a></div>' +
+            '<div class="rows">' +
+            row(
+              '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.8" stroke-linejoin="round"><path d="M3 13l2-5h14l2 5v5h-3M3 13v5h3M6 18h12"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg>',
+              t('myListings'),
+              false,
+            ) +
+            row(HEART, t('favourites'), false) +
+            row(
+              '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.7 3.8-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg>',
+              t('editProfile'),
+              false,
+            ) +
+            row(
+              '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 17c.7-1.8 2-2.6 3.5-2.6s2.8.8 3.5 2.6M15 9.5h4M15 13h3"/></svg>',
+              t('verifyEid'),
+              false,
+            ) +
+            row(
+              '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1A1.7 1.7 0 0 0 3 14a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1A1.7 1.7 0 0 0 21 10a2 2 0 1 1 0 4z"/></svg>',
+              t('settings'),
+              false,
+            ) +
+            '</div></div>' +
+            tabbar('account')
+          );
+        };
+
+        function row(icon, label, soon) {
+          return (
+            '<div class="row' +
+            (soon ? ' soon' : '') +
+            '">' +
+            icon +
+            '<span>' +
+            label +
+            '</span>' +
+            (soon ? '<span class="soonpill">' + t('soon') + '</span>' : '') +
+            '<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span></div>'
+          );
+        }
+
+        S.settings = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            '<div style="display:flex;align-items:center;gap:12px;padding:6px 0 14px">' +
+            '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="' +
+            (L === 'ar' ? 'transform:scaleX(-1)' : '') +
+            '"><path d="M15 5l-7 7 7 7"/></svg>' +
+            '<span class="a-title" style="padding:0">' +
+            t('settings') +
+            '</span></div>' +
+            '<div class="setrow"><span>' +
+            t('language') +
+            '</span><span class="langtog"><b class="' +
+            (L === 'en' ? 'on' : '') +
+            '">EN</b><b class="' +
+            (L === 'ar' ? 'on' : '') +
+            '">ع</b></span></div>' +
+            '<div class="setrow"><span>' +
+            t('notifications') +
+            '</span><span class="switch"></span></div>' +
+            '<div class="setrow"><span>' +
+            t('version') +
+            '</span><span class="a-num" style="color:var(--muted);font-size:13px">0.1.0 (1)</span></div>' +
+            '<div class="setrow" style="border:0;color:var(--green);font-weight:600">' +
+            t('signOut') +
+            '</div>' +
+            '</div>' +
+            tabbar('account')
+          );
+        };
+
+        S.profile = function () {
+          return (
+            statusbar() +
+            '<div class="appview">' +
+            '<div style="display:flex;align-items:center;gap:12px;padding:6px 0 18px">' +
+            '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0C2C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="' +
+            (L === 'ar' ? 'transform:scaleX(-1)' : '') +
+            '"><path d="M15 5l-7 7 7 7"/></svg>' +
+            '<span class="a-title" style="padding:0">' +
+            t('editProfile') +
+            '</span></div>' +
+            '<div style="text-align:center;margin-bottom:24px">' +
+            '<div style="position:relative;display:inline-block"><span class="avatar" style="width:88px;height:88px;font-size:26px">AM</span>' +
+            '<span style="position:absolute;bottom:0;inset-inline-end:0;width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;border:2.5px solid var(--paper)">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.2"/><circle cx="12" cy="12.5" r="3.2"/></svg></span></div>' +
+            '<div style="font-size:12.5px;color:var(--green);margin-top:9px;font-weight:600">' +
+            t('profilePhoto') +
+            '</div></div>' +
+            '<div class="field"><label class="act">' +
+            t('displayName') +
+            '</label><div class="val act">' +
+            t('you') +
+            '</div></div>' +
+            '<div class="field"><label>' +
+            t('emailOpt') +
+            '</label><div class="val ph">—</div></div>' +
+            '<div class="field"><label>' +
+            t('emirate') +
+            '</label><div class="val">' +
+            t('dubai') +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5B52" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>' +
+            '<div class="cta"><div class="btn">' +
+            t('cont') +
+            '</div></div></div>'
+          );
+        };
+
+        /* ---- picker config ---- */
+        var GROUPS = [
+          {
+            name: 'Getting in',
+            items: [
+              [
+                'signin',
+                'Sign in',
+                'Phone first. Google and Apple planned.',
+                true,
+              ],
+              [
+                'otp',
+                'Verify code',
+                'Six digits, 60-second resend cooldown.',
+                false,
+              ],
+              [
+                'accounttype',
+                'Account type',
+                'Individual or dealership, chosen at signup.',
+                false,
+              ],
+            ],
+          },
+          {
+            name: 'Browsing',
+            items: [
+              ['feed', 'Home feed', 'Filters, sorting, endless scroll.', false],
+              [
+                'search',
+                'Search',
+                'Live results across make and model.',
+                false,
+              ],
+              [
+                'detail',
+                'Listing detail',
+                'Full specs, gallery, contact the seller.',
+                false,
+              ],
+            ],
+          },
+          {
+            name: 'Selling',
+            items: [
+              [
+                'sell1',
+                'Photos',
+                'Step 1 — three to six, drag to reorder.',
+                false,
+              ],
+              ['sell2', 'Vehicle', 'Step 2 — 53 makes, 171 models.', false],
+              [
+                'sell3',
+                'Battery',
+                'Step 3 — the fields no car app has.',
+                false,
+              ],
+              ['sell4', 'Price', 'Step 4 — emirate and negotiable.', false],
+              [
+                'sell6',
+                'Review',
+                'Step 6 — exactly as buyers will see it.',
+                false,
+              ],
+              [
+                'mylistings',
+                'My listings',
+                'Views, edit, deactivate, mark sold.',
+                false,
+              ],
+            ],
+          },
+          {
+            name: 'Talking',
+            items: [
+              [
+                'chatsempty',
+                'No messages',
+                'An empty screen should say what to do.',
+                false,
+              ],
+              [
+                'thread',
+                'Conversation',
+                'Real-time, with push notifications.',
+                false,
+              ],
+            ],
+          },
+          {
+            name: 'Account',
+            items: [
+              [
+                'account',
+                'Account',
+                'Verification status front and centre.',
+                false,
+              ],
+              ['profile', 'Edit profile', 'Photo upload planned.', true],
+              [
+                'settings',
+                'Settings',
+                'Language, notifications, sign out.',
+                false,
+              ],
+            ],
+          },
+        ];
+
+        function buildPicker() {
+          var h = '';
+          for (var g = 0; g < GROUPS.length; g++) {
+            h +=
+              '<div class="group"><h4>' +
+              GROUPS[g].name +
+              '</h4><div class="screens">';
+            for (var i = 0; i < GROUPS[g].items.length; i++) {
+              var it = GROUPS[g].items[i];
+              h +=
+                '<button class="pick' +
+                (it[0] === current ? ' on' : '') +
+                '" data-s="' +
+                it[0] +
+                '" type="button">' +
+                '<b>' +
+                it[1] +
+                '</b><span>' +
+                it[2] +
+                '</span>' +
+                (it[3] ? '<span class="tagsoon">Planned</span>' : '') +
+                '</button>';
+            }
+            h += '</div></div>';
+          }
+          document.getElementById('picker').innerHTML = h;
+        }
+
+        function render() {
+          var main = document.getElementById('mainScreen');
+          var hero = document.getElementById('heroScreen');
+          main.setAttribute('dir', T[L].dir);
+          hero.setAttribute('dir', 'ltr');
+          main.innerHTML = (S[current] || S.feed)();
+          hero.innerHTML = (function () {
+            var s = L;
+            L = 'en';
+            var o = S.feed();
+            L = s;
+            return o;
+          })();
+          var picks = document.querySelectorAll('.pick');
+          for (var i = 0; i < picks.length; i++) {
+            picks[i].className =
+              'pick' +
+              (picks[i].getAttribute('data-s') === current ? ' on' : '');
+          }
+        }
+
+        function go(id) {
+          if (id === 'sell') id = 'mylistings';
+          if (id === 'chats') id = 'chatsempty';
+          current = id;
+          render();
+        }
+
+        document.addEventListener('click', function (e) {
+          var p = e.target.closest ? e.target.closest('.pick') : null;
+          if (p) {
+            go(p.getAttribute('data-s'));
+            return;
+          }
+          var tb = e.target.closest ? e.target.closest('.tab') : null;
+          if (tb && tb.closest('#mainScreen')) {
+            go(tb.getAttribute('data-go'));
+          }
+        });
+
+        document.getElementById('btnEn').addEventListener('click', function () {
+          L = 'en';
+          this.className = 'on';
+          document.getElementById('btnAr').className = '';
+          render();
+        });
+        document.getElementById('btnAr').addEventListener('click', function () {
+          L = 'ar';
+          this.className = 'on';
+          document.getElementById('btnEn').className = '';
+          render();
+        });
+
+        buildPicker();
+        render();
+      })();
+    </script>
+  </body>
+</html>
