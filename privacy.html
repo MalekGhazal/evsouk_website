@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Privacy Policy — EV Souk</title>
+    <meta
+      name="description"
+      content="How EV Souk collects, uses, stores and protects your personal data, including Emirates ID verification, under the UAE Personal Data Protection Law."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.evsoukae.com/privacy.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EV Souk" />
+    <meta property="og:title" content="Privacy Policy — EV Souk" />
+    <meta
+      property="og:description"
+      content="How EV Souk collects, uses, stores and protects your personal data."
+    />
+    <meta property="og:url" content="https://www.evsoukae.com/privacy.html" />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+
+    <link rel="icon" href="brand/evsouk-favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="brand/evsouk-app-icon.svg" />
+    <meta name="theme-color" content="#12795C" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+
+    <style>
+      /* ── Legal document layout ─────────────────────────────────
+         Only what the shared stylesheet doesn't already provide. */
+      .legal {
+        padding-block: clamp(104px, 13vw, 150px) clamp(60px, 8vw, 96px);
+        padding-inline-start: 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .legal__head {
+        position: relative;
+        z-index: 2;
+        max-width: 44rem;
+      }
+      .legal__head h1 {
+        font-size: clamp(38px, 6vw, 72px);
+      }
+      .legal__stamp {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+      html[dir='rtl'] .legal__stamp {
+        font-family: var(--body);
+      }
+
+      .doc {
+        padding-block-end: clamp(72px, 10vw, 128px);
+        padding-inline-start: 56px;
+      }
+      .doc__grid {
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+
+      /* Sticky contents rail */
+      .toc {
+        position: sticky;
+        top: 92px;
+        border-inline-start: 1px solid var(--line-soft);
+        padding-inline-start: 18px;
+      }
+      .toc h2 {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+      html[dir='rtl'] .toc h2 {
+        font-family: var(--body);
+        letter-spacing: 0;
+        font-size: 12.5px;
+      }
+      .toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        counter-reset: toc;
+      }
+      .toc a {
+        font-size: 13.5px;
+        color: var(--muted);
+        display: flex;
+        gap: 9px;
+        line-height: 1.35;
+        transition: color 0.22s;
+      }
+      .toc a::before {
+        counter-increment: toc;
+        content: counter(toc, decimal-leading-zero);
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--green);
+        padding-top: 2px;
+        flex: none;
+      }
+      .toc a:hover {
+        color: var(--green);
+      }
+
+      /* Body copy */
+      .prose {
+        max-width: 68ch;
+      }
+      .prose section {
+        padding-block-start: 44px;
+        margin-block-start: 44px;
+        border-block-start: 1px solid var(--line-soft);
+        scroll-margin-top: 96px;
+      }
+      .prose section:first-of-type {
+        border: 0;
+        margin-block-start: 0;
+        padding-block-start: 0;
+      }
+      .prose h2 {
+        font-size: clamp(22px, 2.6vw, 30px);
+        margin-bottom: 16px;
+      }
+      .prose h3 {
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        margin: 28px 0 10px;
+      }
+      .prose p {
+        color: var(--muted);
+        font-size: 15.5px;
+        margin-bottom: 15px;
+      }
+      .prose strong {
+        color: var(--pine);
+        font-weight: 600;
+      }
+      .prose a {
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .prose ul {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .prose ul li {
+        color: var(--muted);
+        font-size: 15px;
+        padding-inline-start: 22px;
+        position: relative;
+        line-height: 1.6;
+      }
+      .prose ul li::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 2px;
+        top: 10px;
+        width: 6px;
+        height: 6px;
+        background: var(--volt);
+        transform: rotate(45deg);
+      }
+
+      /* Callout — used for the parts people must not miss */
+      .flag {
+        border: 1px solid var(--line);
+        border-inline-start: 3px solid var(--green);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        background:
+          linear-gradient(160deg, rgba(18, 121, 92, 0.05), transparent 60%),
+          var(--surface);
+        padding: 22px 24px;
+        margin: 24px 0;
+      }
+      html[dir='rtl'] .flag {
+        border-radius: var(--radius) 0 0 var(--radius);
+      }
+      .flag__t {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 10px;
+      }
+      html[dir='rtl'] .flag__t {
+        font-family: var(--body);
+        letter-spacing: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .flag p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Data table */
+      .tbl {
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin: 22px 0;
+      }
+      .tbl__r {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 0;
+        border-block-end: 1px solid var(--line-soft);
+        background: var(--surface);
+      }
+      .tbl__r:last-child {
+        border-block-end: 0;
+      }
+      .tbl__r > div {
+        padding: 15px 18px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .tbl__r > div:first-child {
+        color: var(--pine);
+        font-weight: 600;
+        background: var(--surface-2);
+      }
+      .tbl__r.tbl__h > div {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: var(--paper);
+        font-weight: 400;
+      }
+      html[dir='rtl'] .tbl__r.tbl__h > div {
+        font-family: var(--body);
+        letter-spacing: 0;
+        font-size: 12.5px;
+      }
+
+      /* Language visibility — main.js flips html[dir] */
+      .l-ar {
+        display: none;
+      }
+      html[dir='rtl'] .l-en {
+        display: none;
+      }
+      html[dir='rtl'] .l-ar {
+        display: block;
+      }
+
+      @media (max-width: 1000px) {
+        .legal,
+        .doc {
+          padding-inline-start: 0;
+        }
+        .doc__grid {
+          grid-template-columns: 1fr;
+        }
+        .toc {
+          position: static;
+          border-inline-start: 0;
+          border-block-end: 1px solid var(--line-soft);
+          padding-inline-start: 0;
+          padding-block-end: 26px;
+        }
+        .toc ol {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px 20px;
+        }
+        .tbl__r {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .toc ol {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav is-stuck" id="nav">
+      <div class="wrap nav__in">
+        <a href="index.html" class="logo">
+          <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
+            />
+          </svg>
+          <span data-en="EV Souk" data-ar="إي في سوق">EV Souk</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="index.html#features" data-en="Features" data-ar="المزايا"
+            >Features</a
+          >
+          <a href="index.html#how" data-en="How it works" data-ar="كيف يعمل"
+            >How it works</a
+          >
+          <a href="index.html#faq" data-en="FAQ" data-ar="أسئلة شائعة">FAQ</a>
+          <a href="terms.html" data-en="Terms" data-ar="الشروط">Terms</a>
+        </nav>
+        <div class="nav__end">
+          <button class="lang" id="langBtn" aria-label="Switch language">
+            العربية
+          </button>
+          <a
+            href="index.html#download"
+            class="btn btn--solid"
+            data-en="Get the app"
+            data-ar="حمّل التطبيق"
+            >Get the app</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <main id="main">
+      <section class="legal">
+        <div class="lattice"></div>
+        <div class="wrap legal__head">
+          <div class="eyebrow" data-en="Legal" data-ar="قانوني">Legal</div>
+          <h1 data-en="Privacy Policy" data-ar="سياسة الخصوصية">
+            Privacy Policy
+          </h1>
+          <p
+            class="lede"
+            data-en="What we collect, why we collect it, where it lives, and how to get it removed. Written to be read, not to be skipped."
+            data-ar="ما الذي نجمعه ولماذا وأين يُحفظ وكيف تطلب حذفه. مكتوبة لتُقرأ لا لتُتجاوز."
+          >
+            What we collect, why we collect it, where it lives, and how to get
+            it removed. Written to be read, not to be skipped.
+          </p>
+          <div class="legal__stamp">
+            <span
+              data-en="Last updated: 30 August 2026"
+              data-ar="آخر تحديث: 30 أغسطس 2026"
+              >Last updated: 30 August 2026</span
+            >
+            <span
+              data-en="Applies to: EV Souk app and evsoukae.com"
+              data-ar="تسري على: تطبيق إي في سوق وموقع evsoukae.com"
+              >Applies to: EV Souk app and evsoukae.com</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="doc">
+        <div class="wrap doc__grid">
+          <!-- ── Contents ── -->
+          <aside class="toc">
+            <h2 data-en="Contents" data-ar="المحتويات">Contents</h2>
+            <ol>
+              <li>
+                <a href="#who" data-en="Who we are" data-ar="من نحن"
+                  >Who we are</a
+                >
+              </li>
+              <li>
+                <a href="#collect" data-en="What we collect" data-ar="ما نجمعه"
+                  >What we collect</a
+                >
+              </li>
+              <li>
+                <a href="#use" data-en="How we use it" data-ar="كيف نستخدمه"
+                  >How we use it</a
+                >
+              </li>
+              <li>
+                <a href="#eid" data-en="Emirates ID" data-ar="الهوية الإماراتية"
+                  >Emirates ID</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#public"
+                  data-en="What others can see"
+                  data-ar="ما يراه الآخرون"
+                  >What others can see</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#share"
+                  data-en="Who else touches it"
+                  data-ar="من يطّلع عليه"
+                  >Who else touches it</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#where"
+                  data-en="Where it is stored"
+                  data-ar="أين يُخزَّن"
+                  >Where it is stored</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#keep"
+                  data-en="How long we keep it"
+                  data-ar="مدة الاحتفاظ"
+                  >How long we keep it</a
+                >
+              </li>
+              <li>
+                <a href="#rights" data-en="Your rights" data-ar="حقوقك"
+                  >Your rights</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#delete"
+                  data-en="Deleting your account"
+                  data-ar="حذف حسابك"
+                  >Deleting your account</a
+                >
+              </li>
+              <li>
+                <a href="#security" data-en="Security" data-ar="الأمان"
+                  >Security</a
+                >
+              </li>
+              <li>
+                <a href="#children" data-en="Children" data-ar="الأطفال"
+                  >Children</a
+                >
+              </li>
+              <li>
+                <a href="#changes" data-en="Changes" data-ar="التغييرات"
+                  >Changes</a
+                >
+              </li>
+              <li>
+                <a href="#contact" data-en="Contact us" data-ar="تواصل معنا"
+                  >Contact us</a
+                >
+              </li>
+            </ol>
+          </aside>
+
+          <!-- ── English ── -->
+          <div class="prose l-en">
+            <section id="who">
+              <h2>1. Who we are</h2>
+              <p>
+                EV Souk is a marketplace for buying and selling electric
+                vehicles in the United Arab Emirates. This policy explains how
+                we handle personal data in the EV Souk mobile app and on
+                evsoukae.com.
+              </p>
+              <p>
+                We act as the <strong>data controller</strong> for the
+                information described here. That means we decide what is
+                collected and why, and we are the ones you hold responsible for
+                it. This policy is written to meet the UAE Personal Data
+                Protection Law (Federal Decree-Law No. 45 of 2021).
+              </p>
+            </section>
+
+            <section id="collect">
+              <h2>2. What we collect</h2>
+              <p>
+                We collect only what the marketplace needs to work. There is no
+                advertising network in the app and we do not buy data about you
+                from anyone else.
+              </p>
+
+              <div class="tbl">
+                <div class="tbl__r tbl__h">
+                  <div>Data</div>
+                  <div>Why we have it</div>
+                </div>
+                <div class="tbl__r">
+                  <div>Mobile number</div>
+                  <div>
+                    This is your account. We use it to sign you in by SMS code,
+                    and to let a buyer call a seller when a listing offers that.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Name, email, profile photo</div>
+                  <div>
+                    Optional. Shown on your listings and in chat so people know
+                    who they are dealing with.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Emirate</div>
+                  <div>
+                    Your emirate only — never a precise location. Used to filter
+                    listings and show buyers roughly where a car is.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Listing content</div>
+                  <div>
+                    Photos, make, model, year, mileage, battery figures, price
+                    and description of cars you list.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Messages</div>
+                  <div>
+                    Chat between buyers and sellers. We store these so both
+                    sides keep a record of what was agreed.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Emirates ID or trade licence</div>
+                  <div>
+                    Only if you choose to verify. Handled separately and
+                    strictly — see section 4.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Dealer business details</div>
+                  <div>
+                    For dealership accounts: business name, logo, address, trade
+                    licence number and contact details.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Device and app data</div>
+                  <div>
+                    Device model, operating system, app version, crash reports
+                    and anonymous usage patterns, so we can fix what breaks.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>Notification token</div>
+                  <div>
+                    An identifier from Apple or Google that lets us send you a
+                    push notification when someone messages you.
+                  </div>
+                </div>
+              </div>
+
+              <p>
+                <strong>We do not collect</strong> your precise GPS location,
+                your contacts, your payment card details, or anything from other
+                apps on your phone.
+              </p>
+            </section>
+
+            <section id="use">
+              <h2>3. How we use it</h2>
+              <ul>
+                <li>To create and secure your account, and to sign you in.</li>
+                <li>To publish your listings and show them to buyers.</li>
+                <li>
+                  To let you message other users and notify you of replies.
+                </li>
+                <li>To review verification requests you submit.</li>
+                <li>
+                  To detect fraud, spam and abuse, and to enforce our Terms.
+                </li>
+                <li>To fix crashes and understand which features are used.</li>
+                <li>To answer you when you contact support.</li>
+              </ul>
+              <p>
+                <strong>We do not sell your personal data</strong>, and we do
+                not share it with advertisers. We do not use your messages to
+                train advertising profiles.
+              </p>
+            </section>
+
+            <section id="eid">
+              <h2>4. Emirates ID and verification documents</h2>
+              <p>
+                Verification is optional. You can browse, list and sell without
+                it — a verified badge simply tells buyers we have checked who
+                you are.
+              </p>
+
+              <div class="flag">
+                <div class="flag__t">How we handle it</div>
+                <p>
+                  Your Emirates ID image is stored in a location that
+                  <strong>no app user can read back — including you</strong>.
+                  Once uploaded, it is visible only to the small number of staff
+                  who carry out verification. It is never attached to your
+                  public profile, never shown in a listing, and never included
+                  in a message.
+                </p>
+                <p>
+                  We
+                  <strong>delete the image once verification is decided</strong
+                  >, whether approved or rejected. We keep only the outcome and
+                  the date — not the document.
+                </p>
+              </div>
+
+              <p>
+                Under UAE law an identity document is sensitive personal data,
+                and we treat it that way. We ask for it only to reduce fraud
+                between strangers transacting on a car worth tens of thousands
+                of dirhams. If you would rather not provide it, don't — you
+                simply won't carry a verified badge.
+              </p>
+            </section>
+
+            <section id="public">
+              <h2>5. What other people can see</h2>
+              <p>Anyone signed in to EV Souk can see:</p>
+              <ul>
+                <li>
+                  Your listings, including every photo and detail you entered.
+                </li>
+                <li>
+                  Your display name or business name, and your profile photo if
+                  you set one.
+                </li>
+                <li>Whether your account is verified.</li>
+                <li>The emirate you selected on a listing.</li>
+              </ul>
+              <p>
+                Your mobile number is shown to a buyer only when you choose to
+                include it, or when they use the call button on your listing.
+                Only the person you are talking to can read your messages.
+              </p>
+              <p>
+                <strong>Think before you type.</strong> A description or a chat
+                message is content you have chosen to share. Don't put your home
+                address, your ID number or your bank details in either.
+              </p>
+            </section>
+
+            <section id="share">
+              <h2>6. Who else touches your data</h2>
+              <p>
+                We use Google Firebase to run the app's sign-in, database, file
+                storage, notifications and crash reporting. Google processes
+                this data on our instructions as our service provider, not for
+                its own purposes.
+              </p>
+              <p>
+                We will also disclose data when we are legally required to — for
+                example a lawful request from a UAE authority, or where it is
+                necessary to investigate fraud or protect someone's safety.
+              </p>
+              <p>
+                If EV Souk is ever sold or merged, your data may transfer to the
+                new owner. We will tell you before that happens and this policy
+                will continue to apply until you are given a new one.
+              </p>
+            </section>
+
+            <section id="where">
+              <h2>7. Where your data is stored</h2>
+              <div class="flag">
+                <div class="flag__t">Cross-border transfer</div>
+                <p>
+                  EV Souk's databases and file storage are hosted in Google
+                  Cloud's <strong>Doha, Qatar</strong> region — the closest
+                  available region to the UAE. Some supporting services, such as
+                  crash reporting and analytics, may process data in other
+                  countries where Google operates.
+                </p>
+                <p>
+                  This means your personal data is transferred outside the UAE.
+                  We rely on Google's contractual data protection commitments to
+                  keep it protected to the same standard while it is there. By
+                  using EV Souk you agree to this transfer.
+                </p>
+              </div>
+            </section>
+
+            <section id="keep">
+              <h2>8. How long we keep it</h2>
+              <ul>
+                <li>
+                  <strong>Account details</strong> — while your account exists.
+                </li>
+                <li>
+                  <strong>Listings</strong> — while live, and after a sale so
+                  both sides keep a record of the deal.
+                </li>
+                <li>
+                  <strong>Messages</strong> — while the conversation exists.
+                  Either party keeps their own copy of a thread.
+                </li>
+                <li>
+                  <strong>Emirates ID images</strong> — deleted as soon as
+                  verification is decided.
+                </li>
+                <li>
+                  <strong>Crash and usage data</strong> — kept in aggregate, not
+                  tied to you personally after a short window.
+                </li>
+              </ul>
+            </section>
+
+            <section id="rights">
+              <h2>9. Your rights</h2>
+              <p>Under UAE data protection law you can ask us to:</p>
+              <ul>
+                <li>Tell you what personal data we hold about you.</li>
+                <li>Give you a copy of it in a portable format.</li>
+                <li>
+                  Correct anything that is wrong — most of this you can edit
+                  yourself in the app.
+                </li>
+                <li>Delete your account and the data attached to it.</li>
+                <li>
+                  Stop sending you notifications, which you can also switch off
+                  in settings.
+                </li>
+                <li>Restrict or object to a particular use of your data.</li>
+              </ul>
+              <p>
+                Email <a href="mailto:info@evsoukae.com">info@evsoukae.com</a>
+                and we will respond within 30 days. If you are not satisfied
+                with how we handle your request, you may complain to the UAE
+                Data Office.
+              </p>
+            </section>
+
+            <section id="delete">
+              <h2>10. Deleting your account</h2>
+              <p>
+                You can delete your account yourself from Account → Delete
+                account in the app. We will re-verify your phone number first,
+                to make sure it is really you.
+              </p>
+              <p>When you delete:</p>
+              <ul>
+                <li>
+                  Your profile and sign-in credentials are removed permanently.
+                </li>
+                <li>
+                  Any verification documents and their record are deleted.
+                </li>
+                <li>Your active listings are taken down.</li>
+                <li>Your saved cars are deleted.</li>
+              </ul>
+              <div class="flag">
+                <div class="flag__t">What we keep, and why</div>
+                <p>
+                  Conversations you were part of are <strong>not</strong>
+                  deleted. Your name is replaced with "Deleted user" and your
+                  profile photo removed, but the thread stays so the other
+                  person keeps their record of a deal they took part in. The
+                  same applies to cars you already sold.
+                </p>
+                <p>
+                  Deletion cannot be undone. There is no grace period and no way
+                  to recover the account afterwards.
+                </p>
+              </div>
+            </section>
+
+            <section id="security">
+              <h2>11. Security</h2>
+              <p>
+                Data is encrypted in transit and at rest. Access to your data is
+                restricted by rules enforced on our servers rather than in the
+                app, so a modified app cannot read what it should not. Access to
+                verification documents is limited to the staff who review them.
+              </p>
+              <p>
+                No system is perfectly secure. If a breach affects your personal
+                data, we will notify you and the UAE Data Office as the law
+                requires.
+              </p>
+            </section>
+
+            <section id="children">
+              <h2>12. Children</h2>
+              <p>
+                EV Souk is for adults. You must be 18 or older to create an
+                account. We do not knowingly collect data from anyone under 18,
+                and we will delete such an account and its data if we find one.
+              </p>
+            </section>
+
+            <section id="changes">
+              <h2>13. Changes to this policy</h2>
+              <p>
+                When we change this policy we will update the date at the top.
+                If the change materially affects how we use your data, we will
+                tell you in the app before it takes effect.
+              </p>
+            </section>
+
+            <section id="contact">
+              <h2>14. Contact us</h2>
+              <p>
+                Questions about privacy, or a request about your data:<br />
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                ><br />
+                <a href="tel:+971542743438" dir="ltr">+971 54 274 3438</a><br />
+                Dubai, United Arab Emirates
+              </p>
+            </section>
+          </div>
+
+          <!-- ── Arabic ── -->
+          <div class="prose l-ar">
+            <section id="who-ar">
+              <h2>١. من نحن</h2>
+              <p>
+                إي في سوق منصّة لبيع وشراء السيارات الكهربائية في الإمارات
+                العربية المتحدة. توضّح هذه السياسة كيفية تعاملنا مع البيانات
+                الشخصية في تطبيق إي في سوق وعلى موقع evsoukae.com.
+              </p>
+              <p>
+                نحن <strong>المتحكّم في البيانات</strong> الموصوفة هنا، أي أننا
+                نقرّر ما يُجمع ولماذا، ونحن الجهة المسؤولة أمامك عنه. كُتبت هذه
+                السياسة بما يتوافق مع قانون حماية البيانات الشخصية في دولة
+                الإمارات (المرسوم بقانون اتحادي رقم 45 لسنة 2021).
+              </p>
+            </section>
+
+            <section id="collect-ar">
+              <h2>٢. ما الذي نجمعه</h2>
+              <p>
+                نجمع ما يحتاجه السوق للعمل فقط. لا توجد شبكة إعلانات داخل
+                التطبيق، ولا نشتري بيانات عنك من أي جهة أخرى.
+              </p>
+
+              <div class="tbl">
+                <div class="tbl__r tbl__h">
+                  <div>البيانات</div>
+                  <div>سبب جمعها</div>
+                </div>
+                <div class="tbl__r">
+                  <div>رقم الهاتف</div>
+                  <div>
+                    هو حسابك. نستخدمه لتسجيل دخولك برمز يصلك عبر رسالة نصية،
+                    ولتمكين المشتري من الاتصال بالبائع عندما يتيح الإعلان ذلك.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>الاسم والبريد وصورة الملف</div>
+                  <div>
+                    اختيارية. تظهر على إعلاناتك وفي المحادثة ليعرف الطرف الآخر
+                    مع من يتعامل.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>الإمارة</div>
+                  <div>
+                    الإمارة فقط ولا نجمع موقعًا دقيقًا. تُستخدم لفلترة الإعلانات
+                    ولبيان مكان السيارة تقريبًا.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>محتوى الإعلان</div>
+                  <div>
+                    الصور والماركة والموديل والسنة والمسافة وأرقام البطارية
+                    والسعر والوصف للسيارات التي تعرضها.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>الرسائل</div>
+                  <div>
+                    المحادثات بين المشترين والبائعين. نحفظها ليحتفظ الطرفان بسجل
+                    لما اتُّفق عليه.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>الهوية الإماراتية أو الرخصة التجارية</div>
+                  <div>
+                    فقط إذا اخترت التوثيق. تُعامل بشكل منفصل وصارم — انظر البند
+                    الرابع.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>بيانات المعرض</div>
+                  <div>
+                    لحسابات المعارض: الاسم التجاري والشعار والعنوان ورقم الرخصة
+                    التجارية وبيانات التواصل.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>بيانات الجهاز والتطبيق</div>
+                  <div>
+                    طراز الجهاز ونظام التشغيل وإصدار التطبيق وتقارير الأعطال
+                    وأنماط استخدام مجهولة الهوية، لإصلاح ما يتعطّل.
+                  </div>
+                </div>
+                <div class="tbl__r">
+                  <div>رمز الإشعارات</div>
+                  <div>
+                    معرّف من Apple أو Google يتيح لنا إرسال إشعار إليك عند وصول
+                    رسالة.
+                  </div>
+                </div>
+              </div>
+
+              <p>
+                <strong>لا نجمع</strong> موقعك الجغرافي الدقيق، ولا جهات اتصالك،
+                ولا بيانات بطاقتك البنكية، ولا أي شيء من التطبيقات الأخرى على
+                هاتفك.
+              </p>
+            </section>
+
+            <section id="use-ar">
+              <h2>٣. كيف نستخدمها</h2>
+              <ul>
+                <li>لإنشاء حسابك وتأمينه وتسجيل دخولك.</li>
+                <li>لنشر إعلاناتك وعرضها على المشترين.</li>
+                <li>لتمكينك من مراسلة المستخدمين وإشعارك بالردود.</li>
+                <li>لمراجعة طلبات التوثيق التي ترسلها.</li>
+                <li>
+                  لكشف الاحتيال والرسائل المزعجة وإساءة الاستخدام وتطبيق شروطنا.
+                </li>
+                <li>لإصلاح الأعطال ومعرفة الميزات الأكثر استخدامًا.</li>
+                <li>للرد عليك عند تواصلك مع الدعم.</li>
+              </ul>
+              <p>
+                <strong>لا نبيع بياناتك الشخصية</strong> ولا نشاركها مع
+                المعلنين، ولا نستخدم رسائلك لبناء ملفات إعلانية.
+              </p>
+            </section>
+
+            <section id="eid-ar">
+              <h2>٤. الهوية الإماراتية ومستندات التوثيق</h2>
+              <p>
+                التوثيق اختياري. يمكنك التصفّح والإعلان والبيع دونه — شارة
+                التوثيق تخبر المشترين فقط بأننا تحقّقنا من هويتك.
+              </p>
+
+              <div class="flag">
+                <div class="flag__t">كيف نتعامل معها</div>
+                <p>
+                  تُحفظ صورة هويتك في مكان
+                  <strong>لا يستطيع أي مستخدم قراءته، بمن فيهم أنت</strong>. بعد
+                  الرفع لا يراها سوى عدد محدود من الموظفين المسؤولين عن التوثيق.
+                  ولا تُربط بملفك العام ولا تظهر في إعلان ولا تُرسل في رسالة
+                  أبدًا.
+                </p>
+                <p>
+                  ونحن <strong>نحذف الصورة فور البتّ في طلب التوثيق</strong>،
+                  سواء بالقبول أو الرفض، ونحتفظ بالنتيجة وتاريخها فقط لا
+                  بالمستند.
+                </p>
+              </div>
+
+              <p>
+                يعدّ القانون الإماراتي وثيقة الهوية بيانات شخصية حساسة، ونحن
+                نعاملها على هذا الأساس. نطلبها فقط للحدّ من الاحتيال بين أشخاص
+                لا يعرفون بعضهم ويتعاملون على سيارة بعشرات الآلاف من الدراهم.
+                وإن لم ترغب في تقديمها فلا تفعل — لن تحصل على شارة التوثيق ليس
+                إلا.
+              </p>
+            </section>
+
+            <section id="public-ar">
+              <h2>٥. ما يراه الآخرون</h2>
+              <p>يستطيع أي مستخدم مسجّل الدخول أن يرى:</p>
+              <ul>
+                <li>إعلاناتك بكل صورها وتفاصيلها التي أدخلتها.</li>
+                <li>اسمك المعروض أو اسمك التجاري، وصورة ملفك إن أضفتها.</li>
+                <li>ما إذا كان حسابك موثّقًا.</li>
+                <li>الإمارة التي اخترتها في الإعلان.</li>
+              </ul>
+              <p>
+                لا يظهر رقم هاتفك للمشتري إلا إذا اخترت إدراجه، أو عند استخدامه
+                زرّ الاتصال في إعلانك. ولا يقرأ رسائلك سوى الشخص الذي تحادثه.
+              </p>
+              <p>
+                <strong>فكّر قبل أن تكتب.</strong> الوصف أو الرسالة محتوى اخترت
+                مشاركته. لا تضع عنوان سكنك أو رقم هويتك أو بيانات حسابك البنكي
+                في أيٍّ منهما.
+              </p>
+            </section>
+
+            <section id="share-ar">
+              <h2>٦. من يطّلع على بياناتك</h2>
+              <p>
+                نستخدم Google Firebase لتشغيل تسجيل الدخول وقاعدة البيانات
+                وتخزين الملفات والإشعارات وتقارير الأعطال. وتعالج Google هذه
+                البيانات بناءً على تعليماتنا بوصفها مزوّد خدمة لا لأغراضها
+                الخاصة.
+              </p>
+              <p>
+                كما نفصح عن البيانات عند إلزامنا قانونًا — كطلب مشروع من جهة
+                إماراتية، أو عند الضرورة للتحقيق في احتيال أو حماية سلامة أحد.
+              </p>
+              <p>
+                إذا بيعت إي في سوق أو اندمجت مستقبلًا فقد تنتقل بياناتك إلى
+                المالك الجديد. سنخبرك قبل حدوث ذلك، وتظل هذه السياسة سارية حتى
+                تتسلّم سياسة جديدة.
+              </p>
+            </section>
+
+            <section id="where-ar">
+              <h2>٧. أين تُخزَّن بياناتك</h2>
+              <div class="flag">
+                <div class="flag__t">نقل عبر الحدود</div>
+                <p>
+                  تُستضاف قواعد بيانات إي في سوق وملفاته في منطقة
+                  <strong>الدوحة، قطر</strong> لدى Google Cloud، وهي أقرب منطقة
+                  متاحة إلى الإمارات. وقد تعالَج بعض الخدمات المساندة، كتقارير
+                  الأعطال والتحليلات، في دول أخرى تعمل فيها Google.
+                </p>
+                <p>
+                  هذا يعني نقل بياناتك الشخصية خارج دولة الإمارات. ونعتمد على
+                  التزامات Google التعاقدية بحماية البيانات لضمان الحماية نفسها
+                  أثناء وجودها هناك. وباستخدامك التطبيق فإنك توافق على هذا
+                  النقل.
+                </p>
+              </div>
+            </section>
+
+            <section id="keep-ar">
+              <h2>٨. مدة الاحتفاظ</h2>
+              <ul>
+                <li><strong>بيانات الحساب</strong> — طوال وجود حسابك.</li>
+                <li>
+                  <strong>الإعلانات</strong> — أثناء نشرها، وبعد البيع ليحتفظ
+                  الطرفان بسجل الصفقة.
+                </li>
+                <li>
+                  <strong>الرسائل</strong> — طوال وجود المحادثة، ويحتفظ كل طرف
+                  بنسخته منها.
+                </li>
+                <li>
+                  <strong>صور الهوية</strong> — تُحذف فور البتّ في طلب التوثيق.
+                </li>
+                <li>
+                  <strong>بيانات الأعطال والاستخدام</strong> — تُحفظ مجمّعة وغير
+                  مرتبطة بك شخصيًا بعد فترة قصيرة.
+                </li>
+              </ul>
+            </section>
+
+            <section id="rights-ar">
+              <h2>٩. حقوقك</h2>
+              <p>بموجب قانون حماية البيانات الإماراتي يحق لك أن تطلب منا:</p>
+              <ul>
+                <li>إخبارك بالبيانات الشخصية التي نحتفظ بها عنك.</li>
+                <li>تزويدك بنسخة منها بصيغة قابلة للنقل.</li>
+                <li>
+                  تصحيح أي معلومة خاطئة — ومعظمها يمكنك تعديله بنفسك في التطبيق.
+                </li>
+                <li>حذف حسابك والبيانات المرتبطة به.</li>
+                <li>إيقاف الإشعارات، ويمكنك إيقافها أيضًا من الإعدادات.</li>
+                <li>تقييد استخدام معيّن لبياناتك أو الاعتراض عليه.</li>
+              </ul>
+              <p>
+                راسلنا على
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                >
+                وسنردّ خلال 30 يومًا. وإن لم تقتنع بمعالجتنا لطلبك، يحق لك تقديم
+                شكوى إلى مكتب البيانات في دولة الإمارات.
+              </p>
+            </section>
+
+            <section id="delete-ar">
+              <h2>١٠. حذف حسابك</h2>
+              <p>
+                يمكنك حذف حسابك بنفسك من: الحساب ← حذف الحساب داخل التطبيق.
+                وسنعيد التحقق من رقم هاتفك أولًا للتأكد من أنك أنت.
+              </p>
+              <p>عند الحذف:</p>
+              <ul>
+                <li>يُزال ملفك وبيانات دخولك نهائيًا.</li>
+                <li>تُحذف مستندات التوثيق وسجلّها.</li>
+                <li>تُزال إعلاناتك النشطة.</li>
+                <li>تُحذف سياراتك المحفوظة.</li>
+              </ul>
+              <div class="flag">
+                <div class="flag__t">ما نبقيه ولماذا</div>
+                <p>
+                  المحادثات التي شاركت فيها <strong>لا</strong> تُحذف. يُستبدل
+                  اسمك بعبارة «مستخدم محذوف» وتُزال صورتك، لكن المحادثة تبقى
+                  ليحتفظ الطرف الآخر بسجل صفقة شارك فيها. وينطبق الأمر نفسه على
+                  السيارات التي بعتها سابقًا.
+                </p>
+                <p>
+                  لا يمكن التراجع عن الحذف. ولا توجد مهلة سماح ولا وسيلة
+                  لاستعادة الحساب بعدها.
+                </p>
+              </div>
+            </section>
+
+            <section id="security-ar">
+              <h2>١١. الأمان</h2>
+              <p>
+                تُشفَّر البيانات أثناء النقل وفي التخزين. والوصول إليها مقيّد
+                بقواعد مطبَّقة على خوادمنا لا داخل التطبيق، فلا يستطيع تطبيق
+                معدَّل قراءة ما لا يحق له. والوصول إلى مستندات التوثيق مقصور على
+                الموظفين الذين يراجعونها.
+              </p>
+              <p>
+                لا يوجد نظام آمن تمامًا. وإذا وقع اختراق يمسّ بياناتك الشخصية
+                فسنخطرك ونخطر مكتب البيانات كما يوجب القانون.
+              </p>
+            </section>
+
+            <section id="children-ar">
+              <h2>١٢. الأطفال</h2>
+              <p>
+                إي في سوق للبالغين. يجب أن يكون عمرك 18 عامًا أو أكثر لإنشاء
+                حساب. ولا نجمع عن علم بيانات من هم دون 18، وسنحذف أي حساب من هذا
+                القبيل وبياناته فور علمنا به.
+              </p>
+            </section>
+
+            <section id="changes-ar">
+              <h2>١٣. تعديل هذه السياسة</h2>
+              <p>
+                عند تعديل السياسة سنحدّث التاريخ في الأعلى. وإذا كان التعديل
+                يؤثر جوهريًا في طريقة استخدامنا لبياناتك فسنخبرك داخل التطبيق
+                قبل سريانه.
+              </p>
+            </section>
+
+            <section id="contact-ar">
+              <h2>١٤. تواصل معنا</h2>
+              <p>
+                لأي سؤال عن الخصوصية أو طلب يخصّ بياناتك:<br />
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                ><br />
+                <a href="tel:+971542743438" dir="ltr">+971 54 274 3438</a><br />
+                دبي، الإمارات العربية المتحدة
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot" role="contentinfo">
+      <div class="wrap">
+        <div class="foot__bot" style="margin-top: 0; border: 0">
+          <span
+            data-en="© 2026 EV Souk · evsoukae.com"
+            data-ar="© 2026 إي في سوق · evsoukae.com"
+            >© 2026 EV Souk · evsoukae.com</span
+          >
+          <span>
+            <a href="privacy.html" data-en="Privacy" data-ar="الخصوصية"
+              >Privacy</a
+            >
+            · <a href="terms.html" data-en="Terms" data-ar="الشروط">Terms</a> ·
+            <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

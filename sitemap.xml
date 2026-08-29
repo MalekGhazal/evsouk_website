@@ -3,11 +3,29 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.evsoukae.com/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-ae" href="https://www.evsoukae.com/"/>
     <xhtml:link rel="alternate" hreflang="ar-ae" href="https://www.evsoukae.com/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.evsoukae.com/"/>
+  </url>
+  <url>
+    <loc>https://www.evsoukae.com/privacy.html</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en-ae" href="https://www.evsoukae.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-ae" href="https://www.evsoukae.com/privacy.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.evsoukae.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.evsoukae.com/terms.html</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en-ae" href="https://www.evsoukae.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-ae" href="https://www.evsoukae.com/terms.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.evsoukae.com/terms.html"/>
   </url>
 </urlset>

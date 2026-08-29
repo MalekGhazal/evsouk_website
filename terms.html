@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Terms of Use — EV Souk</title>
+    <meta
+      name="description"
+      content="The rules for using EV Souk: listing a car, messaging buyers and sellers, verification, and what we are and aren't responsible for."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.evsoukae.com/terms.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EV Souk" />
+    <meta property="og:title" content="Terms of Use — EV Souk" />
+    <meta
+      property="og:description"
+      content="The rules for using EV Souk: listing a car, messaging, verification, and responsibilities."
+    />
+    <meta property="og:url" content="https://www.evsoukae.com/terms.html" />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+
+    <link rel="icon" href="brand/evsouk-favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="brand/evsouk-app-icon.svg" />
+    <meta name="theme-color" content="#12795C" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+
+    <style>
+      /* ── Legal document layout ───────────────────────────────── */
+      .legal {
+        padding-block: clamp(104px, 13vw, 150px) clamp(60px, 8vw, 96px);
+        padding-inline-start: 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .legal__head {
+        position: relative;
+        z-index: 2;
+        max-width: 44rem;
+      }
+      .legal__head h1 {
+        font-size: clamp(38px, 6vw, 72px);
+      }
+      .legal__stamp {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+      html[dir='rtl'] .legal__stamp {
+        font-family: var(--body);
+      }
+
+      .doc {
+        padding-block-end: clamp(72px, 10vw, 128px);
+        padding-inline-start: 56px;
+      }
+      .doc__grid {
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 92px;
+        border-inline-start: 1px solid var(--line-soft);
+        padding-inline-start: 18px;
+      }
+      .toc h2 {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+      html[dir='rtl'] .toc h2 {
+        font-family: var(--body);
+        letter-spacing: 0;
+        font-size: 12.5px;
+      }
+      .toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        counter-reset: toc;
+      }
+      .toc a {
+        font-size: 13.5px;
+        color: var(--muted);
+        display: flex;
+        gap: 9px;
+        line-height: 1.35;
+        transition: color 0.22s;
+      }
+      .toc a::before {
+        counter-increment: toc;
+        content: counter(toc, decimal-leading-zero);
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--green);
+        padding-top: 2px;
+        flex: none;
+      }
+      .toc a:hover {
+        color: var(--green);
+      }
+
+      .prose {
+        max-width: 68ch;
+      }
+      .prose section {
+        padding-block-start: 44px;
+        margin-block-start: 44px;
+        border-block-start: 1px solid var(--line-soft);
+        scroll-margin-top: 96px;
+      }
+      .prose section:first-of-type {
+        border: 0;
+        margin-block-start: 0;
+        padding-block-start: 0;
+      }
+      .prose h2 {
+        font-size: clamp(22px, 2.6vw, 30px);
+        margin-bottom: 16px;
+      }
+      .prose h3 {
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        margin: 28px 0 10px;
+      }
+      .prose p {
+        color: var(--muted);
+        font-size: 15.5px;
+        margin-bottom: 15px;
+      }
+      .prose strong {
+        color: var(--pine);
+        font-weight: 600;
+      }
+      .prose a {
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .prose ul {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .prose ul li {
+        color: var(--muted);
+        font-size: 15px;
+        padding-inline-start: 22px;
+        position: relative;
+        line-height: 1.6;
+      }
+      .prose ul li::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 2px;
+        top: 10px;
+        width: 6px;
+        height: 6px;
+        background: var(--volt);
+        transform: rotate(45deg);
+      }
+
+      .flag {
+        border: 1px solid var(--line);
+        border-inline-start: 3px solid var(--green);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        background:
+          linear-gradient(160deg, rgba(18, 121, 92, 0.05), transparent 60%),
+          var(--surface);
+        padding: 22px 24px;
+        margin: 24px 0;
+      }
+      html[dir='rtl'] .flag {
+        border-radius: var(--radius) 0 0 var(--radius);
+      }
+      .flag__t {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 10px;
+      }
+      html[dir='rtl'] .flag__t {
+        font-family: var(--body);
+        letter-spacing: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .flag p:last-child {
+        margin-bottom: 0;
+      }
+
+      .l-ar {
+        display: none;
+      }
+      html[dir='rtl'] .l-en {
+        display: none;
+      }
+      html[dir='rtl'] .l-ar {
+        display: block;
+      }
+
+      @media (max-width: 1000px) {
+        .legal,
+        .doc {
+          padding-inline-start: 0;
+        }
+        .doc__grid {
+          grid-template-columns: 1fr;
+        }
+        .toc {
+          position: static;
+          border-inline-start: 0;
+          border-block-end: 1px solid var(--line-soft);
+          padding-inline-start: 0;
+          padding-block-end: 26px;
+        }
+        .toc ol {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px 20px;
+        }
+      }
+      @media (max-width: 560px) {
+        .toc ol {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav is-stuck" id="nav">
+      <div class="wrap nav__in">
+        <a href="index.html" class="logo">
+          <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
+            />
+          </svg>
+          <span data-en="EV Souk" data-ar="إي في سوق">EV Souk</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="index.html#features" data-en="Features" data-ar="المزايا"
+            >Features</a
+          >
+          <a href="index.html#how" data-en="How it works" data-ar="كيف يعمل"
+            >How it works</a
+          >
+          <a href="index.html#faq" data-en="FAQ" data-ar="أسئلة شائعة">FAQ</a>
+          <a href="privacy.html" data-en="Privacy" data-ar="الخصوصية"
+            >Privacy</a
+          >
+          <a href="terms.html" data-en="Terms" data-ar="الشروط">Terms</a>
+        </nav>
+        <div class="nav__end">
+          <button class="lang" id="langBtn" aria-label="Switch language">
+            العربية
+          </button>
+          <a
+            href="index.html#download"
+            class="btn btn--solid"
+            data-en="Get the app"
+            data-ar="حمّل التطبيق"
+            >Get the app</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <main id="main">
+      <section class="legal">
+        <div class="lattice"></div>
+        <div class="wrap legal__head">
+          <div class="eyebrow" data-en="Legal" data-ar="قانوني">Legal</div>
+          <h1 data-en="Terms of Use" data-ar="شروط الاستخدام">Terms of Use</h1>
+          <p
+            class="lede"
+            data-en="EV Souk introduces buyers and sellers. It does not sell cars. These terms set out what we do, what you agree to, and where responsibility sits."
+            data-ar="يجمع إي في سوق بين المشترين والبائعين، ولا يبيع السيارات. توضّح هذه الشروط ما نقوم به وما توافق عليه وأين تقع المسؤولية."
+          >
+            EV Souk introduces buyers and sellers. It does not sell cars. These
+            terms set out what we do, what you agree to, and where
+            responsibility sits.
+          </p>
+          <div class="legal__stamp">
+            <span
+              data-en="Last updated: 30 August 2026"
+              data-ar="آخر تحديث: 30 أغسطس 2026"
+              >Last updated: 30 August 2026</span
+            >
+            <span
+              data-en="Applies to: EV Souk app and evsoukae.com"
+              data-ar="تسري على: تطبيق إي في سوق وموقع evsoukae.com"
+              >Applies to: EV Souk app and evsoukae.com</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="doc">
+        <div class="wrap doc__grid">
+          <aside class="toc">
+            <h2 data-en="Contents" data-ar="المحتويات">Contents</h2>
+            <ol>
+              <li>
+                <a
+                  href="#agree"
+                  data-en="Agreeing to these terms"
+                  data-ar="الموافقة على الشروط"
+                  >Agreeing to these terms</a
+                >
+              </li>
+              <li>
+                <a href="#account" data-en="Your account" data-ar="حسابك"
+                  >Your account</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#role"
+                  data-en="What EV Souk is"
+                  data-ar="ما هو إي في سوق"
+                  >What EV Souk is</a
+                >
+              </li>
+              <li>
+                <a href="#listing" data-en="Listing a car" data-ar="عرض سيارة"
+                  >Listing a car</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#battery"
+                  data-en="Battery figures"
+                  data-ar="أرقام البطارية"
+                  >Battery figures</a
+                >
+              </li>
+              <li>
+                <a href="#verify" data-en="Verification" data-ar="التوثيق"
+                  >Verification</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#conduct"
+                  data-en="Messaging and conduct"
+                  data-ar="المراسلة والسلوك"
+                  >Messaging and conduct</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#banned"
+                  data-en="What's not allowed"
+                  data-ar="الممنوعات"
+                  >What's not allowed</a
+                >
+              </li>
+              <li><a href="#fees" data-en="Fees" data-ar="الرسوم">Fees</a></li>
+              <li>
+                <a
+                  href="#content"
+                  data-en="Your content"
+                  data-ar="المحتوى الخاص بك"
+                  >Your content</a
+                >
+              </li>
+              <li>
+                <a href="#suspend" data-en="Suspension" data-ar="الإيقاف"
+                  >Suspension</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#liability"
+                  data-en="Our responsibility"
+                  data-ar="مسؤوليتنا"
+                  >Our responsibility</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#law"
+                  data-en="Law and disputes"
+                  data-ar="القانون والنزاعات"
+                  >Law and disputes</a
+                >
+              </li>
+              <li>
+                <a href="#contact" data-en="Contact us" data-ar="تواصل معنا"
+                  >Contact us</a
+                >
+              </li>
+            </ol>
+          </aside>
+
+          <!-- ── English ── -->
+          <div class="prose l-en">
+            <section id="agree">
+              <h2>1. Agreeing to these terms</h2>
+              <p>
+                By creating an account or using EV Souk, you agree to these
+                terms and to our
+                <a href="privacy.html">Privacy Policy</a>. If you don't agree
+                with them, don't use the app.
+              </p>
+              <p>
+                You must be <strong>18 or older</strong> and legally able to
+                enter into a contract in the UAE. If you use EV Souk on behalf
+                of a dealership or company, you confirm you are authorised to
+                bind that business.
+              </p>
+            </section>
+
+            <section id="account">
+              <h2>2. Your account</h2>
+              <p>
+                Your account is tied to your mobile number and is yours alone.
+                Keep access to that number secure — anyone who can receive your
+                verification code can get into your account.
+              </p>
+              <ul>
+                <li>Give accurate information, and keep it up to date.</li>
+                <li>
+                  One account per person. Dealerships use a dealership account,
+                  not several individual ones.
+                </li>
+                <li>Don't sell, rent or hand your account to anyone else.</li>
+                <li>
+                  Tell us straight away if you think someone else is using it.
+                </li>
+              </ul>
+              <p>
+                You are responsible for what happens on your account, including
+                listings posted and messages sent from it.
+              </p>
+            </section>
+
+            <section id="role">
+              <h2>3. What EV Souk is — and isn't</h2>
+              <div class="flag">
+                <div class="flag__t">Read this one</div>
+                <p>
+                  EV Souk is a <strong>venue</strong>. We introduce buyers to
+                  sellers and give them a place to talk. We are
+                  <strong>not a party to any sale</strong>, we do not own or
+                  inspect the vehicles listed, we do not hold your money, and we
+                  are not an agent, broker or dealer for either side.
+                </p>
+                <p>
+                  Any agreement about a car is between the buyer and the seller
+                  directly. Payment, inspection, ownership transfer and
+                  registration are entirely between you.
+                </p>
+              </div>
+              <p>
+                We don't verify that a listing is accurate, that a seller owns
+                the car, or that a car is roadworthy. Inspect before you buy,
+                and use an independent inspection if you have any doubt.
+              </p>
+            </section>
+
+            <section id="listing">
+              <h2>4. Listing a car</h2>
+              <p>When you post a listing you confirm that:</p>
+              <ul>
+                <li>
+                  The vehicle is a <strong>fully electric car</strong>. Petrol,
+                  diesel and hybrid vehicles do not belong here.
+                </li>
+                <li>You own it, or you are authorised to sell it.</li>
+                <li>
+                  It is physically located in the UAE and available for sale.
+                </li>
+                <li>
+                  Every figure you enter — mileage, year, battery capacity,
+                  range, battery health — is accurate to the best of your
+                  knowledge.
+                </li>
+                <li>
+                  The photos are of the actual car, taken by you or used with
+                  permission. Stock images of a different vehicle are not
+                  acceptable.
+                </li>
+                <li>
+                  You have disclosed anything a reasonable buyer would want to
+                  know, including significant accident damage.
+                </li>
+              </ul>
+              <p>
+                Keep your listings current. Mark a car sold or take it down once
+                it is no longer available — a feed full of sold cars wastes
+                everyone's time.
+              </p>
+            </section>
+
+            <section id="battery">
+              <h2>5. Battery figures</h2>
+              <div class="flag">
+                <div class="flag__t">Seller-reported</div>
+                <p>
+                  Battery health percentages shown on EV Souk are
+                  <strong>entered by the seller</strong>, not measured or
+                  verified by us. Listings display this clearly. A photo of the
+                  car's own battery screen is supporting evidence, not
+                  verification.
+                </p>
+                <p>
+                  Treat a battery figure as a claim, not a fact. On a used EV,
+                  battery condition is the single largest factor in value — if
+                  it matters to your decision, have the car inspected.
+                </p>
+              </div>
+              <p>
+                Range figures are estimates and depend heavily on temperature,
+                air conditioning, speed and driving style. UAE summer conditions
+                reduce real-world range significantly compared to manufacturer
+                figures.
+              </p>
+            </section>
+
+            <section id="verify">
+              <h2>6. Verification</h2>
+              <p>
+                You can optionally verify your account with an Emirates ID or,
+                for dealerships, a trade licence. A verified badge means we have
+                checked that document at a point in time.
+              </p>
+              <p>
+                <strong>It is not a guarantee.</strong> It does not mean we
+                endorse the seller, vouch for a car, or accept responsibility
+                for a transaction. Deal with verified and unverified accounts
+                with the same caution.
+              </p>
+              <p>
+                We may refuse, remove or re-check verification at any time. See
+                the <a href="privacy.html#eid">Privacy Policy</a> for how
+                verification documents are handled and deleted.
+              </p>
+            </section>
+
+            <section id="conduct">
+              <h2>7. Messaging and conduct</h2>
+              <p>
+                Chat is for arranging a sale. Keep it civil and keep it on
+                topic.
+              </p>
+              <ul>
+                <li>No harassment, threats, hate speech or discrimination.</li>
+                <li>No spam, bulk messaging, or promoting other businesses.</li>
+                <li>
+                  Don't ask for bank details, card numbers or one-time codes.
+                  Nobody legitimate needs these to buy a car.
+                </li>
+                <li>
+                  Don't pressure anyone into paying a deposit before they have
+                  seen the vehicle.
+                </li>
+              </ul>
+              <p>
+                Messages cannot be edited or deleted once sent. That is
+                deliberate — a chat record protects both sides in a dispute.
+              </p>
+              <p>
+                Report anything that looks like a scam using the report option,
+                or email us. We investigate and remove accounts that abuse the
+                platform.
+              </p>
+            </section>
+
+            <section id="banned">
+              <h2>8. What's not allowed</h2>
+              <ul>
+                <li>Listing anything other than an electric vehicle.</li>
+                <li>Listing a car you don't have the right to sell.</li>
+                <li>
+                  Deliberately false mileage, battery or condition information.
+                </li>
+                <li>
+                  Stolen vehicles, or cars with undisclosed finance owing.
+                </li>
+                <li>
+                  Duplicate listings for the same car to occupy more of the
+                  feed.
+                </li>
+                <li>
+                  Scraping, copying or bulk-extracting listings or user data.
+                </li>
+                <li>
+                  Attempting to break, overload or reverse-engineer the service.
+                </li>
+                <li>
+                  Impersonating another person, dealership or EV Souk itself.
+                </li>
+              </ul>
+            </section>
+
+            <section id="fees">
+              <h2>9. Fees</h2>
+              <p>
+                <strong>Listing is free for private sellers.</strong> You can
+                post, message and sell a car without paying us anything.
+              </p>
+              <p>
+                We may introduce paid features for dealerships in future. If we
+                do, the price and terms will be presented clearly before you
+                commit to anything, and nothing you already have will start
+                costing money without your agreement.
+              </p>
+              <p>
+                EV Souk does not take a commission on a sale and does not handle
+                payment between buyer and seller.
+              </p>
+            </section>
+
+            <section id="content">
+              <h2>10. Your content</h2>
+              <p>
+                Your photos and descriptions remain yours. By posting them you
+                give us permission to host, display, resize and distribute them
+                within EV Souk so the marketplace can function, and to use them
+                in promotion of the app.
+              </p>
+              <p>
+                This permission ends when you remove the content, except where
+                it survives in a record we are required to keep — for example a
+                listing attached to a completed sale.
+              </p>
+              <p>
+                Don't post content that isn't yours to post. If you believe
+                something on EV Souk infringes your rights, email us and we will
+                look into it.
+              </p>
+            </section>
+
+            <section id="suspend">
+              <h2>11. Suspension and removal</h2>
+              <p>
+                We may remove a listing or suspend an account where we
+                reasonably believe these terms have been broken, where there is
+                a risk of fraud or harm to another user, or where the law
+                requires it.
+              </p>
+              <p>
+                Where it is practical and appropriate we will tell you why and
+                give you a chance to respond. For serious cases — fraud,
+                threats, stolen vehicles — we may act immediately and
+                permanently.
+              </p>
+              <p>
+                You can close your account at any time from Account → Delete
+                account.
+              </p>
+            </section>
+
+            <section id="liability">
+              <h2>12. Our responsibility</h2>
+              <p>
+                EV Souk is provided as it is. We work to keep it accurate and
+                available, but we do not promise it will be uninterrupted,
+                error-free, or that every listing on it is genuine.
+              </p>
+              <p>
+                <strong>We are not responsible for:</strong>
+              </p>
+              <ul>
+                <li>
+                  The condition, legality, safety or history of any vehicle
+                  listed.
+                </li>
+                <li>
+                  Whether a seller actually owns a car, or a buyer actually
+                  pays.
+                </li>
+                <li>Anything a user writes in a listing or a message.</li>
+                <li>
+                  A deal that falls through, or a dispute between a buyer and a
+                  seller.
+                </li>
+                <li>Loss caused by relying on a figure a seller entered.</li>
+              </ul>
+              <p>
+                Nothing in these terms limits liability where UAE law does not
+                allow it to be limited — including liability for death, personal
+                injury or fraud caused by us.
+              </p>
+            </section>
+
+            <section id="law">
+              <h2>13. Law and disputes</h2>
+              <p>
+                These terms are governed by the laws of the United Arab
+                Emirates. Any dispute between you and EV Souk will be subject to
+                the exclusive jurisdiction of the courts of Dubai.
+              </p>
+              <p>
+                A dispute between a buyer and a seller is between them. We may
+                be able to provide a record of what was said in chat if a court
+                or authority properly requires it, but we do not arbitrate
+                between users.
+              </p>
+              <p>
+                We may update these terms. When we do, we will change the date
+                at the top and, for material changes, tell you in the app before
+                they take effect. Continuing to use EV Souk after that means you
+                accept the new terms.
+              </p>
+            </section>
+
+            <section id="contact">
+              <h2>14. Contact us</h2>
+              <p>
+                Questions about these terms, or a report about a listing or a
+                user:<br />
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                ><br />
+                <a href="tel:+971542743438" dir="ltr">+971 54 274 3438</a><br />
+                Dubai, United Arab Emirates
+              </p>
+            </section>
+          </div>
+
+          <!-- ── Arabic ── -->
+          <div class="prose l-ar">
+            <section id="agree-ar">
+              <h2>١. الموافقة على هذه الشروط</h2>
+              <p>
+                بإنشائك حسابًا أو استخدامك إي في سوق فإنك توافق على هذه الشروط
+                وعلى <a href="privacy.html">سياسة الخصوصية</a>. وإن لم توافق
+                عليها فلا تستخدم التطبيق.
+              </p>
+              <p>
+                يجب أن يكون عمرك <strong>18 عامًا أو أكثر</strong> وأن تكون
+                مؤهلًا قانونًا لإبرام عقد في دولة الإمارات. وإذا كنت تستخدم
+                التطبيق نيابة عن معرض أو شركة فأنت تقرّ بأنك مفوّض بإلزامها.
+              </p>
+            </section>
+
+            <section id="account-ar">
+              <h2>٢. حسابك</h2>
+              <p>
+                حسابك مرتبط برقم هاتفك وهو لك وحدك. حافظ على أمان الوصول إلى هذا
+                الرقم — فمن يستطيع استقبال رمز التحقق يستطيع دخول حسابك.
+              </p>
+              <ul>
+                <li>قدّم معلومات صحيحة وحافظ على تحديثها.</li>
+                <li>
+                  حساب واحد لكل شخص. وتستخدم المعارض حساب معرض لا عدة حسابات
+                  أفراد.
+                </li>
+                <li>لا تبع حسابك أو تؤجّره أو تسلّمه لأحد.</li>
+                <li>أخبرنا فورًا إذا اشتبهت في استخدام شخص آخر له.</li>
+              </ul>
+              <p>
+                أنت مسؤول عمّا يجري على حسابك، بما في ذلك الإعلانات المنشورة
+                والرسائل المرسلة منه.
+              </p>
+            </section>
+
+            <section id="role-ar">
+              <h2>٣. ما هو إي في سوق وما ليس هو</h2>
+              <div class="flag">
+                <div class="flag__t">اقرأ هذا البند</div>
+                <p>
+                  إي في سوق <strong>منصّة التقاء</strong>. نحن نعرّف المشترين
+                  بالبائعين ونمنحهم مكانًا للتواصل، ولسنا
+                  <strong>طرفًا في أي عملية بيع</strong>، ولا نملك السيارات
+                  المعروضة ولا نفحصها، ولا نحتفظ بأموالك، ولسنا وكيلًا أو وسيطًا
+                  أو تاجرًا لأي من الطرفين.
+                </p>
+                <p>
+                  أي اتفاق بشأن سيارة يكون بين المشتري والبائع مباشرة. والدفع
+                  والفحص ونقل الملكية والتسجيل أمور تخصّكما وحدكما.
+                </p>
+              </div>
+              <p>
+                نحن لا نتحقّق من صحة الإعلان ولا من ملكية البائع للسيارة ولا من
+                صلاحيتها للسير. افحص قبل الشراء، واستعن بفحص مستقل عند أي شك.
+              </p>
+            </section>
+
+            <section id="listing-ar">
+              <h2>٤. عرض سيارة</h2>
+              <p>عند نشرك إعلانًا فإنك تقرّ بأن:</p>
+              <ul>
+                <li>
+                  السيارة <strong>كهربائية بالكامل</strong>. ولا مكان هنا
+                  لسيارات البنزين والديزل والهجينة.
+                </li>
+                <li>أنك تملكها أو مفوّض ببيعها.</li>
+                <li>أنها موجودة فعليًا في الإمارات ومتاحة للبيع.</li>
+                <li>
+                  أن كل رقم تُدخله — المسافة والسنة وسعة البطارية والمدى وصحة
+                  البطارية — صحيح على حدّ علمك.
+                </li>
+                <li>
+                  أن الصور للسيارة نفسها والتقطتها أنت أو تستخدمها بإذن. ولا
+                  تُقبل صور ترويجية لسيارة أخرى.
+                </li>
+                <li>
+                  أنك أفصحت عن كل ما يهمّ مشتريًا حصيفًا معرفته، بما في ذلك
+                  أضرار الحوادث الجسيمة.
+                </li>
+              </ul>
+              <p>
+                حافظ على تحديث إعلاناتك. حدّد السيارة كمباعة أو أزل الإعلان متى
+                لم تعد متاحة — فقائمة مليئة بسيارات مباعة تضيّع وقت الجميع.
+              </p>
+            </section>
+
+            <section id="battery-ar">
+              <h2>٥. أرقام البطارية</h2>
+              <div class="flag">
+                <div class="flag__t">حسب إفادة البائع</div>
+                <p>
+                  نِسَب صحة البطارية المعروضة في إي في سوق
+                  <strong>يُدخلها البائع</strong> ولا نقيسها أو نوثّقها نحن،
+                  وتوضّح الإعلانات ذلك بجلاء. وصورة شاشة البطارية في السيارة
+                  دليل مساند لا توثيق.
+                </p>
+                <p>
+                  تعامل مع رقم البطارية كادّعاء لا كحقيقة. ففي السيارة
+                  الكهربائية المستعملة تُعدّ حالة البطارية أكبر عامل في القيمة —
+                  وإن كانت مهمة لقرارك فافحص السيارة.
+                </p>
+              </div>
+              <p>
+                أرقام المدى تقديرية وتتأثر كثيرًا بالحرارة والتكييف والسرعة
+                وأسلوب القيادة. وظروف الصيف في الإمارات تقلّل المدى الفعلي بشكل
+                ملحوظ مقارنة بأرقام الشركة المصنّعة.
+              </p>
+            </section>
+
+            <section id="verify-ar">
+              <h2>٦. التوثيق</h2>
+              <p>
+                يمكنك اختياريًا توثيق حسابك بالهوية الإماراتية، أو بالرخصة
+                التجارية للمعارض. وتعني شارة التوثيق أننا راجعنا ذلك المستند في
+                وقت معيّن.
+              </p>
+              <p>
+                <strong>وهي ليست ضمانًا.</strong> فهي لا تعني أننا نزكّي البائع
+                أو نضمن سيارة أو نتحمّل مسؤولية صفقة. تعامل مع الحسابات الموثّقة
+                وغير الموثّقة بالحذر نفسه.
+              </p>
+              <p>
+                ويجوز لنا رفض التوثيق أو سحبه أو إعادة مراجعته في أي وقت. راجع
+                <a href="privacy.html#eid-ar">سياسة الخصوصية</a> لمعرفة كيفية
+                التعامل مع مستندات التوثيق وحذفها.
+              </p>
+            </section>
+
+            <section id="conduct-ar">
+              <h2>٧. المراسلة والسلوك</h2>
+              <p>المحادثة لترتيب عملية بيع. حافظ على لياقتها وعلى موضوعها.</p>
+              <ul>
+                <li>ممنوع التحرّش والتهديد وخطاب الكراهية والتمييز.</li>
+                <li>ممنوع الرسائل المزعجة والجماعية والترويج لأنشطة أخرى.</li>
+                <li>
+                  لا تطلب بيانات بنكية أو أرقام بطاقات أو رموز تحقق. فلا أحد
+                  نزيه يحتاجها لشراء سيارة.
+                </li>
+                <li>لا تضغط على أحد لدفع عربون قبل معاينة السيارة.</li>
+              </ul>
+              <p>
+                لا يمكن تعديل الرسائل أو حذفها بعد إرسالها، وهذا مقصود — فسجل
+                المحادثة يحمي الطرفين عند الخلاف.
+              </p>
+              <p>
+                أبلغ عن أي شيء يبدو احتيالًا عبر خيار الإبلاغ أو بمراسلتنا. نحن
+                نحقّق ونزيل الحسابات التي تسيء استخدام المنصّة.
+              </p>
+            </section>
+
+            <section id="banned-ar">
+              <h2>٨. الممنوعات</h2>
+              <ul>
+                <li>عرض أي شيء غير السيارات الكهربائية.</li>
+                <li>عرض سيارة لا تملك حق بيعها.</li>
+                <li>
+                  ذكر معلومات كاذبة عمدًا عن المسافة أو البطارية أو الحالة.
+                </li>
+                <li>السيارات المسروقة أو التي عليها تمويل غير مُفصح عنه.</li>
+                <li>تكرار الإعلان عن السيارة نفسها لاحتلال مساحة أكبر.</li>
+                <li>استخراج أو نسخ الإعلانات أو بيانات المستخدمين بالجملة.</li>
+                <li>محاولة تعطيل الخدمة أو إثقالها أو الهندسة العكسية لها.</li>
+                <li>انتحال شخصية شخص أو معرض أو إي في سوق نفسه.</li>
+              </ul>
+            </section>
+
+            <section id="fees-ar">
+              <h2>٩. الرسوم</h2>
+              <p>
+                <strong>الإعلان مجاني للأفراد.</strong> يمكنك النشر والمراسلة
+                وبيع سيارتك دون أن تدفع لنا شيئًا.
+              </p>
+              <p>
+                وقد نطرح مستقبلًا ميزات مدفوعة للمعارض. وإن فعلنا فسيُعرض السعر
+                والشروط بوضوح قبل أي التزام، ولن يتحوّل شيء تستخدمه اليوم إلى
+                مدفوع دون موافقتك.
+              </p>
+              <p>
+                لا يأخذ إي في سوق عمولة على البيع ولا يتولّى الدفع بين المشتري
+                والبائع.
+              </p>
+            </section>
+
+            <section id="content-ar">
+              <h2>١٠. المحتوى الخاص بك</h2>
+              <p>
+                تبقى صورك وأوصافك ملكًا لك. وبنشرها تمنحنا إذنًا باستضافتها
+                وعرضها وتغيير مقاسها وتوزيعها داخل إي في سوق ليعمل السوق،
+                واستخدامها في الترويج للتطبيق.
+              </p>
+              <p>
+                ينتهي هذا الإذن عند إزالتك المحتوى، إلا حين يبقى ضمن سجل يلزمنا
+                الاحتفاظ به — كإعلان مرتبط بعملية بيع مكتملة.
+              </p>
+              <p>
+                لا تنشر محتوى ليس من حقك نشره. وإن رأيت أن شيئًا في إي في سوق
+                ينتهك حقوقك فراسلنا وسننظر في الأمر.
+              </p>
+            </section>
+
+            <section id="suspend-ar">
+              <h2>١١. الإيقاف والإزالة</h2>
+              <p>
+                يجوز لنا إزالة إعلان أو إيقاف حساب متى اعتقدنا لأسباب معقولة
+                بمخالفة هذه الشروط، أو عند وجود خطر احتيال أو ضرر على مستخدم
+                آخر، أو متى ألزمنا القانون بذلك.
+              </p>
+              <p>
+                وسنخبرك بالسبب ونمنحك فرصة للردّ متى كان ذلك عمليًا ومناسبًا.
+                أما في الحالات الجسيمة — الاحتيال والتهديد والسيارات المسروقة —
+                فقد نتصرّف فورًا وبشكل دائم.
+              </p>
+              <p>ويمكنك إغلاق حسابك في أي وقت من: الحساب ← حذف الحساب.</p>
+            </section>
+
+            <section id="liability-ar">
+              <h2>١٢. مسؤوليتنا</h2>
+              <p>
+                يُقدَّم إي في سوق كما هو. ونعمل على إبقائه دقيقًا ومتاحًا، لكننا
+                لا نَعِد بأن يكون بلا انقطاع أو بلا أخطاء، ولا بأن كل إعلان فيه
+                حقيقي.
+              </p>
+              <p><strong>ولسنا مسؤولين عن:</strong></p>
+              <ul>
+                <li>
+                  حالة أي سيارة معروضة أو قانونيتها أو سلامتها أو تاريخها.
+                </li>
+                <li>
+                  ما إذا كان البائع يملك السيارة فعلًا أو المشتري سيدفع فعلًا.
+                </li>
+                <li>ما يكتبه أي مستخدم في إعلان أو رسالة.</li>
+                <li>صفقة لم تكتمل أو نزاع بين مشترٍ وبائع.</li>
+                <li>خسارة ناتجة عن الاعتماد على رقم أدخله بائع.</li>
+              </ul>
+              <p>
+                ولا يحدّ أي بند في هذه الشروط من المسؤولية حيث لا يجيز القانون
+                الإماراتي تحديدها — بما في ذلك المسؤولية عن الوفاة أو الإصابة
+                الشخصية أو الاحتيال الصادر عنا.
+              </p>
+            </section>
+
+            <section id="law-ar">
+              <h2>١٣. القانون والنزاعات</h2>
+              <p>
+                تخضع هذه الشروط لقوانين دولة الإمارات العربية المتحدة، ويكون
+                لمحاكم دبي الاختصاص الحصري في أي نزاع بينك وبين إي في سوق.
+              </p>
+              <p>
+                أما النزاع بين مشترٍ وبائع فهو بينهما. وقد نتمكّن من تقديم سجل
+                لما دار في المحادثة إذا طلبته محكمة أو جهة مختصة بشكل نظامي،
+                لكننا لا نحكّم بين المستخدمين.
+              </p>
+              <p>
+                وقد نحدّث هذه الشروط. وعندها سنغيّر التاريخ في الأعلى، وسنخبرك
+                داخل التطبيق قبل سريان التغييرات الجوهرية. واستمرارك في استخدام
+                إي في سوق بعد ذلك يعني قبولك الشروط الجديدة.
+              </p>
+            </section>
+
+            <section id="contact-ar">
+              <h2>١٤. تواصل معنا</h2>
+              <p>
+                لأي سؤال عن هذه الشروط أو للإبلاغ عن إعلان أو مستخدم:<br />
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                ><br />
+                <a href="tel:+971542743438" dir="ltr">+971 54 274 3438</a><br />
+                دبي، الإمارات العربية المتحدة
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot" role="contentinfo">
+      <div class="wrap">
+        <div class="foot__bot" style="margin-top: 0; border: 0">
+          <span
+            data-en="© 2026 EV Souk · evsoukae.com"
+            data-ar="© 2026 إي في سوق · evsoukae.com"
+            >© 2026 EV Souk · evsoukae.com</span
+          >
+          <span>
+            <a href="privacy.html" data-en="Privacy" data-ar="الخصوصية"
+              >Privacy</a
+            >
+            · <a href="terms.html" data-en="Terms" data-ar="الشروط">Terms</a> ·
+            <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

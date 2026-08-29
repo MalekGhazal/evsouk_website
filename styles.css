@@ -24,7 +24,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 html[dir='rtl'] {
-  --display: 'Reem Kufi', system-ui, sans-serif;
+  --display: 'Tajawal', system-ui, sans-serif;
   --body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 
