@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Delete your account — EV Souk</title>
+    <meta
+      name="description"
+      content="How to delete your EV Souk account and what happens to your data — listings, saved cars, messages and verification documents."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.evsoukae.com/delete-account.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EV Souk" />
+    <meta property="og:title" content="Delete your account — EV Souk" />
+    <meta
+      property="og:description"
+      content="How to delete your EV Souk account and what happens to your data."
+    />
+    <meta
+      property="og:url"
+      content="https://www.evsoukae.com/delete-account.html"
+    />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+
+    <link rel="icon" href="brand/evsouk-favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="brand/evsouk-app-icon.svg" />
+    <meta name="theme-color" content="#12795C" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+
+    <style>
+      .legal {
+        padding-block: clamp(104px, 13vw, 150px) clamp(48px, 7vw, 80px);
+        padding-inline-start: 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .legal__head {
+        position: relative;
+        z-index: 2;
+        max-width: 44rem;
+      }
+      .legal__head h1 {
+        font-size: clamp(38px, 6vw, 68px);
+      }
+      .legal__stamp {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 22px;
+      }
+      html[dir='rtl'] .legal__stamp {
+        font-family: var(--body);
+      }
+
+      .doc {
+        padding-block-end: clamp(72px, 10vw, 120px);
+        padding-inline-start: 56px;
+      }
+      .prose {
+        max-width: 70ch;
+      }
+      .prose section {
+        padding-block-start: 42px;
+        margin-block-start: 42px;
+        border-block-start: 1px solid var(--line-soft);
+        scroll-margin-top: 96px;
+      }
+      .prose section:first-of-type {
+        border: 0;
+        margin-block-start: 0;
+        padding-block-start: 0;
+      }
+      .prose h2 {
+        font-size: clamp(22px, 2.6vw, 30px);
+        margin-bottom: 16px;
+      }
+      .prose p {
+        color: var(--muted);
+        font-size: 15.5px;
+        margin-bottom: 15px;
+      }
+      .prose strong {
+        color: var(--pine);
+        font-weight: 600;
+      }
+      .prose a {
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Numbered path through the app */
+      .steps-list {
+        list-style: none;
+        margin: 0 0 8px;
+        padding: 0;
+        counter-reset: st;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .steps-list li {
+        display: flex;
+        gap: 18px;
+        padding-block: 18px;
+        border-block-start: 1px solid var(--line-soft);
+      }
+      .steps-list li:first-child {
+        border-block-start: 0;
+      }
+      .steps-list li::before {
+        counter-increment: st;
+        content: counter(st, decimal-leading-zero);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--green);
+        padding-block-start: 4px;
+        flex: none;
+      }
+      .steps-list b {
+        display: block;
+        color: var(--pine);
+        font-weight: 600;
+        margin-bottom: 3px;
+        font-size: 15.5px;
+      }
+      .steps-list span {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      /* What happens — two columns */
+      .outcome {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 24px 0;
+      }
+      .outcome > div {
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        padding: 24px;
+        background: var(--surface);
+      }
+      .outcome h3 {
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+      }
+      .outcome ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .outcome li {
+        color: var(--muted);
+        font-size: 14.5px;
+        padding-inline-start: 22px;
+        position: relative;
+        line-height: 1.55;
+      }
+      .outcome li::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 2px;
+        top: 9px;
+        width: 6px;
+        height: 6px;
+        transform: rotate(45deg);
+      }
+      .outcome .gone li::before {
+        background: var(--volt);
+      }
+      .outcome .kept li::before {
+        background: var(--muted);
+        opacity: 0.55;
+      }
+
+      .flag {
+        border: 1px solid var(--line);
+        border-inline-start: 3px solid var(--green);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        background:
+          linear-gradient(160deg, rgba(18, 121, 92, 0.05), transparent 60%),
+          var(--surface);
+        padding: 22px 24px;
+        margin: 24px 0;
+      }
+      html[dir='rtl'] .flag {
+        border-radius: var(--radius) 0 0 var(--radius);
+      }
+      .flag__t {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 10px;
+      }
+      html[dir='rtl'] .flag__t {
+        font-family: var(--body);
+        letter-spacing: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .flag p:last-child {
+        margin-bottom: 0;
+      }
+
+      .contact-box {
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        padding: 26px;
+        margin-top: 24px;
+      }
+      .contact-box p {
+        margin-bottom: 10px;
+      }
+      .contact-box a {
+        font-family: var(--mono);
+        font-size: 15px;
+      }
+
+      .l-ar {
+        display: none;
+      }
+      html[dir='rtl'] .l-en {
+        display: none;
+      }
+      html[dir='rtl'] .l-ar {
+        display: block;
+      }
+
+      @media (max-width: 1000px) {
+        .legal,
+        .doc {
+          padding-inline-start: 0;
+        }
+        .outcome {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav is-stuck" id="nav">
+      <div class="wrap nav__in">
+        <a href="index.html" class="logo">
+          <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
+            />
+          </svg>
+          <span data-en="EV Souk" data-ar="إي في سوق">EV Souk</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="index.html#features" data-en="Features" data-ar="المزايا"
+            >Features</a
+          >
+          <a href="index.html#faq" data-en="FAQ" data-ar="أسئلة شائعة">FAQ</a>
+          <a href="privacy.html" data-en="Privacy" data-ar="الخصوصية"
+            >Privacy</a
+          >
+          <a href="terms.html" data-en="Terms" data-ar="الشروط">Terms</a>
+        </nav>
+        <div class="nav__end">
+          <button class="lang" id="langBtn" aria-label="Switch language">
+            العربية
+          </button>
+          <a
+            href="index.html#download"
+            class="btn btn--solid"
+            data-en="Get the app"
+            data-ar="حمّل التطبيق"
+            >Get the app</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <main id="main">
+      <section class="legal">
+        <div class="lattice"></div>
+        <div class="wrap legal__head">
+          <div class="eyebrow" data-en="Your data" data-ar="بياناتك">
+            Your data
+          </div>
+          <h1 data-en="Delete your account" data-ar="حذف حسابك">
+            Delete your account
+          </h1>
+          <p
+            class="lede"
+            data-en="You can remove your EV Souk account yourself, from inside the app, at any time. Here's how, and exactly what happens to your data afterwards."
+            data-ar="يمكنك حذف حسابك في إي في سوق بنفسك من داخل التطبيق في أي وقت. إليك الطريقة، وما يحدث لبياناتك بعد ذلك بالضبط."
+          >
+            You can remove your EV Souk account yourself, from inside the app,
+            at any time. Here's how, and exactly what happens to your data
+            afterwards.
+          </p>
+          <div class="legal__stamp">
+            <span
+              data-en="Last updated: 24 September 2026"
+              data-ar="آخر تحديث: 24 سبتمبر 2026"
+              >Last updated: 24 September 2026</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="doc">
+        <div class="wrap">
+          <!-- ── English ── -->
+          <div class="prose l-en">
+            <section>
+              <h2>Delete it from the app</h2>
+              <p>This is the fastest route and it takes effect immediately.</p>
+              <ol class="steps-list">
+                <li>
+                  <span><b>Open EV Souk</b>Sign in if you aren't already.</span>
+                </li>
+                <li>
+                  <span
+                    ><b>Go to Account</b>The last tab in the bottom bar.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    ><b>Scroll to the bottom and tap Delete account</b>Below
+                    Settings and the legal links.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    ><b>Confirm who you are</b>We'll ask you to sign in again —
+                    by SMS code, Google, Apple or your password, depending on
+                    how you normally sign in. This stops someone deleting your
+                    account from an unattended phone.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    ><b>Confirm the deletion</b>Read what's removed, then
+                    confirm. It happens straight away.</span
+                  >
+                </li>
+              </ol>
+            </section>
+
+            <section>
+              <h2>What happens to your data</h2>
+              <div class="outcome">
+                <div>
+                  <h3>Deleted permanently</h3>
+                  <ul class="gone">
+                    <li>Your profile — name, email, phone number and photo</li>
+                    <li>Your sign-in credentials</li>
+                    <li>
+                      Any Emirates ID or trade licence you uploaded, including
+                      the image files
+                    </li>
+                    <li>Your saved cars</li>
+                    <li>Your active listings, removed from the marketplace</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>Kept, with your name removed</h3>
+                  <ul class="kept">
+                    <li>
+                      Conversations you took part in — the other person keeps
+                      their copy, and your name is replaced with "Deleted user"
+                    </li>
+                    <li>
+                      Cars you already sold, so the buyer keeps a record of the
+                      deal
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p>
+                We keep those two things because the other person in a
+                transaction has a legitimate interest in their own record of it.
+                Removing your name and photo means nothing identifies you, while
+                their history stays intact.
+              </p>
+              <p>
+                Read the full detail in our
+                <a href="privacy.html#delete">Privacy Policy</a>.
+              </p>
+            </section>
+
+            <section>
+              <h2>This can't be undone</h2>
+              <div class="flag">
+                <div class="flag__t">Before you confirm</div>
+                <p>
+                  There is <strong>no grace period and no recovery</strong>.
+                  Once you confirm, the account is gone and we cannot restore it
+                  — not your listings, not your saved cars, not your verified
+                  status.
+                </p>
+                <p>
+                  If you sign up again later it will be a new account, starting
+                  from scratch.
+                </p>
+              </div>
+              <p>
+                If you only want a break, you can deactivate individual listings
+                from My Listings instead. They come off the marketplace and you
+                can reactivate them whenever you like, without losing anything.
+              </p>
+            </section>
+
+            <section>
+              <h2>Can't sign in?</h2>
+              <p>
+                If you've lost access to your phone number or email and can't
+                reach the in-app option, email us and we'll handle it for you.
+              </p>
+              <div class="contact-box">
+                <p><strong>Email</strong></p>
+                <p>
+                  <a
+                    href="mailto:info@evsoukae.com?subject=Account%20deletion%20request"
+                    dir="ltr"
+                    >info@evsoukae.com</a
+                  >
+                </p>
+                <p style="margin-top: 16px">
+                  Use the subject line <strong>Account deletion request</strong>
+                  and include the phone number or email address on the account.
+                  We'll need to confirm it's really you before we delete
+                  anything.
+                </p>
+                <p>
+                  <strong>We respond within 30 days</strong>, and usually much
+                  sooner.
+                </p>
+              </div>
+            </section>
+
+            <section>
+              <h2>Questions</h2>
+              <p>
+                Anything else about your data —
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                >
+                or <a href="tel:+971542743438" dir="ltr">+971 54 274 3438</a>.
+              </p>
+              <p>
+                See also our <a href="privacy.html">Privacy Policy</a> and
+                <a href="terms.html">Terms of Use</a>.
+              </p>
+            </section>
+          </div>
+
+          <!-- ── Arabic ── -->
+          <div class="prose l-ar">
+            <section>
+              <h2>احذفه من التطبيق</h2>
+              <p>هذه أسرع طريقة، ويسري الحذف فورًا.</p>
+              <ol class="steps-list">
+                <li>
+                  <span
+                    ><b>افتح إي في سوق</b>وسجّل الدخول إن لم تكن مسجلًا.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    ><b>انتقل إلى الحساب</b>آخر تبويب في الشريط السفلي.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    ><b>انزل إلى الأسفل واضغط «حذف الحساب»</b>أسفل الإعدادات
+                    والروابط القانونية.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    ><b>أكّد هويتك</b>سنطلب منك تسجيل الدخول مرة أخرى — برمز
+                    يصلك عبر رسالة نصية، أو عبر Google أو Apple أو كلمة المرور،
+                    حسب طريقتك المعتادة. هذا يمنع شخصًا آخر من حذف حسابك من هاتف
+                    غير مراقب.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    ><b>أكّد الحذف</b>اقرأ ما سيُحذف ثم أكّد. يتم التنفيذ
+                    مباشرة.</span
+                  >
+                </li>
+              </ol>
+            </section>
+
+            <section>
+              <h2>ماذا يحدث لبياناتك</h2>
+              <div class="outcome">
+                <div>
+                  <h3>يُحذف نهائيًا</h3>
+                  <ul class="gone">
+                    <li>ملفك الشخصي — الاسم والبريد ورقم الهاتف والصورة</li>
+                    <li>بيانات تسجيل دخولك</li>
+                    <li>
+                      أي هوية إماراتية أو رخصة تجارية رفعتها، بما في ذلك ملفات
+                      الصور
+                    </li>
+                    <li>سياراتك المحفوظة</li>
+                    <li>إعلاناتك النشطة، وتُزال من السوق</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>يبقى بعد إزالة اسمك</h3>
+                  <ul class="kept">
+                    <li>
+                      المحادثات التي شاركت فيها — يحتفظ الطرف الآخر بنسخته،
+                      ويُستبدل اسمك بعبارة «مستخدم محذوف»
+                    </li>
+                    <li>
+                      السيارات التي بعتها سابقًا، ليحتفظ المشتري بسجل الصفقة
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p>
+                نبقي هذين الأمرين لأن للطرف الآخر في أي صفقة مصلحة مشروعة في
+                الاحتفاظ بسجله الخاص بها. وإزالة اسمك وصورتك تعني ألا يدلّ عليك
+                شيء، مع بقاء سجله سليمًا.
+              </p>
+              <p>
+                التفاصيل الكاملة في
+                <a href="privacy.html#delete-ar">سياسة الخصوصية</a>.
+              </p>
+            </section>
+
+            <section>
+              <h2>لا يمكن التراجع عن هذا</h2>
+              <div class="flag">
+                <div class="flag__t">قبل أن تؤكّد</div>
+                <p>
+                  <strong>لا توجد مهلة سماح ولا استعادة</strong>. بمجرد تأكيدك
+                  يختفي الحساب ولا يمكننا استرجاعه — لا إعلاناتك، ولا سياراتك
+                  المحفوظة، ولا حالة التوثيق.
+                </p>
+                <p>
+                  وإذا سجّلت مرة أخرى لاحقًا فسيكون حسابًا جديدًا يبدأ من الصفر.
+                </p>
+              </div>
+              <p>
+                وإن كنت ترغب في استراحة فقط، يمكنك إيقاف إعلانات بعينها من
+                «إعلاناتي» بدلًا من ذلك. تُزال من السوق ويمكنك إعادة تفعيلها متى
+                شئت دون أن تفقد شيئًا.
+              </p>
+            </section>
+
+            <section>
+              <h2>لا تستطيع تسجيل الدخول؟</h2>
+              <p>
+                إذا فقدت الوصول إلى رقم هاتفك أو بريدك ولم تتمكّن من استخدام
+                الخيار داخل التطبيق، راسلنا وسنتولّى الأمر نيابة عنك.
+              </p>
+              <div class="contact-box">
+                <p><strong>البريد الإلكتروني</strong></p>
+                <p>
+                  <a
+                    href="mailto:info@evsoukae.com?subject=Account%20deletion%20request"
+                    dir="ltr"
+                    >info@evsoukae.com</a
+                  >
+                </p>
+                <p style="margin-top: 16px">
+                  اكتب في عنوان الرسالة
+                  <strong>Account deletion request</strong>
+                  وأرفق رقم الهاتف أو البريد الإلكتروني المرتبط بالحساب. سنحتاج
+                  إلى التأكد من هويتك قبل حذف أي شيء.
+                </p>
+                <p>
+                  <strong>نردّ خلال 30 يومًا</strong>، وغالبًا أسرع من ذلك
+                  بكثير.
+                </p>
+              </div>
+            </section>
+
+            <section>
+              <h2>أسئلة</h2>
+              <p>
+                لأي استفسار آخر عن بياناتك —
+                <a href="mailto:info@evsoukae.com" dir="ltr"
+                  >info@evsoukae.com</a
+                >
+                أو <a href="tel:+971542743438" dir="ltr">+971 54 274 3438</a>.
+              </p>
+              <p>
+                راجع أيضًا <a href="privacy.html">سياسة الخصوصية</a> و
+                <a href="terms.html">شروط الاستخدام</a>.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot" role="contentinfo">
+      <div class="wrap">
+        <div class="foot__bot" style="margin-top: 0; border: 0">
+          <span
+            data-en="© 2026 EV Souk · evsoukae.com"
+            data-ar="© 2026 إي في سوق · evsoukae.com"
+            >© 2026 EV Souk · evsoukae.com</span
+          >
+          <span>
+            <a href="privacy.html" data-en="Privacy" data-ar="الخصوصية"
+              >Privacy</a
+            >
+            · <a href="terms.html" data-en="Terms" data-ar="الشروط">Terms</a> ·
+            <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
