@@ -1,0 +1,6 @@
+# Policies live in the web app: one source of truth.
+# privacy.html and terms.html stay in the repo for now; on Netlify these rules win.
+/privacy       https://app.evsoukae.com/privacy     301
+/privacy.html  https://app.evsoukae.com/privacy     301
+/terms         https://app.evsoukae.com/terms       301
+/terms.html    https://app.evsoukae.com/terms       301

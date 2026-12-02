@@ -2,16 +2,29 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
 
-    <title>EV Souk — Every Electric Car in the UAE, One Marketplace</title>
+    <title
+      data-en="EV Souk — Buy and sell electric cars in the UAE"
+      data-ar="إي في سوك — بيع وشراء السيارات الكهربائية في الإمارات"
+    >
+      EV Souk — Buy and sell electric cars in the UAE
+    </title>
     <meta
       name="description"
-      content="Buy and sell electric cars across the UAE. Battery health, real-world range and monthly running costs on every listing. Free on iOS and Android."
+      content="Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic."
+      data-en-content="Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic."
+      data-ar-content="بيع وشراء السيارات الكهربائية في كل الإمارات. إعلانات تُراجَع قبل نشرها، ومعارض وبائعون موثّقون، ومحادثة دون مشاركة رقمك. بالعربية والإنجليزية."
     />
     <meta
       name="keywords"
-      content="electric cars UAE, EV marketplace Dubai, buy electric car UAE, sell EV Dubai, used electric cars Abu Dhabi, EV dealership UAE, battery health check"
+      content="electric cars UAE, EV marketplace Dubai, buy electric car UAE, sell EV Dubai, used electric cars Abu Dhabi, EV dealership UAE, EV battery health"
     />
     <meta name="author" content="EV Souk" />
     <meta
@@ -39,11 +52,13 @@
     <meta property="og:site_name" content="EV Souk" />
     <meta
       property="og:title"
-      content="EV Souk — Every Electric Car in the UAE, One Marketplace"
+      content="EV Souk — Buy and sell electric cars in the UAE"
     />
     <meta
       property="og:description"
-      content="Buy and sell electric cars across the UAE. Battery health, real-world range and monthly running costs on every listing. Free on iOS and Android."
+      content="Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic."
+      data-en-content="Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic."
+      data-ar-content="بيع وشراء السيارات الكهربائية في كل الإمارات. إعلانات تُراجَع قبل نشرها، ومعارض وبائعون موثّقون، ومحادثة دون مشاركة رقمك. بالعربية والإنجليزية."
     />
     <meta property="og:url" content="https://www.evsoukae.com/" />
     <meta
@@ -63,11 +78,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="EV Souk — Every Electric Car in the UAE, One Marketplace"
+      content="EV Souk — Buy and sell electric cars in the UAE"
     />
     <meta
       name="twitter:description"
-      content="Buy and sell electric cars across the UAE. Battery health, real-world range and monthly running costs on every listing. Free on iOS and Android."
+      content="Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic."
+      data-en-content="Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic."
+      data-ar-content="بيع وشراء السيارات الكهربائية في كل الإمارات. إعلانات تُراجَع قبل نشرها، ومعارض وبائعون موثّقون، ومحادثة دون مشاركة رقمك. بالعربية والإنجليزية."
     />
     <meta
       name="twitter:image"
@@ -85,7 +102,6 @@
     <!-- Icons, theme, PWA -->
     <link rel="icon" href="brand/evsouk-favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="brand/evsouk-app-icon.svg" />
-    <link rel="manifest" href="site.webmanifest" />
     <meta name="theme-color" content="#12795C" />
     <meta name="apple-mobile-web-app-title" content="EV Souk" />
     <meta name="application-name" content="EV Souk" />
@@ -108,14 +124,14 @@
           "@type": "Organization",
           "@id": "https://www.evsoukae.com/#organization",
           "name": "EV Souk",
-          "alternateName": "إي في سوق",
+          "alternateName": "إي في سوك",
           "url": "https://www.evsoukae.com",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.evsoukae.com/brand/evsouk-logo-primary.svg"
           },
           "image": "https://www.evsoukae.com/social/evsouk-og-share.png",
-          "description": "Buy and sell electric cars across the UAE. Battery health, real-world range and monthly running costs on every listing. Free on iOS and Android.",
+          "description": "Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic.",
           "email": "info@evsoukae.com",
           "telephone": "+971542743438",
           "address": {
@@ -150,7 +166,7 @@
           "@id": "https://www.evsoukae.com/#website",
           "url": "https://www.evsoukae.com",
           "name": "EV Souk",
-          "description": "Buy and sell electric cars across the UAE. Battery health, real-world range and monthly running costs on every listing. Free on iOS and Android.",
+          "description": "Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic.",
           "publisher": {
             "@id": "https://www.evsoukae.com/#organization"
           },
@@ -158,26 +174,25 @@
         },
         {
           "@context": "https://schema.org",
-          "@type": "MobileApplication",
+          "@type": "WebApplication",
           "name": "EV Souk",
-          "operatingSystem": "iOS, Android",
+          "url": "https://app.evsoukae.com",
           "applicationCategory": "ShoppingApplication",
-          "description": "Buy and sell electric cars across the UAE. Battery health, real-world range and monthly running costs on every listing. Free on iOS and Android.",
-          "url": "https://www.evsoukae.com",
+          "operatingSystem": "Any (web browser)",
+          "description": "Buy and sell electric cars across the UAE. Listings reviewed before they go live, verified dealers and sellers, chat without sharing your number. In English and Arabic.",
           "publisher": {
             "@id": "https://www.evsoukae.com/#organization"
           },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "AED"
-          },
+          "inLanguage": ["en-AE", "ar-AE"],
           "featureList": [
-            "Battery capacity, range and charging details on every listing",
-            "Real-world range adjusted for UAE conditions",
-            "Nearby charging points on the map",
-            "Emirates ID and trade licence verified sellers",
-            "Ownership transfer checklist"
+            "Listings from private sellers and dealerships across all seven emirates",
+            "Every listing reviewed before it goes live",
+            "Battery state of health as reported by the seller, and range with its standard (EPA, WLTP or CLTC)",
+            "Verified dealers (trade licence) and verified individual sellers (Emirates ID)",
+            "On-site chat; your phone number stays private unless you share it",
+            "Favourites and following dealerships",
+            "Search, filters and sort",
+            "Full Arabic with right-to-left layout"
           ]
         },
         {
@@ -186,10 +201,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Does it cost anything to list my car on EV Souk?",
+              "name": "Is it free to list my car on EV Souk?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nothing, for private sellers. You can post, chat and sell without paying. Dealerships will have a monthly subscription based on how many cars they keep live."
+                "text": "Private sellers can post their car on EV Souk. Dealerships use a monthly plan, and the first month is free, starting the day the dealership is approved. Plans and details are on the For dealerships page: https://app.evsoukae.com/for-dealerships"
               }
             },
             {
@@ -197,7 +212,7 @@
               "name": "How does EV Souk check battery health?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sellers enter the battery's state of health themselves, and can attach a photo of the car's own battery screen as evidence. We label it clearly as seller-reported — we don't measure it for you, and we'd rather say so than imply a check we haven't done. An independent EV inspection is the way to be certain."
+                "text": "The battery's state of health is reported by the seller, and the listing labels it that way. Ask the seller for a photo of the car's battery screen. EV Souk doesn't inspect cars."
               }
             },
             {
@@ -205,7 +220,7 @@
               "name": "Which emirates does EV Souk cover?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. You can search a single emirate or the whole country."
+                "text": "All seven: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah."
               }
             },
             {
@@ -213,15 +228,23 @@
               "name": "Does EV Souk handle payment between buyer and seller?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Money moves directly between the two of you at the registration centre. EV Souk introduces buyers to sellers and gives you a place to talk — we are not a party to the sale and we don't hold your money."
+                "text": "No. EV Souk doesn't handle payments between buyers and sellers; you agree the deal directly with each other. The only payments EV Souk takes are dealership subscriptions."
               }
             },
             {
               "@type": "Question",
-              "name": "Is the EV Souk app available in Arabic?",
+              "name": "Is EV Souk available in Arabic?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Fully — interface, listings, chat and support, in Arabic and English, with proper right-to-left layout throughout. Switch language any time from settings."
+                "text": "Yes. EV Souk is fully bilingual, Arabic and English, with a right-to-left layout in Arabic."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there an EV Souk app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Apps for iOS and Android are coming soon. Everything works on the web today at app.evsoukae.com."
               }
             }
           ]
@@ -243,29 +266,29 @@
               d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
             />
           </svg>
-          <span data-en="EV Souk" data-ar="إي في سوق">EV Souk</span>
+          <span data-en="EV Souk" data-ar="إي في سوك">EV Souk</span>
         </a>
         <nav class="nav__links" aria-label="Primary">
           <a href="#features" data-en="Features" data-ar="المزايا">Features</a>
-          <a href="#who" data-en="Who it's for" data-ar="لمن التطبيق"
+          <a href="#who" data-en="Who it's for" data-ar="لمن إي في سوك"
             >Who it's for</a
           >
-          <a href="#savings" data-en="Savings" data-ar="التوفير">Savings</a>
           <a href="#how" data-en="How it works" data-ar="كيف يعمل"
             >How it works</a
           >
           <a href="#faq" data-en="FAQ" data-ar="أسئلة شائعة">FAQ</a>
         </nav>
         <div class="nav__end">
-          <button class="lang" id="langBtn" aria-label="Switch language">
+          <button type="button" class="lang" id="langBtn" aria-label="Switch language">
             العربية
           </button>
           <a
-            href="#download"
-            class="btn btn--solid"
-            data-en="Get the app"
-            data-ar="حمّل التطبيق"
-            >Get the app</a
+            href="https://app.evsoukae.com"
+            data-app-path="/"
+            class="btn btn--solid nav__cta"
+            data-en="Open EV Souk"
+            data-ar="افتح إي في سوك"
+            >Open EV Souk</a
           >
         </div>
       </div>
@@ -281,13 +304,13 @@
           <div>
             <h1>
               <span class="line"
-                ><span data-en="Every electric car" data-ar="كل سيارة كهربائية"
-                  >Every electric car</span
+                ><span data-en="Electric cars" data-ar="السيارات الكهربائية"
+                  >Electric cars</span
                 ></span
               >
               <span class="line"
-                ><span data-en="in the UAE." data-ar="في الإمارات."
-                  >in the UAE.</span
+                ><span data-en="across the UAE." data-ar="في كل الإمارات."
+                  >across the UAE.</span
                 ></span
               >
               <span class="line"
@@ -298,23 +321,26 @@
             </h1>
             <p
               class="hero__sub"
-              data-en="Browse electric cars from private sellers and dealerships across all seven emirates — with battery, real-world range and monthly running cost on every single listing."
-              data-ar="تصفّح السيارات الكهربائية من الأفراد والمعارض في الإمارات السبع — مع البطارية والمدى الحقيقي وتكلفة التشغيل الشهرية في كل إعلان."
+              data-en="Browse electric cars from private sellers and dealerships across all seven emirates. Every listing is reviewed before it goes live, and battery health is shown as the seller reported it, next to the range and its standard."
+              data-ar="تصفّح السيارات الكهربائية من الأفراد والمعارض في الإمارات السبع. كل إعلان يُراجَع قبل نشره، وتظهر صحة البطارية كما أفاد بها البائع، إلى جانب المدى ومعيار قياسه."
             >
               Browse electric cars from private sellers and dealerships across
-              all seven emirates — with battery, real-world range and monthly
-              running cost on every single listing.
+              all seven emirates. Every listing is reviewed before it goes live,
+              and battery health is shown as the seller reported it, next to the
+              range and its standard.
             </p>
             <div class="hero__cta">
               <a
-                href="#download"
+                href="https://app.evsoukae.com/cars"
+                data-app-path="/cars"
                 class="btn btn--solid"
-                data-en="Download EV Souk"
-                data-ar="حمّل إي في سوق"
-                >Download EV Souk</a
+                data-en="Browse electric cars"
+                data-ar="تصفّح السيارات الكهربائية"
+                >Browse electric cars</a
               >
               <a
-                href="#who"
+                href="https://app.evsoukae.com/sell"
+                data-app-path="/sell"
                 class="btn btn--ghost"
                 data-en="Selling a car?"
                 data-ar="تبيع سيارتك؟"
@@ -323,7 +349,7 @@
             </div>
             <div class="stats">
               <div>
-                <div class="stat__n" data-count="7">0</div>
+                <div class="stat__n" data-count="7">7</div>
                 <div
                   class="stat__l"
                   data-en="Emirates covered"
@@ -333,7 +359,7 @@
                 </div>
               </div>
               <div>
-                <div class="stat__n" data-count="53" data-suffix="+">0</div>
+                <div class="stat__n" data-count="53">53</div>
                 <div
                   class="stat__l"
                   data-en="EV makes in the catalogue"
@@ -343,7 +369,7 @@
                 </div>
               </div>
               <div>
-                <div class="stat__n" data-count="2">0</div>
+                <div class="stat__n" data-count="2">2</div>
                 <div
                   class="stat__l"
                   data-en="Languages, full right-to-left"
@@ -355,33 +381,42 @@
             </div>
           </div>
 
-          <!-- Phone -->
-          <div class="phone">
-            <div class="screen">
-              <div class="screen__bar">
-                <span>9:41</span><span>UAE · 5G</span>
+          <!-- Phone: an illustration of the layout, not real listings -->
+          <figure class="phone-fig">
+            <div class="phone" aria-hidden="true">
+              <div class="screen">
+                <div class="screen__bar">
+                  <span>EV Souk</span><span class="screen__dots"></span>
+                </div>
+                <div class="screen__search">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" />
+                  </svg>
+                  <span
+                    data-en="Search electric cars"
+                    data-ar="ابحث عن سيارة كهربائية"
+                    >Search electric cars</span
+                  >
+                </div>
+                <div class="screen__list" id="screenList"><!-- injected --></div>
               </div>
-              <div class="screen__search">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M20 20l-3.5-3.5" />
-                </svg>
-                <span
-                  data-en="Search EVs in Dubai"
-                  data-ar="ابحث عن سيارات في دبي"
-                  >Search EVs in Dubai</span
-                >
-              </div>
-              <div class="screen__list" id="screenList"><!-- injected --></div>
             </div>
-          </div>
+            <figcaption
+              class="illus"
+              data-en="Illustration"
+              data-ar="صورة توضيحية"
+            >
+              Illustration
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -390,8 +425,8 @@
         <div class="ticker__in">
           <div class="ticker__label">
             <span class="dot"></span
-            ><span data-en="Popular in the UAE" data-ar="الأكثر رواجًا"
-              >Popular in the UAE</span
+            ><span data-en="Makes in the catalogue" data-ar="ماركات في الدليل"
+              >Makes in the catalogue</span
             >
           </div>
           <div class="ticker__mask">
@@ -414,135 +449,145 @@
               </div>
               <h2
                 class="h2"
-                data-en="A used-car app can't tell you what a battery is worth."
-                data-ar="تطبيقات السيارات المستعملة لا تعرف قيمة البطارية."
+                data-en="The figures an EV buyer asks about first."
+                data-ar="الأرقام التي يسأل عنها مشتري السيارة الكهربائية أولًا."
               >
-                A used-car app can't tell you what a battery is worth.
+                The figures an EV buyer asks about first.
               </h2>
             </div>
             <p
               class="lede"
-              data-en="An EV is a battery with seats. We built the listing around that — so you know what you're buying before you drive across the emirates to see it."
-              data-ar="السيارة الكهربائية بطارية بمقاعد. بنينا الإعلان حول هذه الفكرة — لتعرف ما تشتريه قبل أن تقطع الإمارات لرؤيته."
+              data-en="Battery health, range and who is selling, on the listing and labelled for what they are, so you know what you're looking at before you drive across the emirates to see it."
+              data-ar="صحة البطارية والمدى وهوية البائع، في الإعلان نفسه وموسومة بحقيقتها، لتعرف ما تنظر إليه قبل أن تقطع الإمارات لرؤيته."
             >
-              An EV is a battery with seats. We built the listing around that —
-              so you know what you're buying before you drive across the
-              emirates to see it.
+              Battery health, range and who is selling, on the listing and
+              labelled for what they are, so you know what you're looking at
+              before you drive across the emirates to see it.
             </p>
           </div>
 
           <div class="grid3 rv">
             <article class="tile">
-              <svg class="tile__ico" viewBox="0 0 40 40">
+              <svg class="tile__ico" viewBox="0 0 40 40" aria-hidden="true">
                 <rect x="4" y="12" width="26" height="16" rx="3" />
                 <path d="M30 18h4v4h-4" />
                 <path d="M9 20h8M13 16v8" />
               </svg>
               <h3
-                data-en="Battery health, up front"
-                data-ar="صحة البطارية، بوضوح"
+                data-en="Battery health, labelled honestly"
+                data-ar="صحة البطارية، بوسم صريح"
               >
-                Battery health, up front
+                Battery health, labelled honestly
               </h3>
               <p
-                data-en="Capacity, real range and the seller's own state-of-health reading on every listing — labelled as seller-reported, so you know exactly what you're looking at. Ask for a photo of the battery screen before you drive out."
-                data-ar="السعة والمدى الحقيقي وقراءة صحة البطارية كما أدخلها البائع في كل إعلان — موسومة بأنها حسب إفادة البائع، لتعرف تمامًا ما تنظر إليه. اطلب صورة شاشة البطارية قبل أن تقطع الطريق للمعاينة."
+                data-en="The battery's state of health is shown as the seller reported it, and labelled that way. Range comes with its standard (EPA, WLTP or CLTC) when the seller gives one. Ask for a photo of the battery screen before you drive out."
+                data-ar="تظهر صحة البطارية كما أفاد بها البائع، وموسومة بذلك. ويأتي المدى مع معيار قياسه (EPA أو WLTP أو CLTC) عندما يحدّده البائع. اطلب صورة شاشة البطارية قبل أن تذهب للمعاينة."
               >
-                Capacity, real range and the seller's own state-of-health
-                reading on every listing — labelled as seller-reported, so you
-                know exactly what you're looking at. Ask for a photo of the
+                The battery's state of health is shown as the seller reported
+                it, and labelled that way. Range comes with its standard (EPA,
+                WLTP or CLTC) when the seller gives one. Ask for a photo of the
                 battery screen before you drive out.
               </p>
             </article>
             <article class="tile">
-              <svg class="tile__ico" viewBox="0 0 40 40">
-                <path d="M6 26c0-8 6-14 14-14s14 6 14 14" />
-                <path d="M20 26l7-8" />
-                <circle cx="20" cy="26" r="2" />
+              <svg class="tile__ico" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="9" y="6" width="22" height="28" rx="3" />
+                <path d="M14 20l4 4 8-9" />
               </svg>
               <h3
-                data-en="Real range, not brochure range"
-                data-ar="المدى الحقيقي لا مدى الكتيّب"
+                data-en="Every listing reviewed"
+                data-ar="مراجعة كل إعلان"
               >
-                Real range, not brochure range
+                Every listing reviewed
               </h3>
               <p
-                data-en="We adjust the manufacturer figure for 45°C summers, air conditioning, and Sheikh Zayed Road speeds. The number you see is the number you'll drive."
-                data-ar="نعدّل رقم الشركة المصنّعة ليناسب صيف الـ45 درجة والتكييف وسرعات شارع الشيخ زايد. الرقم الذي تراه هو الرقم الذي ستقوده."
+                data-en="A person checks each new listing (the photos, the price and the details) before anyone can see it. Anything misleading, duplicated or not really for sale is turned down."
+                data-ar="يراجع شخصٌ كل إعلان جديد (الصور والسعر والتفاصيل) قبل أن يراه أحد. ونرفض ما هو مضلّل أو مكرّر أو غير معروض للبيع فعلًا."
               >
-                We adjust the manufacturer figure for 45°C summers, air
-                conditioning, and Sheikh Zayed Road speeds. The number you see
-                is the number you'll drive.
+                A person checks each new listing (the photos, the price and the
+                details) before anyone can see it. Anything misleading,
+                duplicated or not really for sale is turned down.
               </p>
             </article>
             <article class="tile">
-              <svg class="tile__ico" viewBox="0 0 40 40">
-                <path
-                  d="M20 34s11-8.5 11-16a11 11 0 1 0-22 0c0 7.5 11 16 11 16z"
-                />
-                <path d="M21 12l-4 6h3l-1 5 4-6h-3z" />
-              </svg>
-              <h3 data-en="Chargers on the map" data-ar="الشواحن على الخريطة">
-                Chargers on the map
-              </h3>
-              <p
-                data-en="See DEWA, ADDC and private chargers around any listing before you commit — plus what a full charge costs at home versus on the road."
-                data-ar="شاهد شواحن ديوا وشركة أبوظبي والشواحن الخاصة حول أي إعلان قبل أن تقرر — مع تكلفة الشحن الكامل في المنزل وخارجه."
-              >
-                See DEWA, ADDC and private chargers around any listing before
-                you commit — plus what a full charge costs at home versus on the
-                road.
-              </p>
-            </article>
-            <article class="tile">
-              <svg class="tile__ico" viewBox="0 0 40 40">
+              <svg class="tile__ico" viewBox="0 0 40 40" aria-hidden="true">
                 <path d="M20 5l13 6v9c0 8-5.5 13-13 15C12.5 33 7 28 7 20v-9z" />
                 <path d="M15 20l4 4 7-8" />
               </svg>
-              <h3 data-en="Sellers we've checked" data-ar="بائعون تحقّقنا منهم">
-                Sellers we've checked
+              <h3 data-en="Verified sellers" data-ar="بائعون موثّقون">
+                Verified sellers
               </h3>
               <p
-                data-en="Emirates ID for private sellers, trade licence for dealerships — reviewed by us before an account carries a verified badge. Unverified accounts can still list, and you can always see which is which."
-                data-ar="هوية إماراتية للأفراد ورخصة تجارية للمعارض، نراجعها بأنفسنا قبل أن يحمل الحساب شارة التوثيق. والحسابات غير الموثّقة يمكنها النشر أيضًا، ويمكنك التمييز بينها دائمًا."
+                data-en="Emirates ID for private sellers, trade licence for dealerships, reviewed by us before an account carries a verified badge. Nobody can give themselves the badge."
+                data-ar="هوية إماراتية للأفراد ورخصة تجارية للمعارض، نراجعها بأنفسنا قبل أن يحمل الحساب شارة التوثيق. ولا يستطيع أحد منح نفسه الشارة."
               >
-                Emirates ID for private sellers, trade licence for dealerships —
+                Emirates ID for private sellers, trade licence for dealerships,
                 reviewed by us before an account carries a verified badge.
-                Unverified accounts can still list, and you can always see which
-                is which.
+                Nobody can give themselves the badge.
               </p>
             </article>
             <article class="tile">
-              <svg class="tile__ico" viewBox="0 0 40 40">
-                <path d="M8 30V16M16 30V10M24 30v-8M32 30V6" />
+              <svg class="tile__ico" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M7 9h26v17H18l-7 6v-6H7z" />
+                <path d="M13 16h14M13 20h9" />
               </svg>
-              <h3 data-en="Prices that make sense" data-ar="أسعار مفهومة">
-                Prices that make sense
+              <h3
+                data-en="Chat without sharing your number"
+                data-ar="محادثة دون مشاركة رقمك"
+              >
+                Chat without sharing your number
               </h3>
               <p
-                data-en="Each listing sits on a live price band for that model, year and mileage in the UAE — so you can tell a fair ask from an optimistic one at a glance."
-                data-ar="كل إعلان يظهر ضمن نطاق سعري حيّ لنفس الطراز والسنة والمسافة في الإمارات — لتميّز السعر العادل من المبالغ فيه بنظرة واحدة."
+                data-en="Buyers and sellers talk on the site. Your phone number isn't shown on a listing, and it stays private unless you choose to share it."
+                data-ar="يتحدّث المشتري والبائع داخل الموقع. لا يظهر رقم هاتفك في الإعلان، ويبقى خاصًا ما لم تختر مشاركته."
               >
-                Each listing sits on a live price band for that model, year and
-                mileage in the UAE — so you can tell a fair ask from an
-                optimistic one at a glance.
+                Buyers and sellers talk on the site. Your phone number isn't
+                shown on a listing, and it stays private unless you choose to
+                share it.
               </p>
             </article>
             <article class="tile">
-              <svg class="tile__ico" viewBox="0 0 40 40">
-                <rect x="7" y="8" width="26" height="24" rx="3" />
-                <path d="M7 15h26M13 22h9M13 26h14" />
+              <svg class="tile__ico" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M7 12h26M7 20h26M7 28h26" />
+                <circle cx="14" cy="12" r="3" />
+                <circle cx="26" cy="20" r="3" />
+                <circle cx="18" cy="28" r="3" />
               </svg>
-              <h3 data-en="Paperwork, handled" data-ar="المعاملات، منتهية">
-                Paperwork, handled
+              <h3
+                data-en="Search the way you shop"
+                data-ar="ابحث بطريقتك"
+              >
+                Search the way you shop
               </h3>
               <p
-                data-en="Transfer appointments, insurance quotes and RTA or Tasjeel steps laid out in the app, with a checklist both sides tick off together."
-                data-ar="مواعيد نقل الملكية وعروض التأمين وخطوات الهيئة والتسجيل داخل التطبيق، مع قائمة يتابعها الطرفان معًا."
+                data-en="Filter by make, model, body type, powertrain, price, year, mileage, range, emirate and seller type, or only show cars marked negotiable or with installments available. Then sort the results."
+                data-ar="فلتر حسب الماركة والطراز ونوع الهيكل ونوع المحرّك والسعر والسنة والمسافة المقطوعة والمدى والإمارة ونوع البائع، أو اعرض فقط السيارات القابلة للتفاوض أو المتوفر لها تقسيط. ثم رتّب النتائج."
               >
-                Transfer appointments, insurance quotes and RTA or Tasjeel steps
-                laid out in the app, with a checklist both sides tick off
-                together.
+                Filter by make, model, body type, powertrain, price, year,
+                mileage, range, emirate and seller type, or only show cars
+                marked negotiable or with installments available. Then sort the
+                results.
+              </p>
+            </article>
+            <article class="tile">
+              <svg class="tile__ico" viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  d="M20 32s-12-7.5-12-16a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 32 16c0 8.5-12 16-12 16z"
+                />
+              </svg>
+              <h3
+                data-en="Save cars, follow dealers"
+                data-ar="احفظ السيارات وتابع المعارض"
+              >
+                Save cars, follow dealers
+              </h3>
+              <p
+                data-en="Keep the cars you like in one list, and follow the dealerships you want to keep an eye on. Each dealership has its own page with every car it has for sale."
+                data-ar="احتفظ بالسيارات التي تعجبك في قائمة واحدة، وتابع المعارض التي تهمّك. لكل معرض صفحته الخاصة بكل سياراته المعروضة للبيع."
+              >
+                Keep the cars you like in one list, and follow the dealerships
+                you want to keep an eye on. Each dealership has its own page
+                with every car it has for sale.
               </p>
             </article>
           </div>
@@ -576,6 +621,7 @@
             aria-label="Choose your role in the marketplace"
           >
             <button
+              type="button"
               class="tab is-active"
               data-tab="buy"
               role="tab"
@@ -587,6 +633,7 @@
               I'm buying
             </button>
             <button
+              type="button"
               class="tab"
               data-tab="sell"
               role="tab"
@@ -598,6 +645,7 @@
               I'm selling
             </button>
             <button
+              type="button"
               class="tab"
               data-tab="dealer"
               role="tab"
@@ -629,14 +677,15 @@
                   <span class="n">01</span
                   ><span
                     ><b
-                      data-en="Filter the way EV owners think"
-                      data-ar="فلترة بعقلية مالك السيارة الكهربائية"
-                      >Filter the way EV owners think</b
+                      data-en="Search and filter"
+                      data-ar="ابحث وفلتر"
+                      >Search and filter</b
                     ><span
-                      data-en="By usable range, charging speed, plug type, or whether it fits your building's parking charger."
-                      data-ar="حسب المدى الفعلي وسرعة الشحن ونوع القابس، أو توافقها مع شاحن موقف مبناك."
-                      >By usable range, charging speed, plug type, or whether it
-                      fits your building's parking charger.</span
+                      data-en="Make, model, body type, powertrain, price, year, mileage, range, emirate and seller type. Sort by newest, price, mileage, model year or range."
+                      data-ar="الماركة والطراز ونوع الهيكل ونوع المحرّك والسعر والسنة والمسافة المقطوعة والمدى والإمارة ونوع البائع. ورتّب حسب الأحدث أو السعر أو المسافة أو سنة الطراز أو المدى."
+                      >Make, model, body type, powertrain, price, year, mileage,
+                      range, emirate and seller type. Sort by newest, price,
+                      mileage, model year or range.</span
                     ></span
                   >
                 </li>
@@ -644,14 +693,15 @@
                   <span class="n">02</span
                   ><span
                     ><b
-                      data-en="Compare four cars side by side"
-                      data-ar="قارن أربع سيارات جنبًا إلى جنب"
-                      >Compare four cars side by side</b
+                      data-en="See the battery as the seller reported it"
+                      data-ar="اطّلع على البطارية كما أفاد بها البائع"
+                      >See the battery as the seller reported it</b
                     ><span
-                      data-en="Battery health, price band, service history and monthly cost lined up in one table."
-                      data-ar="صحة البطارية والنطاق السعري وسجل الصيانة والتكلفة الشهرية في جدول واحد."
-                      >Battery health, price band, service history and monthly
-                      cost lined up in one table.</span
+                      data-en="State of health is labelled as seller-reported, and range shows its standard. Ask the seller for a photo of the battery screen."
+                      data-ar="صحة البطارية موسومة بأنها حسب إفادة البائع، والمدى يظهر مع معياره. اطلب من البائع صورة شاشة البطارية."
+                      >State of health is labelled as seller-reported, and range
+                      shows its standard. Ask the seller for a photo of the
+                      battery screen.</span
                     ></span
                   >
                 </li>
@@ -659,9 +709,9 @@
                   <span class="n">03</span
                   ><span
                     ><b
-                      data-en="Message the seller in the app"
-                      data-ar="راسل البائع داخل التطبيق"
-                      >Message the seller in the app</b
+                      data-en="Message the seller on the site"
+                      data-ar="راسل البائع داخل الموقع"
+                      >Message the seller on the site</b
                     ><span
                       data-en="Agree a time and place to view the car without handing over your number until you want to."
                       data-ar="اتفقا على وقت ومكان المعاينة دون أن تعطي رقمك إلا عندما ترغب أنت بذلك."
@@ -674,59 +724,104 @@
                   <span class="n">04</span
                   ><span
                     ><b
-                      data-en="Finance and insure in place"
-                      data-ar="التمويل والتأمين في مكانهما"
-                      >Finance and insure in place</b
+                      data-en="Save cars and follow dealers"
+                      data-ar="احفظ السيارات وتابع المعارض"
+                      >Save cars and follow dealers</b
                     ><span
-                      data-en="Bank offers and insurance quotes for that exact car, before you hand anything over."
-                      data-ar="عروض البنوك والتأمين لهذه السيارة تحديدًا، قبل أن تسلّم أي مبلغ."
-                      >Bank offers and insurance quotes for that exact car,
-                      before you hand anything over.</span
+                      data-en="Keep a shortlist of saved cars, and follow the dealerships you like."
+                      data-ar="احتفظ بقائمة مختصرة من السيارات المحفوظة، وتابع المعارض التي تعجبك."
+                      >Keep a shortlist of saved cars, and follow the
+                      dealerships you like.</span
                     ></span
                   >
                 </li>
               </ul>
+              <a
+                href="https://app.evsoukae.com/cars"
+                data-app-path="/cars"
+                class="btn btn--solid panel__cta"
+                data-en="Browse electric cars"
+                data-ar="تصفّح السيارات الكهربائية"
+                >Browse electric cars</a
+              >
             </div>
-            <div class="mock">
+            <figure class="mock">
               <div class="mock__h">
-                <span data-en="Saved comparison" data-ar="مقارنة محفوظة"
-                  >Saved comparison</span
-                ><span>3</span>
+                <span data-en="Saved cars" data-ar="السيارات المحفوظة"
+                  >Saved cars</span
+                ><span aria-hidden="true">♡</span>
               </div>
               <div class="row">
-                <div class="row__sq">SOH</div>
+                <div class="row__sq">EV</div>
                 <div>
-                  <div class="row__t">Tesla Model 3 LR</div>
-                  <div class="row__s">2022 · 41,200 km</div>
-                  <div class="bar" data-fill="94"><i></i></div>
+                  <div class="row__t">Tesla Model Y</div>
+                  <div
+                    class="row__s"
+                    data-en="Dubai · Private seller"
+                    data-ar="دبي · بائع خاص"
+                  >
+                    Dubai · Private seller
+                  </div>
                 </div>
                 <div class="row__e">
-                  AED 129,000<br /><span class="row__s">602 km</span>
+                  <span
+                    class="chip"
+                    data-en="Negotiable"
+                    data-ar="قابل للتفاوض"
+                    >Negotiable</span
+                  >
                 </div>
               </div>
               <div class="row">
-                <div class="row__sq">SOH</div>
+                <div class="row__sq">EV</div>
                 <div>
-                  <div class="row__t">BYD Seal Design</div>
-                  <div class="row__s">2024 · 12,900 km</div>
-                  <div class="bar" data-fill="99"><i></i></div>
+                  <div class="row__t">BYD Seal</div>
+                  <div
+                    class="row__s"
+                    data-en="Abu Dhabi · Verified dealer"
+                    data-ar="أبوظبي · تاجر موثّق"
+                  >
+                    Abu Dhabi · Verified dealer
+                  </div>
                 </div>
                 <div class="row__e">
-                  AED 149,900<br /><span class="row__s">520 km</span>
+                  <span
+                    class="chip"
+                    data-en="Installments available"
+                    data-ar="متوفر تقسيط"
+                    >Installments available</span
+                  >
                 </div>
               </div>
               <div class="row">
-                <div class="row__sq">SOH</div>
+                <div class="row__sq">EV</div>
                 <div>
-                  <div class="row__t">Hyundai Ioniq 5</div>
-                  <div class="row__s">2023 · 28,400 km</div>
-                  <div class="bar" data-fill="97"><i></i></div>
+                  <div class="row__t">Nissan Leaf</div>
+                  <div
+                    class="row__s"
+                    data-en="Sharjah · Verified individual seller"
+                    data-ar="الشارقة · بائع فردي موثّق"
+                  >
+                    Sharjah · Verified individual seller
+                  </div>
                 </div>
                 <div class="row__e">
-                  AED 139,000<br /><span class="row__s">481 km</span>
+                  <span
+                    class="chip"
+                    data-en="Battery: reported by seller"
+                    data-ar="البطارية: حسب إفادة البائع"
+                    >Battery: reported by seller</span
+                  >
                 </div>
               </div>
-            </div>
+              <figcaption
+                class="illus"
+                data-en="Illustration"
+                data-ar="صورة توضيحية"
+              >
+                Illustration
+              </figcaption>
+            </figure>
           </div>
 
           <!-- SELL -->
@@ -738,10 +833,10 @@
           >
             <div>
               <h3
-                data-en="List in four minutes. No dealer haircut."
-                data-ar="أعلن خلال أربع دقائق. دون خصم الوسيط."
+                data-en="Post your car. We review it. Buyers message you."
+                data-ar="انشر سيارتك. نراجعها. ويراسلك المشترون."
               >
-                List in four minutes. No dealer haircut.
+                Post your car. We review it. Buyers message you.
               </h3>
               <ul class="list">
                 <li>
@@ -752,10 +847,10 @@
                       data-ar="اختر سيارتك من الدليل"
                       >Pick your car from the catalogue</b
                     ><span
-                      data-en="Every EV sold in the UAE, from Tesla and BYD to Zeekr and Lucid. Pick make and model, add photos and a price."
-                      data-ar="كل سيارة كهربائية تُباع في الإمارات، من تسلا وبي واي دي إلى زيكر ولوسيد. اختر الماركة والموديل وأضف الصور والسعر."
-                      >Every EV sold in the UAE, from Tesla and BYD to Zeekr and
-                      Lucid. Pick make and model, add photos and a price.</span
+                      data-en="From Tesla and BYD to Zeekr and Lucid. Pick the make and model, add photos and a price."
+                      data-ar="من تسلا وبي واي دي إلى زيكر ولوسيد. اختر الماركة والطراز وأضف الصور والسعر."
+                      >From Tesla and BYD to Zeekr and Lucid. Pick the make and
+                      model, add photos and a price.</span
                     ></span
                   >
                 </li>
@@ -763,15 +858,15 @@
                   <span class="n">02</span
                   ><span
                     ><b
-                      data-en="Show the battery, sell faster"
-                      data-ar="أظهر البطارية، تبع أسرع"
-                      >Show the battery, sell faster</b
+                      data-en="Show the battery"
+                      data-ar="أظهر البطارية"
+                      >Show the battery</b
                     ><span
-                      data-en="Add your state-of-health reading and a photo of the car's own battery screen. Buyers trust a listing that shows its working."
-                      data-ar="أضف نسبة صحة البطارية وصورة من شاشة البطارية في سيارتك. المشتري يثق بالإعلان الذي يعرض دليله."
-                      >Add your state-of-health reading and a photo of the car's
-                      own battery screen. Buyers trust a listing that shows its
-                      working.</span
+                      data-en="Add the battery's state of health and the range with its standard. Buyers see it labelled as reported by you."
+                      data-ar="أضف نسبة صحة البطارية والمدى مع معياره. ويراها المشترون موسومة بأنها حسب إفادتك."
+                      >Add the battery's state of health and the range with its
+                      standard. Buyers see it labelled as reported by
+                      you.</span
                     ></span
                   >
                 </li>
@@ -779,14 +874,14 @@
                   <span class="n">03</span
                   ><span
                     ><b
-                      data-en="Talk to buyers, not brokers"
-                      data-ar="تحدّث مع مشترين لا وسطاء"
-                      >Talk to buyers, not brokers</b
+                      data-en="We review it before it goes live"
+                      data-ar="نراجعه قبل نشره"
+                      >We review it before it goes live</b
                     ><span
-                      data-en="Every enquiry comes from a signed-in account, and the whole conversation stays in the app as a record."
-                      data-ar="كل استفسار يأتي من حساب مسجّل، وتبقى المحادثة كاملة داخل التطبيق كسجل."
-                      >Every enquiry comes from a signed-in account, and the
-                      whole conversation stays in the app as a record.</span
+                      data-en="A person checks your listing, and you're told if anything needs to change."
+                      data-ar="يراجع شخصٌ إعلانك، ونخبرك إن احتاج أي شيء إلى تعديل."
+                      >A person checks your listing, and you're told if anything
+                      needs to change.</span
                     ></span
                   >
                 </li>
@@ -794,81 +889,96 @@
                   <span class="n">04</span
                   ><span
                     ><b
-                      data-en="Free to list. Always."
-                      data-ar="الإعلان مجاني. دائمًا."
-                      >Free to list. Always.</b
+                      data-en="Talk to buyers on the site"
+                      data-ar="تحدّث مع المشترين داخل الموقع"
+                      >Talk to buyers on the site</b
                     ><span
-                      data-en="Private sellers pay nothing to post, to message, or to sell."
-                      data-ar="لا يدفع الأفراد شيئًا للنشر أو المراسلة أو البيع."
-                      >Private sellers pay nothing to post, to message, or to
-                      sell.</span
+                      data-en="Enquiries come from signed-in accounts, and your phone number stays private unless you share it. Mark your price as negotiable, or show that installments are available."
+                      data-ar="تأتي الاستفسارات من حسابات مسجّلة، ويبقى رقم هاتفك خاصًا ما لم تشاركه. ويمكنك وسم سعرك بأنه قابل للتفاوض، أو إظهار أن التقسيط متوفر."
+                      >Enquiries come from signed-in accounts, and your phone
+                      number stays private unless you share it. Mark your price
+                      as negotiable, or show that installments are
+                      available.</span
                     ></span
                   >
                 </li>
               </ul>
+              <a
+                href="https://app.evsoukae.com/sell"
+                data-app-path="/sell"
+                class="btn btn--solid panel__cta"
+                data-en="Sell your car"
+                data-ar="بِع سيارتك"
+                >Sell your car</a
+              >
             </div>
-            <div class="mock">
+            <figure class="mock">
               <div class="mock__h">
                 <span data-en="Your listing" data-ar="إعلانك">Your listing</span
-                ><span data-en="Live" data-ar="منشور">Live</span>
+                ><span aria-hidden="true">✓</span>
               </div>
               <div class="row">
-                <div class="row__sq">👁</div>
+                <div class="row__sq" aria-hidden="true">✎</div>
                 <div>
                   <div
                     class="row__t"
-                    data-en="Views this week"
-                    data-ar="مشاهدات هذا الأسبوع"
+                    data-en="Submitted"
+                    data-ar="أُرسل الإعلان"
                   >
-                    Views this week
+                    Submitted
                   </div>
                   <div
                     class="row__s"
-                    data-en="Counted once per opening"
-                    data-ar="تُحتسب مرة لكل فتح"
+                    data-en="Photos, price and the EV details"
+                    data-ar="الصور والسعر وتفاصيل السيارة الكهربائية"
                   >
-                    Counted once per opening
+                    Photos, price and the EV details
                   </div>
                 </div>
-                <div class="row__e">247</div>
+                <div class="row__e" aria-hidden="true">✓</div>
               </div>
               <div class="row">
-                <div class="row__sq">💬</div>
-                <div>
-                  <div class="row__t" data-en="Enquiries" data-ar="استفسارات">
-                    Enquiries
-                  </div>
-                  <div
-                    class="row__s"
-                    data-en="All in one inbox"
-                    data-ar="كلها في صندوق واحد"
-                  >
-                    All in one inbox
-                  </div>
-                </div>
-                <div class="row__e">6</div>
-              </div>
-              <div class="row">
-                <div class="row__sq">AED</div>
+                <div class="row__sq" aria-hidden="true">✓</div>
                 <div>
                   <div
                     class="row__t"
-                    data-en="Your asking price"
-                    data-ar="سعرك المطلوب"
+                    data-en="Under review"
+                    data-ar="قيد المراجعة"
                   >
-                    Your asking price
+                    Under review
                   </div>
                   <div
                     class="row__s"
-                    data-en="Negotiable — you decide"
-                    data-ar="قابل للتفاوض — القرار لك"
+                    data-en="Checked by a person before anyone sees it"
+                    data-ar="يراجعه شخص قبل أن يراه أحد"
                   >
-                    Negotiable — you decide
+                    Checked by a person before anyone sees it
                   </div>
                 </div>
-                <div class="row__e">129,000</div>
+                <div class="row__e" aria-hidden="true">✓</div>
               </div>
-            </div>
+              <div class="row">
+                <div class="row__sq" aria-hidden="true">💬</div>
+                <div>
+                  <div class="row__t" data-en="Live" data-ar="منشور">Live</div>
+                  <div
+                    class="row__s"
+                    data-en="Buyers message you on the site"
+                    data-ar="يراسلك المشترون داخل الموقع"
+                  >
+                    Buyers message you on the site
+                  </div>
+                </div>
+                <div class="row__e" aria-hidden="true">✓</div>
+              </div>
+              <figcaption
+                class="illus"
+                data-en="Illustration"
+                data-ar="صورة توضيحية"
+              >
+                Illustration
+              </figcaption>
+            </figure>
           </div>
 
           <!-- DEALER -->
@@ -894,9 +1004,9 @@
                       data-ar="قدّم طلبك مرة، ونوثّقك"
                       >Apply once, we verify you</b
                     ><span
-                      data-en="Dealer status isn't a checkbox anyone can tick. Send us your trade licence and we review it, so the badge on your account means something."
-                      data-ar="صفة المعرض ليست خانة يؤشّرها أي أحد. أرسل رخصتك التجارية ونراجعها، لتكون الشارة على حسابك ذات معنى."
-                      >Dealer status isn't a checkbox anyone can tick. Send us
+                      data-en="Dealer status isn't a checkbox anyone can tick. Apply with your trade licence and we review it, so the badge on your account means something."
+                      data-ar="صفة المعرض ليست خانة يؤشّرها أي أحد. قدّم طلبك برخصتك التجارية ونراجعها، لتكون الشارة على حسابك ذات معنى."
+                      >Dealer status isn't a checkbox anyone can tick. Apply with
                       your trade licence and we review it, so the badge on your
                       account means something.</span
                     ></span
@@ -906,14 +1016,14 @@
                   <span class="n">02</span
                   ><span
                     ><b
-                      data-en="A branded showroom page"
-                      data-ar="صفحة معرض بهويتك"
-                      >A branded showroom page</b
+                      data-en="Your own dealership page"
+                      data-ar="صفحة خاصة بمعرضك"
+                      >Your own dealership page</b
                     ><span
-                      data-en="Your logo, location and contact details, with every car you have live in one place buyers can browse."
-                      data-ar="شعارك وموقعك وبيانات التواصل، مع كل سياراتك المعروضة في مكان واحد يتصفّحه المشترون."
-                      >Your logo, location and contact details, with every car
-                      you have live in one place buyers can browse.</span
+                      data-en="Your name, your emirate and every car you have for sale, in one place buyers can browse and follow."
+                      data-ar="اسمك وإمارتك وكل سياراتك المعروضة للبيع، في مكان واحد يتصفّحه المشترون ويتابعونه."
+                      >Your name, your emirate and every car you have for sale,
+                      in one place buyers can browse and follow.</span
                     ></span
                   >
                 </li>
@@ -921,14 +1031,14 @@
                   <span class="n">03</span
                   ><span
                     ><b
-                      data-en="Manage stock at volume"
-                      data-ar="أدر مخزونك بالجملة"
-                      >Manage stock at volume</b
+                      data-en="A verified badge on every car"
+                      data-ar="شارة التوثيق على كل سيارة"
+                      >A verified badge on every car</b
                     ><span
-                      data-en="Search and filter your own listings, mark cars sold in bulk, and see views on every one."
-                      data-ar="ابحث وفلتر إعلاناتك، وحدّد السيارات المباعة دفعة واحدة، وتابع المشاهدات لكل إعلان."
-                      >Search and filter your own listings, mark cars sold in
-                      bulk, and see views on every one.</span
+                      data-en="An approved dealership's listings carry a verified dealer badge with your business name."
+                      data-ar="تحمل إعلانات المعرض المعتمد شارة تاجر موثّق مع اسم نشاطك التجاري."
+                      >An approved dealership's listings carry a verified dealer
+                      badge with your business name.</span
                     ></span
                   >
                 </li>
@@ -936,184 +1046,94 @@
                   <span class="n">04</span
                   ><span
                     ><b
-                      data-en="Free while we grow together"
-                      data-ar="مجانًا بينما ننمو معًا"
-                      >Free while we grow together</b
+                      data-en="Your first month is free"
+                      data-ar="شهرك الأول مجاني"
+                      >Your first month is free</b
                     ><span
-                      data-en="Dealer accounts cost nothing at launch. When we introduce a subscription, you'll see the price before anything changes."
-                      data-ar="حسابات المعارض مجانية عند الإطلاق. وعندما نطرح الاشتراك، سترى السعر قبل أن يتغيّر أي شيء."
-                      >Dealer accounts cost nothing at launch. When we introduce
-                      a subscription, you'll see the price before anything
-                      changes.</span
+                      data-en="Starting the day your dealership is approved. Dealer registration opens Monday 18 January 2027."
+                      data-ar="يبدأ من يوم اعتماد معرضك. يُفتح تسجيل المعارض يوم الاثنين 18 يناير 2027."
+                      >Starting the day your dealership is approved. Dealer
+                      registration opens Monday 18 January 2027.</span
                     ></span
                   >
                 </li>
               </ul>
+              <a
+                href="https://app.evsoukae.com/for-dealerships"
+                data-app-path="/for-dealerships"
+                class="btn btn--solid panel__cta"
+                data-en="See plans and apply"
+                data-ar="اطّلع على الخطط وقدّم طلبك"
+                >See plans and apply</a
+              >
             </div>
-            <div class="mock">
+            <figure class="mock">
               <div class="mock__h">
                 <span data-en="Dealer account" data-ar="حساب المعرض"
                   >Dealer account</span
                 ><span data-en="Verified" data-ar="موثّق">Verified</span>
               </div>
               <div class="row">
-                <div class="row__sq">📈</div>
+                <div class="row__sq" aria-hidden="true">✓</div>
                 <div>
                   <div
                     class="row__t"
-                    data-en="Listing views"
-                    data-ar="مشاهدات الإعلانات"
+                    data-en="Verified dealer badge"
+                    data-ar="شارة تاجر موثّق"
                   >
-                    Listing views
+                    Verified dealer badge
                   </div>
                   <div
                     class="row__s"
-                    data-en="Across every live car"
-                    data-ar="عبر كل سيارة معروضة"
+                    data-en="On every car you list"
+                    data-ar="على كل سيارة تعرضها"
                   >
-                    Across every live car
+                    On every car you list
                   </div>
                 </div>
-                <div class="row__e">4,290</div>
               </div>
               <div class="row">
-                <div class="row__sq">🚗</div>
+                <div class="row__sq" aria-hidden="true">🚗</div>
                 <div>
                   <div
                     class="row__t"
-                    data-en="Cars live now"
-                    data-ar="سيارات معروضة الآن"
+                    data-en="Your dealership page"
+                    data-ar="صفحة معرضك"
                   >
-                    Cars live now
+                    Your dealership page
                   </div>
                   <div
                     class="row__s"
-                    data-en="Activate or pause any of them"
-                    data-ar="فعّل أو أوقف أيًا منها"
+                    data-en="Every car you have for sale, and buyers can follow it"
+                    data-ar="كل سياراتك المعروضة، ويمكن للمشترين متابعتها"
                   >
-                    Activate or pause any of them
+                    Every car you have for sale, and buyers can follow it
                   </div>
                 </div>
-                <div class="row__e">46</div>
               </div>
               <div class="row">
-                <div class="row__sq">☎</div>
+                <div class="row__sq" aria-hidden="true">💬</div>
                 <div>
-                  <div
-                    class="row__t"
-                    data-en="Enquiries this month"
-                    data-ar="استفسارات هذا الشهر"
-                  >
-                    Enquiries this month
+                  <div class="row__t" data-en="Messages" data-ar="الرسائل">
+                    Messages
                   </div>
                   <div
                     class="row__s"
-                    data-en="One inbox for the whole floor"
-                    data-ar="صندوق واحد للمعرض كله"
+                    data-en="Buyers message you on the site"
+                    data-ar="يراسلك المشترون داخل الموقع"
                   >
-                    One inbox for the whole floor
+                    Buyers message you on the site
                   </div>
                 </div>
-                <div class="row__e">318</div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ══ CALCULATOR ══ -->
-      <section class="band" id="savings">
-        <div class="wrap calc">
-          <div class="rv">
-            <div class="eyebrow" data-en="Running cost" data-ar="تكلفة التشغيل">
-              Running cost
-            </div>
-            <h2
-              class="h2"
-              data-en="Move the slider. Watch the petrol bill go away."
-              data-ar="حرّك المؤشر وشاهد فاتورة البنزين تختفي."
-            >
-              Move the slider. Watch the petrol bill go away.
-            </h2>
-            <p
-              class="lede"
-              data-en="Drag it to however far you actually drive each month. The same comparison sits inside every listing in the app, using that car's own consumption figures."
-              data-ar="اسحب المؤشر إلى المسافة التي تقطعها فعليًا كل شهر. المقارنة نفسها موجودة داخل كل إعلان في التطبيق باستهلاك تلك السيارة تحديدًا."
-            >
-              Drag it to however far you actually drive each month. The same
-              comparison sits inside every listing in the app, using that car's
-              own consumption figures.
-            </p>
-            <p
-              class="note"
-              data-en="Assumes petrol at AED 2.90/litre at 9.5 L/100 km, and home charging at AED 0.29/kWh at 17 kWh/100 km. Placeholder rates — adjust to current UAE pricing."
-              data-ar="بافتراض سعر البنزين 2.90 درهم/لتر باستهلاك 9.5 لتر/100 كم، والشحن المنزلي 0.29 درهم/ك.و.س باستهلاك 17 ك.و.س/100 كم. أرقام مبدئية قابلة للتعديل."
-            >
-              Assumes petrol at AED 2.90/litre at 9.5 L/100 km, and home
-              charging at AED 0.29/kWh at 17 kWh/100 km. Placeholder rates —
-              adjust to current UAE pricing.
-            </p>
-          </div>
-
-          <div class="calc__box rv">
-            <div class="calc__lbl">
-              <span
-                data-en="Kilometres driven per month"
-                data-ar="الكيلومترات شهريًا"
-                >Kilometres driven per month</span
+              <figcaption
+                class="illus"
+                data-en="Illustration"
+                data-ar="صورة توضيحية"
               >
-              <span class="calc__val"><span id="kmOut">1,600</span> km</span>
-            </div>
-            <input
-              type="range"
-              id="kmRange"
-              min="400"
-              max="5000"
-              step="100"
-              value="1600"
-              aria-label="Kilometres per month"
-            />
-
-            <div class="cmp">
-              <div class="cmp__r">
-                <span
-                  ><span data-en="Petrol equivalent" data-ar="نظير بنزين"
-                    >Petrol equivalent</span
-                  ><em id="petrolOut">AED 441</em></span
-                >
-                <div class="cmp__bar">
-                  <i class="b-petrol" id="petrolBar"></i>
-                </div>
-              </div>
-              <div class="cmp__r">
-                <span
-                  ><span data-en="Electric" data-ar="كهربائية">Electric</span
-                  ><em id="evOut">AED 79</em></span
-                >
-                <div class="cmp__bar"><i class="b-ev" id="evBar"></i></div>
-              </div>
-            </div>
-
-            <div class="saved">
-              <div>
-                <div class="saved__n" id="savedOut">AED 4,344</div>
-                <div
-                  class="stat__l"
-                  style="max-width: 24ch"
-                  data-en="Kept in your pocket every year"
-                  data-ar="تبقى في جيبك كل سنة"
-                >
-                  Kept in your pocket every year
-                </div>
-              </div>
-              <a
-                href="#download"
-                class="btn btn--solid"
-                data-en="Browse EVs"
-                data-ar="تصفّح السيارات"
-                >Browse EVs</a
-              >
-            </div>
+                Illustration
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -1131,60 +1151,61 @@
           <div class="rv">
             <div
               class="eyebrow"
-              data-en="From download to number plate"
-              data-ar="من التحميل إلى اللوحة"
+              data-en="How it works"
+              data-ar="كيف يعمل"
             >
-              From download to number plate
+              How it works
             </div>
             <h2
               class="h2"
-              data-en="Three steps, and the keys are yours."
-              data-ar="ثلاث خطوات، وتصبح المفاتيح لك."
+              data-en="From search to handshake."
+              data-ar="من البحث إلى المصافحة."
             >
-              Three steps, and the keys are yours.
+              From search to handshake.
             </h2>
           </div>
           <div class="steps">
             <article class="step rv">
               <div class="step__n">01</div>
-              <h3 data-en="Tell us how you drive" data-ar="أخبرنا كيف تقود">
-                Tell us how you drive
+              <h3 data-en="Browse and filter" data-ar="تصفّح وفلتر">
+                Browse and filter
               </h3>
               <p
-                data-en="Daily distance, where you park, whether you can charge at home. Two questions, and the feed reorders around you."
-                data-ar="مسافتك اليومية ومكان وقوفك وإمكانية الشحن في المنزل. سؤالان فقط وتُعاد ترتيب القائمة حولك."
+                data-en="Search cars across all seven emirates and narrow them down by make, price, range, emirate and more. Save the ones you like."
+                data-ar="ابحث عن السيارات في الإمارات السبع وضيّق النتائج حسب الماركة والسعر والمدى والإمارة وغيرها. واحفظ ما يعجبك."
               >
-                Daily distance, where you park, whether you can charge at home.
-                Two questions, and the feed reorders around you.
+                Search cars across all seven emirates and narrow them down by
+                make, price, range, emirate and more. Save the ones you like.
               </p>
             </article>
             <article class="step rv">
               <div class="step__n">02</div>
-              <h3 data-en="Shortlist and inspect" data-ar="اختر وافحص">
-                Shortlist and inspect
+              <h3 data-en="Chat with the seller" data-ar="تحدّث مع البائع">
+                Chat with the seller
               </h3>
               <p
-                data-en="Save the ones you like, compare them, then book an independent EV inspection through the app if you want a second opinion."
-                data-ar="احفظ ما يعجبك وقارن بينها، ثم احجز فحصًا مستقلاً للسيارة الكهربائية عبر التطبيق إن أردت رأيًا ثانيًا."
+                data-en="Ask your questions and arrange a viewing on the site. Your phone number stays private unless you choose to share it."
+                data-ar="اطرح أسئلتك ورتّب موعد المعاينة داخل الموقع. يبقى رقم هاتفك خاصًا ما لم تختر مشاركته."
               >
-                Save the ones you like, compare them, then book an independent
-                EV inspection through the app if you want a second opinion.
+                Ask your questions and arrange a viewing on the site. Your phone
+                number stays private unless you choose to share it.
               </p>
             </article>
             <article class="step rv">
               <div class="step__n">03</div>
               <h3
-                data-en="Agree, transfer, drive"
-                data-ar="اتفق، انقل الملكية، انطلق"
+                data-en="Meet, inspect and agree"
+                data-ar="التقِ، افحص، واتفق"
               >
-                Agree, transfer, drive
+                Meet, inspect and agree
               </h3>
               <p
-                data-en="Settle the price in chat, follow the transfer checklist together, and close it at the registration centre the same week."
-                data-ar="اتفقا على السعر في المحادثة، واتبعا قائمة نقل الملكية معًا، وأنهيا الأمر في مركز التسجيل خلال الأسبوع نفسه."
+                data-en="See the car in person, have it inspected if you want to, and agree the deal directly with the seller. EV Souk doesn't take part in the payment."
+                data-ar="عاين السيارة بنفسك، وافحصها إن أردت، واتفق على الصفقة مباشرة مع البائع. لا يتدخّل إي في سوك في الدفع."
               >
-                Settle the price in chat, follow the transfer checklist
-                together, and close it at the registration centre the same week.
+                See the car in person, have it inspected if you want to, and
+                agree the deal directly with the seller. EV Souk doesn't take
+                part in the payment.
               </p>
             </article>
           </div>
@@ -1192,7 +1213,7 @@
       </section>
 
       <!-- ══ DEALERS ══ -->
-      <section class="band deal">
+      <section class="band deal" id="dealerships">
         <div class="wrap deal__in">
           <div class="rv">
             <div
@@ -1204,51 +1225,46 @@
             </div>
             <h2
               class="h2"
-              data-en="The UAE is going electric faster than your listings are."
-              data-ar="الإمارات تتحوّل إلى الكهرباء أسرع من إعلاناتك."
+              data-en="Put your EV stock in front of buyers who came for one."
+              data-ar="اعرض مخزونك الكهربائي أمام مشترين جاؤوا يبحثون عنه."
             >
-              The UAE is going electric faster than your listings are.
+              Put your EV stock in front of buyers who came for one.
             </h2>
             <p
               class="lede"
-              data-en="EV Souk puts your stock in front of buyers who have already decided to go electric — and gives your team the tools to answer them before someone else does."
-              data-ar="يضع إي في سوق مخزونك أمام مشترين حسموا قرارهم بالتحوّل إلى الكهرباء، ويمنح فريقك أدوات الرد قبل أن يسبقك غيرك."
+              data-en="Dealer registration opens Monday 18 January 2027. Your first month is free, starting the day your dealership is approved."
+              data-ar="يُفتح تسجيل المعارض يوم الاثنين 18 يناير 2027. شهرك الأول مجاني، ويبدأ من يوم اعتماد معرضك."
             >
-              EV Souk puts your stock in front of buyers who have already
-              decided to go electric — and gives your team the tools to answer
-              them before someone else does.
+              Dealer registration opens Monday 18 January 2027. Your first month
+              is free, starting the day your dealership is approved.
             </p>
-            <div
-              style="
-                display: flex;
-                gap: 12px;
-                flex-wrap: wrap;
-                margin-top: 34px;
-              "
-            >
+            <div class="deal__cta">
               <a
-                href="mailto:info@evsoukae.com?subject=Dealership%20enquiry"
+                href="https://app.evsoukae.com/for-dealerships"
+                data-app-path="/for-dealerships"
                 class="btn btn--solid"
-                data-en="Partner with us"
-                data-ar="كن شريكًا معنا"
-                >Partner with us</a
+                data-en="See plans and apply"
+                data-ar="اطّلع على الخطط وقدّم طلبك"
+                >See plans and apply</a
               >
               <a
-                href="#download"
+                href="mailto:info@evsoukae.com?subject=Dealership%20enquiry"
                 class="btn btn--ghost"
-                data-en="Get the app"
-                data-ar="حمّل التطبيق"
-                >Get the app</a
+                data-en="Talk to us"
+                data-ar="تحدّث إلينا"
+                >Talk to us</a
               >
             </div>
           </div>
           <div class="kpi rv">
             <div>
-              <b data-en="EV only" data-ar="كهربائية فقط">EV only</b
+              <b data-en="Plug-in only" data-ar="قابلة للشحن فقط"
+                >Plug-in only</b
               ><span
-                data-en="No petrol listings competing for attention"
-                data-ar="لا إعلانات بنزين تزاحمك على الاهتمام"
-                >No petrol listings competing for attention</span
+                data-en="Electric and plug-in hybrid cars only. No petrol-only listings competing for attention"
+                data-ar="سيارات كهربائية وهجينة قابلة للشحن فقط. لا إعلانات بنزين تزاحمك على الاهتمام"
+                >Electric and plug-in hybrid cars only. No petrol-only listings
+                competing for attention</span
               >
             </div>
             <div>
@@ -1262,9 +1278,9 @@
             <div>
               <b data-en="Bilingual" data-ar="بلغتين">Bilingual</b
               ><span
-                data-en="Your showroom page in Arabic and English"
+                data-en="Your dealership page in Arabic and English"
                 data-ar="صفحة معرضك بالعربية والإنجليزية"
-                >Your showroom page in Arabic and English</span
+                >Your dealership page in Arabic and English</span
               >
             </div>
             <div>
@@ -1294,24 +1310,25 @@
             <h2
               class="h2"
               style="margin-inline: auto"
-              data-en="Before you download."
-              data-ar="قبل أن تحمّل التطبيق."
+              data-en="Before you start."
+              data-ar="قبل أن تبدأ."
             >
-              Before you download.
+              Before you start.
             </h2>
           </div>
           <div class="faq rv">
             <div class="q">
               <button
+                type="button"
                 class="q__b"
                 aria-expanded="false"
                 aria-controls="faq-a1"
                 id="faq-q1"
               >
                 <span
-                  data-en="Does it cost anything to list my car?"
+                  data-en="Is it free to list my car?"
                   data-ar="هل نشر إعلان سيارتي مجاني؟"
-                  >Does it cost anything to list my car?</span
+                  >Is it free to list my car?</span
                 ><span class="q__i"></span>
               </button>
               <div
@@ -1320,19 +1337,28 @@
                 role="region"
                 aria-labelledby="faq-q1"
               >
-                <p
-                  data-en="Nothing, for private sellers. You can post, chat and sell without paying. Dealerships will have a monthly subscription based on how many cars they keep live — and it's free while we're getting started."
-                  data-ar="لا شيء بالنسبة للأفراد. يمكنك النشر والمراسلة والبيع دون دفع. أما المعارض فسيكون لها اشتراك شهري حسب عدد السيارات المعروضة — وهو مجاني في مرحلة البداية."
-                >
-                  Nothing, for private sellers. You can post, chat and sell
-                  without paying. Dealerships will have a monthly subscription
-                  based on how many cars they keep live — and it's free while
-                  we're getting started.
+                <p>
+                  <span
+                    data-en="Private sellers can post their car on EV Souk. Dealerships use a monthly plan, and the first month is free, starting the day the dealership is approved."
+                    data-ar="يمكن للبائعين الأفراد نشر سياراتهم على إي في سوك. أما المعارض فتستخدم خطة شهرية، والشهر الأول مجاني ويبدأ من يوم اعتماد المعرض."
+                    >Private sellers can post their car on EV Souk. Dealerships
+                    use a monthly plan, and the first month is free, starting
+                    the day the dealership is approved.</span
+                  >
+                  <a
+                    class="inline-link"
+                    href="https://app.evsoukae.com/for-dealerships"
+                    data-app-path="/for-dealerships"
+                    data-en="Plans and details are on the For dealerships page."
+                    data-ar="الخطط والتفاصيل في صفحة المعارض."
+                    >Plans and details are on the For dealerships page.</a
+                  >
                 </p>
               </div>
             </div>
             <div class="q">
               <button
+                type="button"
                 class="q__b"
                 aria-expanded="false"
                 aria-controls="faq-a2"
@@ -1351,20 +1377,18 @@
                 aria-labelledby="faq-q2"
               >
                 <p
-                  data-en="Sellers enter the battery's state of health themselves, and can attach a photo of the car's own battery screen as evidence. We label it clearly as seller-reported — we don't measure it for you, and we'd rather say so than imply a check we haven't done. An independent EV inspection is the way to be certain."
-                  data-ar="يُدخل البائعون نسبة صحة البطارية بأنفسهم، ويمكنهم إرفاق صورة من شاشة البطارية في السيارة كدليل. ونضع عليها وسمًا واضحًا بأنها حسب إفادة البائع — فنحن لا نقيسها لك، ونفضّل قول ذلك على الإيحاء بفحص لم نجرِه. والفحص المستقل هو السبيل للتأكد."
+                  data-en="The battery's state of health is reported by the seller, and the listing labels it that way. Ask the seller for a photo of the car's battery screen. EV Souk doesn't inspect cars."
+                  data-ar="صحة البطارية يُفيد بها البائع، ويُوسم الإعلان بذلك. اطلب من البائع صورة لشاشة البطارية في السيارة. إي في سوك لا يفحص السيارات."
                 >
-                  Sellers enter the battery's state of health themselves, and
-                  can attach a photo of the car's own battery screen as
-                  evidence. We label it clearly as seller-reported — we don't
-                  measure it for you, and we'd rather say so than imply a check
-                  we haven't done. An independent EV inspection is the way to be
-                  certain.
+                  The battery's state of health is reported by the seller, and
+                  the listing labels it that way. Ask the seller for a photo of
+                  the car's battery screen. EV Souk doesn't inspect cars.
                 </p>
               </div>
             </div>
             <div class="q">
               <button
+                type="button"
                 class="q__b"
                 aria-expanded="false"
                 aria-controls="faq-a3"
@@ -1372,7 +1396,7 @@
               >
                 <span
                   data-en="Which emirates do you cover?"
-                  data-ar="أي إمارات يغطّيها التطبيق؟"
+                  data-ar="أي إمارات تغطّون؟"
                   >Which emirates do you cover?</span
                 ><span class="q__i"></span>
               </button>
@@ -1383,10 +1407,10 @@
                 aria-labelledby="faq-q3"
               >
                 <p
-                  data-en="All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. You can search a single emirate or the whole country."
+                  data-en="All seven: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. You can search a single emirate or the whole country."
                   data-ar="الإمارات السبع جميعها: أبوظبي ودبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة. يمكنك البحث في إمارة واحدة أو الدولة كاملة."
                 >
-                  All seven — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain,
+                  All seven: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain,
                   Ras Al Khaimah and Fujairah. You can search a single emirate
                   or the whole country.
                 </p>
@@ -1394,6 +1418,7 @@
             </div>
             <div class="q">
               <button
+                type="button"
                 class="q__b"
                 aria-expanded="false"
                 aria-controls="faq-a4"
@@ -1412,28 +1437,27 @@
                 aria-labelledby="faq-q4"
               >
                 <p
-                  data-en="No. Money moves directly between the two of you at the registration centre. EV Souk introduces buyers to sellers and gives you a place to talk — we're not a party to the sale and we don't hold your money. The chat stays as a record of what was agreed."
-                  data-ar="لا. ينتقل المبلغ مباشرة بينكما في مركز التسجيل. إي في سوق يعرّف المشترين بالبائعين ويمنحكما مكانًا للتواصل — ولسنا طرفًا في البيع ولا نحتفظ بأموالكما. وتبقى المحادثة سجلًا لما اتُّفق عليه."
+                  data-en="No. EV Souk doesn't handle payments between buyers and sellers; you agree the deal directly with each other. The only payments EV Souk takes are dealership subscriptions."
+                  data-ar="لا. إي في سوك لا يتولّى الدفع بين المشترين والبائعين؛ تتفقان على الصفقة مباشرة. والمدفوعات الوحيدة التي يتلقاها إي في سوك هي اشتراكات المعارض."
                 >
-                  No. Money moves directly between the two of you at the
-                  registration centre. EV Souk introduces buyers to sellers and
-                  gives you a place to talk — we're not a party to the sale and
-                  we don't hold your money. The chat stays as a record of what
-                  was agreed.
+                  No. EV Souk doesn't handle payments between buyers and
+                  sellers; you agree the deal directly with each other. The only
+                  payments EV Souk takes are dealership subscriptions.
                 </p>
               </div>
             </div>
             <div class="q">
               <button
+                type="button"
                 class="q__b"
                 aria-expanded="false"
                 aria-controls="faq-a5"
                 id="faq-q5"
               >
                 <span
-                  data-en="Is the app in Arabic?"
-                  data-ar="هل التطبيق متوفّر بالعربية؟"
-                  >Is the app in Arabic?</span
+                  data-en="Is EV Souk in Arabic?"
+                  data-ar="هل إي في سوك متوفّر بالعربية؟"
+                  >Is EV Souk in Arabic?</span
                 ><span class="q__i"></span>
               </button>
               <div
@@ -1443,13 +1467,49 @@
                 aria-labelledby="faq-q5"
               >
                 <p
-                  data-en="Fully — interface, listings, chat and support, in Arabic and English, with proper right-to-left layout on every screen rather than translated text in an English shell. Switch language any time from settings."
-                  data-ar="بالكامل — الواجهة والإعلانات والمحادثة والدعم بالعربية والإنجليزية، بتخطيط عربي حقيقي من اليمين إلى اليسار في كل شاشة، لا نصًا مترجمًا داخل قالب إنجليزي. غيّر اللغة متى شئت من الإعدادات."
+                  data-en="Yes. EV Souk is fully bilingual, Arabic and English, with a proper right-to-left layout in Arabic. Switch language any time."
+                  data-ar="نعم. إي في سوك ثنائي اللغة بالكامل، بالعربية والإنجليزية، بتخطيط صحيح من اليمين إلى اليسار في العربية. غيّر اللغة متى شئت."
                 >
-                  Fully — interface, listings, chat and support, in Arabic and
-                  English, with proper right-to-left layout on every screen
-                  rather than translated text in an English shell. Switch
-                  language any time from settings.
+                  Yes. EV Souk is fully bilingual, Arabic and English, with a
+                  proper right-to-left layout in Arabic. Switch language any
+                  time.
+                </p>
+              </div>
+            </div>
+            <div class="q">
+              <button
+                type="button"
+                class="q__b"
+                aria-expanded="false"
+                aria-controls="faq-a6"
+                id="faq-q6"
+              >
+                <span
+                  data-en="Is there an app?"
+                  data-ar="هل يوجد تطبيق؟"
+                  >Is there an app?</span
+                ><span class="q__i"></span>
+              </button>
+              <div
+                class="q__a"
+                id="faq-a6"
+                role="region"
+                aria-labelledby="faq-q6"
+              >
+                <p>
+                  <span
+                    data-en="Apps for iOS and Android are coming soon. Everything works on the web today at"
+                    data-ar="تطبيقات iOS وAndroid قادمة قريبًا. وكل شيء يعمل على الويب اليوم عبر"
+                    >Apps for iOS and Android are coming soon. Everything works
+                    on the web today at</span
+                  >
+                  <a
+                    class="inline-link"
+                    href="https://app.evsoukae.com"
+                    data-app-path="/"
+                    dir="ltr"
+                    >app.evsoukae.com</a
+                  >
                 </p>
               </div>
             </div>
@@ -1457,7 +1517,7 @@
         </div>
       </section>
 
-      <!-- ══ DOWNLOAD ══ -->
+      <!-- ══ GET STARTED (was the download band) ══ -->
       <section class="band dl" id="download">
         <div class="dl__glow"></div>
         <div class="lattice" style="opacity: 0.7"></div>
@@ -1466,35 +1526,40 @@
             <div
               class="eyebrow"
               style="justify-content: center"
-              data-en="Free · iOS and Android"
-              data-ar="مجاني · آيفون وأندرويد"
+              data-en="On the web today"
+              data-ar="على الويب اليوم"
             >
-              Free · iOS and Android
+              On the web today
             </div>
             <h2
-              data-en="Your next car doesn't need petrol."
-              data-ar="سيارتك القادمة لا تحتاج بنزين."
+              data-en="Find your next electric car."
+              data-ar="اعثر على سيارتك الكهربائية القادمة."
             >
-              Your next car doesn't need petrol.
+              Find your next electric car.
             </h2>
             <p
               class="lede"
-              data-en="Download EV Souk and see every electric car for sale near you tonight."
-              data-ar="حمّل إي في سوق وشاهد كل سيارة كهربائية معروضة بالقرب منك الليلة."
+              data-en="Use EV Souk on the web today. Apps for iOS and Android are coming soon."
+              data-ar="استخدم إي في سوك على الويب اليوم. تطبيقات iOS وAndroid قادمة قريبًا."
             >
-              Download EV Souk and see every electric car for sale near you
-              tonight.
+              Use EV Souk on the web today. Apps for iOS and Android are coming
+              soon.
             </p>
 
             <div class="dl__row">
-              <!-- PLACEHOLDER: App Store link -->
               <a
-                class="store"
-                id="link-appstore"
-                href="#"
-                aria-label="Download on the App Store"
+                href="https://app.evsoukae.com"
+                data-app-path="/"
+                class="btn btn--solid btn--lg"
+                data-en="Open EV Souk"
+                data-ar="افتح إي في سوك"
+                >Open EV Souk</a
               >
-                <svg viewBox="0 0 24 24" fill="currentColor">
+            </div>
+
+            <div class="dl__row dl__soon">
+              <a class="store store--soon" aria-disabled="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M16.365 1.43c0 1.14-.417 2.2-1.25 3.02-.99.99-2.09 1.56-3.28 1.47-.03-.12-.05-.32-.05-.53 0-1.1.47-2.24 1.28-3.03.9-.88 2.16-1.5 3.2-1.55.03.2.1.42.1.62z"
                   />
@@ -1503,130 +1568,28 @@
                   />
                 </svg>
                 <span class="store__t"
-                  ><small data-en="Download on the" data-ar="حمّله من"
-                    >Download on the</small
-                  ><b>App Store</b></span
+                  ><small data-en="Coming soon on" data-ar="قريباً على"
+                    >Coming soon on</small
+                  ><b>iOS</b></span
                 >
               </a>
-              <!-- PLACEHOLDER: Google Play link -->
-              <a
-                class="store"
-                id="link-playstore"
-                href="#"
-                aria-label="Get it on Google Play"
-              >
-                <svg viewBox="0 0 24 24">
-                  <defs>
-                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#12795C" />
-                      <stop offset="1" stop-color="#34C98A" />
-                    </linearGradient>
-                  </defs>
+              <a class="store store--soon" aria-disabled="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M3.5 2.2v19.6c0 .5.5.8.9.5l11.3-9.8c.3-.3.3-.7 0-1L4.4 1.7c-.4-.3-.9 0-.9.5z"
-                    fill="url(#g1)"
+                    fill="currentColor"
                   />
                   <path
                     d="M17.4 9.6l3.1 1.8c.6.4.6 1.2 0 1.6l-3.1 1.8-2.6-2.6 2.6-2.6z"
-                    fill="#0B5442"
+                    fill="currentColor"
                   />
                 </svg>
                 <span class="store__t"
-                  ><small data-en="Get it on" data-ar="احصل عليه من"
-                    >Get it on</small
-                  ><b>Google Play</b></span
+                  ><small data-en="Coming soon on" data-ar="قريباً على"
+                    >Coming soon on</small
+                  ><b>Android</b></span
                 >
               </a>
-            </div>
-
-            <div class="qr">
-              <!-- PLACEHOLDER: replace this SVG with <img src="qr.png"> -->
-              <div class="qr__box" id="qr-code">
-                <svg
-                  viewBox="0 0 29 29"
-                  shape-rendering="crispEdges"
-                  aria-label="QR code placeholder"
-                >
-                  <rect width="29" height="29" fill="#FFFFFF" />
-                  <g fill="#0C2C22">
-                    <path d="M1 1h7v7h-7zM2 2v5h5v-5z" />
-                    <rect x="3" y="3" width="3" height="3" />
-                    <path d="M21 1h7v7h-7zM22 2v5h5v-5z" />
-                    <rect x="23" y="3" width="3" height="3" />
-                    <path d="M1 21h7v7h-7zM2 22v5h5v-5z" />
-                    <rect x="3" y="23" width="3" height="3" />
-                    <rect x="10" y="1" width="1" height="1" />
-                    <rect x="12" y="1" width="1" height="2" />
-                    <rect x="14" y="2" width="1" height="1" />
-                    <rect x="16" y="1" width="1" height="1" />
-                    <rect x="18" y="2" width="1" height="1" />
-                    <rect x="10" y="4" width="2" height="1" />
-                    <rect x="13" y="4" width="1" height="2" />
-                    <rect x="15" y="5" width="2" height="1" />
-                    <rect x="18" y="4" width="1" height="1" />
-                    <rect x="1" y="10" width="1" height="1" />
-                    <rect x="3" y="10" width="2" height="1" />
-                    <rect x="6" y="10" width="1" height="2" />
-                    <rect x="1" y="12" width="2" height="1" />
-                    <rect x="4" y="13" width="1" height="1" />
-                    <rect x="2" y="15" width="1" height="2" />
-                    <rect x="5" y="16" width="2" height="1" />
-                    <rect x="1" y="18" width="1" height="1" />
-                    <rect x="4" y="18" width="2" height="1" />
-                    <rect x="10" y="7" width="1" height="2" />
-                    <rect x="12" y="8" width="2" height="1" />
-                    <rect x="15" y="7" width="1" height="1" />
-                    <rect x="17" y="8" width="1" height="2" />
-                    <rect x="19" y="7" width="1" height="1" />
-                    <rect x="10" y="10" width="2" height="2" />
-                    <rect x="13" y="11" width="1" height="1" />
-                    <rect x="15" y="10" width="1" height="2" />
-                    <rect x="17" y="12" width="2" height="1" />
-                    <rect x="20" y="10" width="1" height="1" />
-                    <rect x="11" y="13" width="1" height="2" />
-                    <rect x="13" y="14" width="2" height="1" />
-                    <rect x="16" y="13" width="1" height="1" />
-                    <rect x="18" y="14" width="1" height="2" />
-                    <rect x="21" y="13" width="1" height="1" />
-                    <rect x="10" y="16" width="1" height="1" />
-                    <rect x="12" y="16" width="2" height="1" />
-                    <rect x="15" y="17" width="1" height="2" />
-                    <rect x="17" y="16" width="1" height="1" />
-                    <rect x="19" y="17" width="2" height="1" />
-                    <rect x="10" y="19" width="2" height="1" />
-                    <rect x="13" y="19" width="1" height="2" />
-                    <rect x="16" y="20" width="1" height="1" />
-                    <rect x="18" y="19" width="1" height="1" />
-                    <rect x="20" y="20" width="1" height="2" />
-                    <rect x="22" y="10" width="1" height="2" />
-                    <rect x="24" y="11" width="2" height="1" />
-                    <rect x="27" y="10" width="1" height="1" />
-                    <rect x="23" y="13" width="2" height="1" />
-                    <rect x="26" y="14" width="1" height="2" />
-                    <rect x="22" y="16" width="1" height="1" />
-                    <rect x="24" y="17" width="2" height="1" />
-                    <rect x="27" y="16" width="1" height="2" />
-                    <rect x="10" y="22" width="1" height="2" />
-                    <rect x="12" y="23" width="2" height="1" />
-                    <rect x="15" y="22" width="1" height="1" />
-                    <rect x="17" y="23" width="1" height="2" />
-                    <rect x="19" y="22" width="2" height="1" />
-                    <rect x="22" y="23" width="1" height="1" />
-                    <rect x="24" y="22" width="2" height="2" />
-                    <rect x="27" y="23" width="1" height="1" />
-                    <rect x="10" y="26" width="2" height="1" />
-                    <rect x="13" y="26" width="1" height="2" />
-                    <rect x="16" y="26" width="2" height="1" />
-                    <rect x="19" y="26" width="1" height="1" />
-                    <rect x="21" y="26" width="1" height="2" />
-                    <rect x="23" y="27" width="2" height="1" />
-                    <rect x="26" y="26" width="1" height="1" />
-                  </g>
-                </svg>
-              </div>
-              <small data-en="Scan to install" data-ar="امسح للتثبيت"
-                >Scan to install</small
-              >
             </div>
           </div>
         </div>
@@ -1645,15 +1608,15 @@
                   d="M50 4 L60 14 L86 14 L86 40 L96 50 L86 60 L86 86 L60 86 L50 96 L40 86 L14 86 L14 60 L4 50 L14 40 L14 14 L40 14 Z M56 24 L34 54 L46 54 L44 78 L67 46 L55 46 Z"
                 />
               </svg>
-              <span data-en="EV Souk" data-ar="إي في سوق">EV Souk</span>
+              <span data-en="EV Souk" data-ar="إي في سوك">EV Souk</span>
             </a>
             <p
               style="color: var(--muted); font-size: 14px; max-width: 34ch"
-              data-en="The UAE's marketplace for electric cars. Buy, sell, and know exactly what you're driving away with."
-              data-ar="سوق الإمارات للسيارات الكهربائية. اشترِ وبِع واعرف تمامًا ما تقوده."
+              data-en="A marketplace for electric cars in the UAE. Every listing is reviewed before it goes live."
+              data-ar="سوق للسيارات الكهربائية في الإمارات. كل إعلان يُراجَع قبل نشره."
             >
-              The UAE's marketplace for electric cars. Buy, sell, and know
-              exactly what you're driving away with.
+              A marketplace for electric cars in the UAE. Every listing is
+              reviewed before it goes live.
             </p>
             <div class="social">
               <a
@@ -1699,29 +1662,43 @@
             </div>
           </div>
           <div>
-            <h4 data-en="App" data-ar="التطبيق">App</h4>
+            <h4 data-en="EV Souk" data-ar="إي في سوك">EV Souk</h4>
             <ul>
+              <li>
+                <a
+                  href="https://app.evsoukae.com"
+                  data-app-path="/"
+                  data-en="Open EV Souk"
+                  data-ar="افتح إي في سوك"
+                  >Open EV Souk</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://app.evsoukae.com/cars"
+                  data-app-path="/cars"
+                  data-en="Browse electric cars"
+                  data-ar="تصفّح السيارات الكهربائية"
+                  >Browse electric cars</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://app.evsoukae.com/sell"
+                  data-app-path="/sell"
+                  data-en="Sell your car"
+                  data-ar="بِع سيارتك"
+                  >Sell your car</a
+                >
+              </li>
               <li>
                 <a href="#features" data-en="Features" data-ar="المزايا"
                   >Features</a
                 >
               </li>
               <li>
-                <a
-                  href="#savings"
-                  data-en="Cost calculator"
-                  data-ar="حاسبة التكلفة"
-                  >Cost calculator</a
-                >
-              </li>
-              <li>
                 <a href="#how" data-en="How it works" data-ar="كيف يعمل"
                   >How it works</a
-                >
-              </li>
-              <li>
-                <a href="#download" data-en="Download" data-ar="تحميل"
-                  >Download</a
                 >
               </li>
             </ul>
@@ -1731,7 +1708,8 @@
             <ul>
               <li>
                 <a
-                  href="mailto:info@evsoukae.com?subject=Dealership%20enquiry"
+                  href="https://app.evsoukae.com/for-dealerships"
+                  data-app-path="/for-dealerships"
                   data-en="For dealerships"
                   data-ar="للمعارض"
                   >For dealerships</a
@@ -1791,20 +1769,47 @@
         <div class="foot__bot">
           <span
             data-en="© 2026 EV Souk · evsoukae.com"
-            data-ar="© 2026 إي في سوق · evsoukae.com"
+            data-ar="© 2026 إي في سوك · evsoukae.com"
             >© 2026 EV Souk · evsoukae.com</span
           >
           <span
-            ><a href="privacy.html" data-en="Privacy" data-ar="الخصوصية"
+            ><a
+              href="https://app.evsoukae.com/privacy"
+              data-app-path="/privacy"
+              data-en="Privacy"
+              data-ar="الخصوصية"
               >Privacy</a
             >
             ·
-            <a href="terms.html" data-en="Terms" data-ar="الشروط"
+            <a
+              href="https://app.evsoukae.com/terms"
+              data-app-path="/terms"
+              data-en="Terms"
+              data-ar="الشروط"
               >Terms</a
+            >
+            ·
+            <a
+              href="delete-account.html"
+              data-en="Delete account"
+              data-ar="حذف الحساب"
+              >Delete account</a
             ></span
           >
         </div>
       </div>
     </footer>
+
+    <!-- ══ PHONE APP BAR (<768px) ══ -->
+    <div class="appbar">
+      <a
+        href="https://app.evsoukae.com"
+        data-app-path="/"
+        class="btn btn--solid"
+        data-en="Open EV Souk"
+        data-ar="افتح إي في سوك"
+        >Open EV Souk</a
+      >
+    </div>
   </body>
 </html>
