@@ -859,138 +859,6 @@ html[dir='rtl'] .mock__h {
   color: var(--green-deep);
   text-align: end;
 }
-.bar {
-  height: 5px;
-  border-radius: 100px;
-  background: var(--line);
-  overflow: hidden;
-  margin-top: 7px;
-  width: 96px;
-}
-.bar i {
-  display: block;
-  height: 100%;
-  background: var(--volt);
-  width: 0;
-  transition: width 1.1s var(--ease);
-}
-
-/* ============================================================
-   CALCULATOR
-   ============================================================ */
-.calc {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: clamp(30px, 6vw, 76px);
-  align-items: center;
-}
-.calc__box {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(24px, 3.4vw, 38px);
-  background:
-    linear-gradient(160deg, rgba(18, 121, 92, 0.06), transparent 55%),
-    var(--surface);
-}
-.calc__lbl {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 14px;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-.calc__val {
-  font-family: var(--mono);
-  font-size: 20px;
-  color: var(--green-deep);
-}
-input[type='range'] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 3px;
-  background: var(--line);
-  border-radius: 100px;
-  outline-offset: 8px;
-}
-input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--green);
-  cursor: grab;
-  box-shadow: 0 0 0 5px rgba(18, 121, 92, 0.14);
-}
-input[type='range']::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--green);
-  cursor: grab;
-  box-shadow: 0 0 0 5px rgba(18, 121, 92, 0.14);
-}
-.cmp {
-  margin-top: 34px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.cmp__r span {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13.5px;
-  margin-bottom: 9px;
-}
-.cmp__r span em {
-  font-family: var(--mono);
-  font-style: normal;
-  font-size: 15px;
-}
-.cmp__bar {
-  height: 10px;
-  border-radius: 100px;
-  background: var(--line-soft);
-  overflow: hidden;
-}
-.cmp__bar i {
-  display: block;
-  height: 100%;
-  border-radius: 100px;
-  width: 0;
-  transition: width 0.9s var(--ease);
-}
-.b-petrol {
-  background: linear-gradient(90deg, #c3cbc4, #9da9a0);
-}
-.b-ev {
-  background: linear-gradient(90deg, var(--volt), var(--green));
-}
-.saved {
-  margin-top: 30px;
-  padding-block-start: 24px;
-  border-block-start: 1px solid var(--line);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.saved__n {
-  font-family: var(--mono);
-  font-size: clamp(28px, 4vw, 42px);
-  color: var(--green-deep);
-  line-height: 1;
-}
-.note {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 18px;
-  opacity: 0.75;
-}
-
 /* ============================================================
    STEPS
    ============================================================ */
@@ -1232,34 +1100,6 @@ html[dir='rtl'] .store__t small {
   font-size: 15.5px;
   font-weight: 600;
 }
-.qr {
-  margin-top: 44px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  position: relative;
-  z-index: 2;
-}
-.qr__box {
-  width: 124px;
-  height: 124px;
-  padding: 9px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-.qr small {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-}
-html[dir='rtl'] .qr small {
-  font-family: var(--body);
-  letter-spacing: 0;
-}
-
 /* ============================================================
    FOOTER
    ============================================================ */
@@ -1348,14 +1188,14 @@ html[dir='rtl'] .foot h4 {
 /* ============================================================
    REVEAL
    ============================================================ */
-.rv {
+.js .rv {
   opacity: 0;
   transform: translateY(26px);
   transition:
     opacity 0.8s var(--ease),
     transform 0.8s var(--ease);
 }
-.rv.is-in {
+.js .rv.is-in {
   opacity: 1;
   transform: none;
 }
@@ -1367,7 +1207,6 @@ html[dir='rtl'] .foot h4 {
   .hero__grid,
   .feat__head,
   .panel.is-active,
-  .calc,
   .deal__in {
     grid-template-columns: 1fr;
   }
@@ -1418,9 +1257,6 @@ html[dir='rtl'] .foot h4 {
   .nav__burger {
     display: inline-flex;
   }
-  .nav__end .btn--solid {
-    display: none;
-  }
 }
 @media (max-width: 600px) {
   .stats {
@@ -1445,7 +1281,7 @@ html[dir='rtl'] .foot h4 {
   html {
     scroll-behavior: auto;
   }
-  .rv {
+  .js .rv {
     opacity: 1;
     transform: none;
   }
@@ -1476,4 +1312,144 @@ html[dir='rtl'] .foot h4 {
 }
 .skip:focus {
   inset-inline-start: 0;
+}
+
+/* ============================================================
+   WEB LAUNCH: open-the-app links, illustrations, coming soon
+   ============================================================ */
+/* Header "Open EV Souk": visible from 768px up; phones use the app bar. */
+@media (max-width: 767px) {
+  .nav__end .nav__cta {
+    display: none;
+  }
+}
+
+/* Sticky bottom bar on phones. Static (no animation), so nothing to
+   reduce for prefers-reduced-motion. Body gets matching bottom padding so
+   the bar never covers the footer's last links. */
+.appbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .appbar {
+    display: flex;
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 80;
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(251, 252, 250, 0.94);
+    backdrop-filter: blur(14px);
+    border-block-start: 1px solid var(--line-soft);
+  }
+  .appbar .btn {
+    flex: 1;
+  }
+  body {
+    padding-block-end: calc(70px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* "Illustration" captions on mock-ups */
+.illus {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+}
+html[dir='rtl'] .illus {
+  font-family: var(--body);
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.phone-fig,
+figure.mock {
+  margin: 0;
+}
+.mock .illus {
+  text-align: end;
+  margin-top: 14px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--line-soft);
+}
+.panel > * {
+  min-width: 0; /* let the grid column shrink on phones (was 6px wider than 360px) */
+}
+.screen__dots {
+  width: 26px;
+  height: 6px;
+  border-radius: 100px;
+  background: var(--line);
+}
+.card--mini {
+  padding: 9px 11px;
+}
+.card__row--mini {
+  margin-top: 6px;
+  padding-block-start: 6px;
+}
+.card__chips {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* CTAs */
+.panel__cta {
+  margin-top: 26px;
+}
+.deal__cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+.btn--lg {
+  padding: 16px 30px;
+  font-size: 16px;
+}
+.inline-link {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* "Coming soon" store badges: not links, visibly muted */
+.dl__soon {
+  margin-top: 18px;
+}
+.store--soon {
+  cursor: default;
+  opacity: 0.62;
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+.store--soon:hover {
+  transform: none;
+  border-color: var(--line);
+  box-shadow: none;
+}
+.store--soon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Footer: one column on small phones (two columns overflowed 360px by 6px) */
+@media (max-width: 480px) {
+  .foot__in {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Arabic in the mock-ups: the monospace face spaces Arabic letters apart */
+html[dir='rtl'] .chip,
+html[dir='rtl'] .row__s,
+html[dir='rtl'] .card__m,
+html[dir='rtl'] .card__tag {
+  font-family: var(--body);
+  letter-spacing: 0;
 }

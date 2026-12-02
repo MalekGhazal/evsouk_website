@@ -2,76 +2,74 @@
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- PLACEHOLDER DATA ---------- */
+  /* ---------- THE WEB APP ----------
+     Every link into the web app carries data-app-path="/cars" (etc.) and its
+     href is built here, once, from the current language: English at the root,
+     Arabic under /ar. The href in the HTML is the English one, so links work
+     before (or without) this script. */
+  var APP_ORIGIN = 'https://app.evsoukae.com';
+  function appHref(path) {
+    var p = !path || path === '/' ? '' : path;
+    return APP_ORIGIN + (lang === 'ar' ? '/ar' : '') + p;
+  }
+  function applyAppLinks() {
+    document.querySelectorAll('[data-app-path]').forEach(function (a) {
+      a.setAttribute('href', appHref(a.getAttribute('data-app-path')));
+    });
+  }
+
+  /* ---------- REAL DATA ----------
+     The make names in the web app's catalogue, in its order:
+     ev_souk_web/src/lib/catalogue/makes.ts (53 makes). Names stay in Latin
+     script in both languages, as they do in the web app. */
+  var MAKES = [
+    'Tesla', 'BYD', 'Polestar', 'Hyundai', 'Kia', 'Nissan', 'Mercedes-Benz',
+    'BMW', 'Audi', 'Porsche', 'Volkswagen', 'MINI', 'Zeekr', 'XPeng', 'NIO',
+    'MG', 'Geely', 'Chery', 'OMODA', 'Jaecoo', 'Denza', 'Avatr', 'Voyah',
+    'Hongqi', 'Aion', 'Changan', 'Lynk & Co', 'ORA', 'Skywell', 'IM Motors',
+    'Xiaomi', 'Ford', 'Chevrolet', 'GMC', 'Cadillac', 'Rivian', 'Lucid', 'Jeep',
+    'Toyota', 'Lexus', 'Mazda', 'Subaru', 'Genesis', 'Volvo', 'Jaguar', 'Lotus',
+    'Maserati', 'Rolls-Royce', 'Renault', 'Peugeot', 'Fiat', 'Skoda', 'smart',
+  ];
+
+  /* ---------- ILLUSTRATION ONLY ----------
+     The phone mock-up shows the layout of a listing card, not real listings:
+     no prices, mileages, years or battery percentages. Labels are the web
+     app's own wording. */
+  var NEG = ['Negotiable', 'قابل للتفاوض'];
+  var INST = ['Installments available', 'متوفر تقسيط'];
+  var SOH = ['Battery: reported by seller', 'البطارية: حسب إفادة البائع'];
   var LISTINGS = [
     {
-      en: 'Tesla Model 3 Long Range',
-      ar: 'تسلا موديل 3 لونغ رينج',
-      y: '2022 · 41,200 km · Dubai',
-      yAr: '2022 · 41,200 كم · دبي',
-      p: 'AED 129,000',
-      r: '602 km',
-      soh: '94%',
-      tag: 'VERIFIED',
-      tagAr: 'موثّقة',
+      t: 'Tesla Model Y',
+      m: ['Dubai · Private seller', 'دبي · بائع خاص'],
+      tag: ['REVIEWED', 'تمت المراجعة'],
+      chips: [NEG, SOH],
       hue: 196,
     },
     {
-      en: 'BYD Seal Performance',
-      ar: 'بي واي دي سيل بيرفورمنس',
-      y: '2024 · 12,900 km · Abu Dhabi',
-      yAr: '2024 · 12,900 كم · أبوظبي',
-      p: 'AED 149,900',
-      r: '520 km',
-      soh: '99%',
-      tag: 'NEW IN',
-      tagAr: 'جديدة',
+      t: 'BYD Seal',
+      m: ['Abu Dhabi · Verified dealer', 'أبوظبي · تاجر موثّق'],
+      tag: ['VERIFIED DEALER', 'تاجر موثّق'],
+      chips: [INST, SOH],
       hue: 168,
     },
     {
-      en: 'Hyundai Ioniq 5 AWD',
-      ar: 'هيونداي أيونيك 5',
-      y: '2023 · 28,400 km · Sharjah',
-      yAr: '2023 · 28,400 كم · الشارقة',
-      p: 'AED 139,000',
-      r: '481 km',
-      soh: '97%',
-      tag: 'DEALER',
-      tagAr: 'وكيل',
+      t: 'Nissan Leaf',
+      m: ['Sharjah · Verified individual seller', 'الشارقة · بائع فردي موثّق'],
+      tag: ['VERIFIED', 'موثّق'],
+      chips: [NEG, SOH],
       hue: 142,
     },
     {
-      en: 'Polestar 2 Dual Motor',
-      ar: 'بولستار 2 دوال موتور',
-      y: '2023 · 33,700 km · Dubai',
-      yAr: '2023 · 33,700 كم · دبي',
-      p: 'AED 155,000',
-      r: '487 km',
-      soh: '96%',
-      tag: 'PRICE DROP',
-      tagAr: 'انخفض السعر',
+      t: 'Lucid Air',
+      m: ['Ras Al Khaimah · Dealership', 'رأس الخيمة · معرض سيارات'],
+      tag: ['REVIEWED', 'تمت المراجعة'],
+      chips: [INST, SOH],
       hue: 210,
     },
   ];
-
-  var DEALS = [
-    ['Tesla Model Y', 'Dubai', 'AED 142,000', '6 days'],
-    ['Nissan Leaf e+', 'Sharjah', 'AED 62,500', '4 days'],
-    ['BMW i4 eDrive40', 'Abu Dhabi', 'AED 219,000', '11 days'],
-    ['MG4 Luxury', 'Ajman', 'AED 71,900', '3 days'],
-    ['Audi Q8 e-tron', 'Dubai', 'AED 268,000', '9 days'],
-    ['Kia EV6 GT-Line', 'Ras Al Khaimah', 'AED 158,000', '7 days'],
-    ['Volvo EX30 Plus', 'Dubai', 'AED 134,500', '5 days'],
-    ['Porsche Taycan 4S', 'Abu Dhabi', 'AED 349,000', '14 days'],
-  ];
-
-  var CALC = { petrolPrice: 2.9, petrolCons: 9.5, kwhPrice: 0.29, evCons: 17 };
   /* -------------------------------------- */
-
-  var DESC = {
-    en: 'Buy and sell electric cars across the UAE. Verified battery health, real-world range and monthly running costs on every listing. Free on iOS and Android.',
-    ar: 'بيع وشراء السيارات الكهربائية في الإمارات. صحة البطارية الموثّقة والمدى الحقيقي وتكلفة التشغيل الشهرية في كل إعلان. مجاني على آيفون وأندرويد.',
-  };
 
   /* Language lives in the URL (?lang=ar) so the Arabic view is shareable,
      bookmarkable and crawlable. */
@@ -83,118 +81,126 @@
     var html = document.documentElement;
     html.lang = lang;
     html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title =
-      lang === 'ar'
-        ? 'إي في سوق — كل سيارة كهربائية في الإمارات، سوق واحد'
-        : 'EV Souk — Every electric car in the UAE, one marketplace';
+    // Text, including <title>, from data-en / data-ar.
     document.querySelectorAll('[data-en]').forEach(function (el) {
       var v = el.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
       if (v !== null) el.textContent = v;
     });
+    // Meta descriptions from data-en-content / data-ar-content.
+    document.querySelectorAll('[data-en-content]').forEach(function (el) {
+      var v = el.getAttribute(
+        lang === 'ar' ? 'data-ar-content' : 'data-en-content',
+      );
+      if (v !== null) el.setAttribute('content', v);
+    });
     var btn = document.getElementById('langBtn');
-    btn.textContent = lang === 'ar' ? 'English' : 'العربية';
-    btn.setAttribute(
-      'aria-label',
-      lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية',
-    );
-
-    var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', DESC[lang]);
+    if (btn) {
+      btn.textContent = lang === 'ar' ? 'English' : 'العربية';
+      btn.setAttribute(
+        'aria-label',
+        lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية',
+      );
+    }
+    applyAppLinks();
 
     var url = new URL(location.href);
     if (lang === 'ar') url.searchParams.set('lang', 'ar');
     else url.searchParams.delete('lang');
     history.replaceState(null, '', url);
-    document.querySelectorAll('[data-count]').forEach(function (el) {
-      if (el.dataset.done) countUp(el, true);
-    });
     buildTicker();
     renderCard(cardIndex, true);
-    updateCalc();
   }
-  document.getElementById('langBtn').addEventListener('click', function () {
-    lang = lang === 'en' ? 'ar' : 'en';
-    applyLang();
-  });
+  var langBtn = document.getElementById('langBtn');
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      lang = lang === 'en' ? 'ar' : 'en';
+      applyLang();
+    });
+  }
 
   /* ---------- SCROLL CHARGE GAUGE ---------- */
+  var nav = document.getElementById('nav');
+  // Inner pages ship the header already stuck; only the home page toggles it.
+  var navAlwaysStuck = !!nav && nav.classList.contains('is-stuck');
+  var gauge = document.getElementById('gauge');
   var CELLS = 18,
-    gauge = document.getElementById('gauge'),
-    cells = [];
-  for (var i = 0; i < CELLS; i++) {
-    var c = document.createElement('span');
-    c.className = 'gauge__cell';
-    gauge.appendChild(c);
-    cells.push(c);
+    cells = [],
+    pct = null;
+  if (gauge) {
+    for (var i = 0; i < CELLS; i++) {
+      var c = document.createElement('span');
+      c.className = 'gauge__cell';
+      gauge.appendChild(c);
+      cells.push(c);
+    }
+    pct = document.createElement('span');
+    pct.className = 'gauge__pct';
+    pct.textContent = '0%';
+    gauge.appendChild(pct);
   }
-  var pct = document.createElement('span');
-  pct.className = 'gauge__pct';
-  pct.textContent = '0%';
-  gauge.appendChild(pct);
 
   function onScroll() {
-    var max = document.body.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-    var lit = Math.round(p * CELLS);
-    for (var i = 0; i < CELLS; i++) {
-      cells[i].classList.toggle('is-on', CELLS - i <= lit);
+    if (gauge) {
+      var max = document.body.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      var lit = Math.round(p * CELLS);
+      for (var i = 0; i < CELLS; i++) {
+        cells[i].classList.toggle('is-on', CELLS - i <= lit);
+      }
+      pct.textContent = Math.round(p * 100) + '%';
     }
-    pct.textContent = Math.round(p * 100) + '%';
-    document
-      .getElementById('nav')
-      .classList.toggle('is-stuck', window.scrollY > 40);
+    if (nav && !navAlwaysStuck) {
+      nav.classList.toggle('is-stuck', window.scrollY > 40);
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- REVEAL ---------- */
-  var io = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-in');
-        if (e.target.classList.contains('step'))
-          e.target.classList.add('is-in');
-        e.target.querySelectorAll('.bar[data-fill] i').forEach(function (b) {
-          b.style.width = b.parentElement.getAttribute('data-fill') + '%';
-        });
-        if (e.target.hasAttribute('data-count')) countUp(e.target);
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
-        io.unobserve(e.target);
-      });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-  );
-  document.querySelectorAll('.rv, .step, [data-count]').forEach(function (el) {
-    io.observe(el);
-  });
-
-  function suffixOf(el) {
-    return (
-      (lang === 'ar'
-        ? el.getAttribute('data-suffix-ar') || el.getAttribute('data-suffix')
-        : el.getAttribute('data-suffix')) || ''
-    );
-  }
-  function countUp(el, instant) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var suffix = suffixOf(el);
-    if (reduce || instant) {
-      el.textContent = target.toLocaleString('en-US') + suffix;
-      return;
-    }
+  /* ---------- COUNTERS ----------
+     The real number is already in the HTML, so it shows with JS off and with
+     reduced motion. With motion allowed, it counts up from zero to that same
+     number when it scrolls into view. */
+  function countUp(el) {
+    if (reduce || el.dataset.done) return;
     el.dataset.done = '1';
+    var target = parseFloat(el.getAttribute('data-count'));
     var t0 = performance.now(),
       dur = 1400;
     (function tick(t) {
-      var k = Math.min(1, (t - t0) / dur);
+      var k = Math.min(1, Math.max(0, (t - t0) / dur));
       var e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(target * e).toLocaleString('en-US') + suffix;
+      el.textContent = Math.round(target * e).toLocaleString('en-US');
       if (k < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString('en-US');
     })(t0);
   }
 
-  /* ---------- PHONE CAROUSEL ---------- */
+  /* ---------- REVEAL ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-in');
+          if (e.target.hasAttribute('data-count')) countUp(e.target);
+          e.target.querySelectorAll('[data-count]').forEach(countUp);
+          io.unobserve(e.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    );
+    document
+      .querySelectorAll('.rv, .step, [data-count]')
+      .forEach(function (el) {
+        io.observe(el);
+      });
+  } else {
+    document.querySelectorAll('.rv, .step').forEach(function (el) {
+      el.classList.add('is-in');
+    });
+  }
+
+  /* ---------- PHONE CAROUSEL (illustration) ---------- */
   var list = document.getElementById('screenList'),
     cardIndex = 0;
 
@@ -222,8 +228,9 @@
   }
 
   function renderCard(idx, instant) {
+    if (!list) return;
     var d = LISTINGS[idx],
-      ar = lang === 'ar';
+      L = lang === 'ar' ? 1 : 0;
     var others = [
       LISTINGS[(idx + 1) % LISTINGS.length],
       LISTINGS[(idx + 2) % LISTINGS.length],
@@ -231,17 +238,13 @@
     var mini = others
       .map(function (o) {
         return (
-          '<div class="card" style="padding:9px 11px">' +
+          '<div class="card card--mini">' +
           '<div class="card__t">' +
-          (ar ? o.ar : o.en) +
+          o.t +
           '</div>' +
-          '<div class="card__row" style="margin-top:6px;padding-top:6px">' +
-          '<span class="card__p" style="font-size:11.5px">' +
-          o.p +
-          '</span>' +
-          '<span class="chip">' +
-          o.soh +
-          (ar ? ' بطارية' : ' SOH') +
+          '<div class="card__row card__row--mini">' +
+          '<span class="card__m">' +
+          o.m[L] +
           '</span>' +
           '</div></div>'
         );
@@ -255,58 +258,43 @@
       '<div class="card__img">' +
       carSvg(d.hue) +
       '<span class="card__tag">' +
-      (ar ? d.tagAr : d.tag) +
+      d.tag[L] +
       '</span>' +
       '</div>' +
       '<div class="card__t">' +
-      (ar ? d.ar : d.en) +
+      d.t +
       '</div>' +
       '<div class="card__m">' +
-      (ar ? d.yAr : d.y) +
+      d.m[L] +
       '</div>' +
-      '<div class="card__row">' +
-      '<span class="card__p">' +
-      d.p +
-      '</span>' +
-      '<span class="chip">' +
-      d.soh +
-      (ar ? ' بطارية · ' : ' SOH · ') +
-      d.r +
-      '</span>' +
+      '<div class="card__row card__chips">' +
+      d.chips
+        .map(function (c) {
+          return '<span class="chip">' + c[L] + '</span>';
+        })
+        .join('') +
       '</div>' +
       '</div>' +
       mini;
   }
-  renderCard(0, true);
-  if (!reduce) {
-    setInterval(function () {
-      cardIndex = (cardIndex + 1) % LISTINGS.length;
-      renderCard(cardIndex, false);
-    }, 3600);
+  if (list) {
+    renderCard(0, true);
+    if (!reduce) {
+      setInterval(function () {
+        cardIndex = (cardIndex + 1) % LISTINGS.length;
+        renderCard(cardIndex, false);
+      }, 3600);
+    }
   }
 
-  /* ---------- TICKER ---------- */
+  /* ---------- TICKER: the catalogue's makes ---------- */
   function buildTicker() {
-    var ar = lang === 'ar';
-    var one = DEALS.map(function (d) {
-      return (
-        '<span class="ticker__item"><b>' +
-        d[0] +
-        '</b>' +
-        '<span>' +
-        d[1] +
-        '</span>' +
-        '<span>' +
-        d[2] +
-        '</span>' +
-        '<i>' +
-        (ar
-          ? 'بيعت خلال ' + d[3].replace('days', 'يوم').replace('day', 'يوم')
-          : 'sold in ' + d[3]) +
-        '</i></span>'
-      );
+    var track = document.getElementById('ticker');
+    if (!track) return;
+    var one = MAKES.map(function (m) {
+      return '<span class="ticker__item"><b>' + m + '</b></span>';
     }).join('');
-    document.getElementById('ticker').innerHTML = one + one;
+    track.innerHTML = one + one;
   }
   buildTicker();
 
@@ -321,46 +309,10 @@
       document.querySelectorAll('.panel').forEach(function (p) {
         var on = p.getAttribute('data-panel') === key;
         p.classList.toggle('is-active', on);
-        if (on) {
-          p.classList.add('is-in');
-          p.querySelectorAll('.bar[data-fill] i').forEach(function (b) {
-            b.style.width = '0';
-            setTimeout(function () {
-              b.style.width = b.parentElement.getAttribute('data-fill') + '%';
-            }, 60);
-          });
-        }
+        if (on) p.classList.add('is-in');
       });
     });
   });
-
-  /* ---------- CALCULATOR ---------- */
-  var kmRange = document.getElementById('kmRange');
-  var kmOut = document.getElementById('kmOut');
-  var petrolOut = document.getElementById('petrolOut');
-  var evOut = document.getElementById('evOut');
-  var savedOut = document.getElementById('savedOut');
-  var petrolBar = document.getElementById('petrolBar');
-  var evBar = document.getElementById('evBar');
-
-  function money(n) {
-    return (
-      (lang === 'ar' ? 'د.إ ' : 'AED ') + Math.round(n).toLocaleString('en-US')
-    );
-  }
-  function updateCalc() {
-    var km = parseFloat(kmRange.value);
-    var petrol = (km / 100) * CALC.petrolCons * CALC.petrolPrice;
-    var ev = (km / 100) * CALC.evCons * CALC.kwhPrice;
-    kmOut.textContent = km.toLocaleString('en-US');
-    petrolOut.textContent = money(petrol);
-    evOut.textContent = money(ev);
-    savedOut.textContent = money((petrol - ev) * 12);
-    petrolBar.style.width = '100%';
-    evBar.style.width = Math.max(4, (ev / petrol) * 100) + '%';
-  }
-  kmRange.addEventListener('input', updateCalc);
-  updateCalc();
 
   /* ---------- FAQ ---------- */
   document.querySelectorAll('.q__b').forEach(function (btn) {
@@ -398,4 +350,5 @@
 
   /* Apply the URL-selected language once every helper above exists. */
   if (lang === 'ar') applyLang();
+  else applyAppLinks();
 })();
