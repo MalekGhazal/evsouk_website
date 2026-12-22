@@ -8,7 +8,9 @@
  * status 301, and that the rule is forced ("301!") exactly when a real file
  * would otherwise be served at that path (Netlify shadowing). It also checks
  * that each lang=:lang rule comes before its plain twin (first match wins),
- * and that the file holds no other rules. Query matching must be written
+ * that /terms and /privacy are NOT redirected (this site serves its own
+ * terms.html and privacy.html until the web app has the final texts), and
+ * that the file holds no other rules. Query matching must be written
  * space-separated ("/terms lang=:lang ..."), never as "/terms?lang=...".
  * Exits 1 on any failure.
  */
@@ -39,11 +41,11 @@ const rules = lines.map((line) => {
   };
 });
 
-const PAGES = [
-  ['/delete-account', '/account/delete'],
-  ['/privacy', '/privacy'],
-  ['/terms', '/terms'],
-];
+const PAGES = [['/delete-account', '/account/delete']];
+// Served by this site until the lawyer's final texts are live in the web app
+// (its /terms and /privacy are placeholders): no rule may redirect them.
+// When they go live, move these into PAGES.
+const LOCAL_ONLY = ['/terms', '/terms.html', '/privacy', '/privacy.html'];
 const expected = [];
 for (const [src, dest] of PAGES) {
   for (const from of [src, `${src}.html`]) {
@@ -86,6 +88,11 @@ for (const [src] of PAGES) {
     const plain = rules.findIndex((x) => x.from === from && !x.query);
     check(q > -1 && q < plain, `${from}: lang rule (#${q}) before plain rule (#${plain})`);
   }
+}
+
+for (const p of LOCAL_ONLY) {
+  const hits = rules.filter((x) => x.from === p);
+  check(hits.length === 0, `${p}: not redirected (served locally)${hits.length ? ` — found: ${hits[0].line}` : ''}`);
 }
 
 check(rules.length === expected.length, `no unexpected rules (${rules.length} found, ${expected.length} expected)`);

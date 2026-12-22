@@ -10,8 +10,14 @@
  *   - internal links must return 200, and a #fragment must exist on the page;
  *   - links into the web app (app.evsoukae.com) are listed with their Arabic
  *     twin (built from data-app-path) and checked against the web app's routes;
+ *   - links carrying data-site-path (terms.html, privacy.html) are also
+ *     checked with the ?lang=ar that main.js adds in Arabic;
+ *   - links to the web app's /terms or /privacy (still placeholders) are
+ *     counted; no served page may have any. Pages a forced 301 in
+ *     _redirects sends elsewhere are never served, so they are listed apart;
  *   - other external, mailto: and tel: links are only listed.
- * Exits 1 if any internal link is broken.
+ * Exits 1 if any internal link is broken or a served page links to the web
+ * app's placeholder terms/privacy.
  *
  * The built-in server mimics Netlify's "pretty URLs": /delete-account serves
  * delete-account.html. It does not apply _redirects (those only exist on
@@ -29,6 +35,9 @@ const APP_ROUTES = [
   '/', '/cars', '/sell', '/dealers', '/for-dealerships', '/about',
   '/contact', '/terms', '/privacy', '/cookies', '/account', '/account/delete',
 ];
+// Web-app pages that still show placeholder text: the site links to its own
+// terms.html / privacy.html instead until the final texts are live there.
+const POLICY_PLACEHOLDERS = ['/terms', '/privacy'];
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml',
@@ -123,6 +132,9 @@ async function main() {
         const p = url.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
         const known = APP_ROUTES.includes(p.replace(/\/$/, '') || '/');
         const ap = a['data-app-path'];
+        if (POLICY_PLACEHOLDERS.includes(p.replace(/\/$/, ''))) {
+          rows.push({ page: pagePath, kind: 'policy', href: raw, status: '-' });
+        }
         rows.push({
           page: pagePath, kind: 'app', href: raw, status: '-',
           note: (known ? 'known route' : 'UNKNOWN ROUTE') +
@@ -142,6 +154,14 @@ async function main() {
       if (ok && url.hash.length > 1) {
         const id = decodeURIComponent(url.hash.slice(1));
         if (!idsOf(tb ?? '').has(id)) { ok = false; note = `missing #${id}`; }
+      }
+      // data-site-path links get ?lang=ar in Arabic (main.js): check that too.
+      const sp = a['data-site-path'];
+      if (sp !== undefined && ok) {
+        const arUrl = new URL(sp + '?lang=ar', base + pagePath);
+        const { status: ast } = await fetchStatus(base + arUrl.pathname + arUrl.search);
+        note = `AR: ${sp}?lang=ar ${ast}`;
+        ok = ast === 200;
       }
       rows.push({ page: pagePath, kind: 'internal', href: raw, status: st, note, ok });
       if (st === 200 && tb && !seen.has(url.pathname)) queue.push(url.pathname);
@@ -166,13 +186,43 @@ async function main() {
   }
   const bad = rows.filter((r) => r.kind === 'internal' && !r.ok);
   const unknownApp = rows.filter((r) => r.kind === 'app' && r.note.startsWith('UNKNOWN'));
+  const policy = rows.filter((r) => r.kind === 'policy');
   console.log(`\nPages crawled: ${[...pages.keys()].join(', ')}`);
   try {
     console.log('\n_redirects (applied on Netlify only):\n' + (await readFile(path.join(ROOT, '_redirects'), 'utf8')).trim());
   } catch {}
   console.log(`\nBroken internal links: ${bad.length}. App links to unknown routes: ${unknownApp.length}.`);
+  // A page that a forced, query-less rule redirects away is never served on
+  // Netlify, so links on it can't be followed; list those apart.
+  const hidden = await forcedRedirectSources();
+  const policyServed = policy.filter((r) => !hidden.has(r.page));
+  const policyHidden = policy.filter((r) => hidden.has(r.page));
+  const pagesOf = (list) => [...new Set(list.map((r) => r.page))].join(', ');
+  console.log(
+    `Links to the web app's placeholder /terms or /privacy on served pages: ${policyServed.length} (must be 0)` +
+      (policyServed.length ? ` — on: ${pagesOf(policyServed)}` : '') + '.',
+  );
+  if (policyHidden.length) {
+    console.log(
+      `  (plus ${policyHidden.length} on pages Netlify never serves because a forced 301 redirects them: ${pagesOf(policyHidden)})`,
+    );
+  }
   if (server) server.close();
-  process.exit(bad.length ? 1 : 0);
+  process.exit(bad.length || policyServed.length ? 1 : 0);
+}
+
+/** Paths a forced ("!"), query-less rule in _redirects sends elsewhere. */
+async function forcedRedirectSources() {
+  const out = new Set();
+  let text = '';
+  try { text = await readFile(path.join(ROOT, '_redirects'), 'utf8'); } catch { return out; }
+  for (const line of text.split(/\r?\n/)) {
+    const parts = line.replace(/#.*/, '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length < 3) continue;
+    const hasQuery = parts.slice(1, -1).some((p) => !p.startsWith('http') && p.includes('='));
+    if (!hasQuery && parts.at(-1).endsWith('!')) out.add(parts[0]);
+  }
+  return out;
 }
 
 main();

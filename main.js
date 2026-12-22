@@ -17,6 +17,15 @@
       a.setAttribute('href', appHref(a.getAttribute('data-app-path')));
     });
   }
+  /* Pages on this site (terms.html, privacy.html) switch language with
+     ?lang=ar, so links to them carry data-site-path="terms.html" and get the
+     query in Arabic. */
+  function applySiteLinks() {
+    document.querySelectorAll('[data-site-path]').forEach(function (a) {
+      var p = a.getAttribute('data-site-path');
+      a.setAttribute('href', lang === 'ar' ? p + '?lang=ar' : p);
+    });
+  }
 
   /* ---------- REAL DATA ----------
      The make names in the web app's catalogue, in its order:
@@ -102,6 +111,7 @@
       );
     }
     applyAppLinks();
+    applySiteLinks();
 
     var url = new URL(location.href);
     if (lang === 'ar') url.searchParams.set('lang', 'ar');
