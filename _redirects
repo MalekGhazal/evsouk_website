@@ -1,6 +1,18 @@
-# Policies live in the web app: one source of truth.
-# privacy.html and terms.html stay in the repo for now; on Netlify these rules win.
-/privacy       https://app.evsoukae.com/privacy     301
-/privacy.html  https://app.evsoukae.com/privacy     301
-/terms         https://app.evsoukae.com/terms       301
-/terms.html    https://app.evsoukae.com/terms       301
+# Policies and account deletion live in the web app: one source of truth.
+# privacy.html, terms.html and delete-account.html stay in the repo for now.
+# A real file at a path is served instead of a plain 301 rule (Netlify
+# "shadowing"; pretty URLs count too), so every rule here is forced with "!".
+# First match wins: each lang=:lang rule (?lang=ar -> /ar/...) comes before
+# its plain twin. Check with: node scripts/verify-redirects.mjs
+/delete-account       lang=:lang  https://app.evsoukae.com/:lang/account/delete  301!
+/delete-account.html  lang=:lang  https://app.evsoukae.com/:lang/account/delete  301!
+/privacy              lang=:lang  https://app.evsoukae.com/:lang/privacy         301!
+/privacy.html         lang=:lang  https://app.evsoukae.com/:lang/privacy         301!
+/terms                lang=:lang  https://app.evsoukae.com/:lang/terms           301!
+/terms.html           lang=:lang  https://app.evsoukae.com/:lang/terms           301!
+/delete-account       https://app.evsoukae.com/account/delete  301!
+/delete-account.html  https://app.evsoukae.com/account/delete  301!
+/privacy              https://app.evsoukae.com/privacy         301!
+/privacy.html         https://app.evsoukae.com/privacy         301!
+/terms                https://app.evsoukae.com/terms           301!
+/terms.html           https://app.evsoukae.com/terms           301!

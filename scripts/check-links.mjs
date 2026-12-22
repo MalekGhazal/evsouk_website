@@ -27,7 +27,7 @@ const APP_ORIGIN = 'https://app.evsoukae.com';
 // The web app's public pages (ev_souk_web/src/app/[locale]/*), plus /account.
 const APP_ROUTES = [
   '/', '/cars', '/sell', '/dealers', '/for-dealerships', '/about',
-  '/contact', '/terms', '/privacy', '/cookies', '/account',
+  '/contact', '/terms', '/privacy', '/cookies', '/account', '/account/delete',
 ];
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
